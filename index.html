@@ -4,8 +4,17 @@
 <script type="module">
 // CONFIGURATION: set DEMO=false after publishing Firestore rules and configuring Google sign-in.
 // Paste a NEW project's web config here, or reuse your old project with the isolated collections below.
-const DEMO=true;
-const firebaseConfig={apiKey:'PASTE_API_KEY',authDomain:'PASTE_PROJECT.firebaseapp.com',projectId:'PASTE_PROJECT',appId:'PASTE_APP_ID'};
+const DEMO=false;
+const firebaseConfig = {
+  apiKey: "AIzaSyDdiK1M2cbiiVoXN52WpDWPdJ_IXdWDgVU",
+  authDomain: "bethlehem-walk.firebaseapp.com",
+  databaseURL: "https://bethlehem-walk-default-rtdb.firebaseio.com",
+  projectId: "bethlehem-walk",
+  storageBucket: "bethlehem-walk.firebasestorage.app",
+  messagingSenderId: "959414903433",
+  appId: "1:959414903433:web:5a0b6b350e12c6482edc58",
+  measurementId: "G-9JR1JXKGG1"
+};
 const START='2026-12-01',END='2026-12-25',GOAL=90,PLAYERS='bethlehem2026_players',WALKS='bethlehem2026_walks';
 const $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
