@@ -301,6 +301,18 @@ textarea{resize:vertical}input[type=file]{font-size:13px;padding:10px}
 .milestone-stamp{flex:none;display:inline-flex;gap:3px;align-items:center;border:1px dashed #c19037;border-radius:5px;background:#f3dba9;color:#60420e;padding:3px 6px;font-size:10px;font-weight:800;white-space:nowrap;transform:rotate(-4deg)}
 .pin.photo-pin.self-pin,.journey-cluster.self-pin{border-color:#edbd5d;outline:2px solid #ffe2a4;box-shadow:0 0 0 3px #563a16,0 2px 8px #0007}
 .self-pin-label{position:absolute;left:50%;top:100%;transform:translate(-50%,2px);padding:1px 5px;border-radius:5px;background:#ffe2a4;color:#37250b;font:800 10px/1.3 var(--body);white-space:nowrap;pointer-events:none}
+
+/* Leaderboard and list controls */
+#ranks,#yourRankEntry,.journal-post{scroll-margin-top:80px}
+#yourRank{width:100%;margin:0 0 10px;padding:10px 14px;min-height:56px;text-align:left;color:var(--ink);gap:9px}
+#yourRank .your-rank-copy{display:grid;flex:1}
+#yourRank .sub{margin:0}
+#yourRank .your-rank-distance{white-space:nowrap}
+#yourRankEntry{border-color:var(--gold)}
+#yourRankEntry:focus{outline:2px solid var(--gold);outline-offset:2px}
+#companionToggle,#more{min-height:44px}
+#companionToggle{margin-top:8px}
+#more{grid-column:1/-1}
 </style></head><body>
 <header class="topbar"><div class="brand"><span class="brand-star" aria-hidden="true">✦</span><div><b>Road to Bethlehem</b><small>The Christmas Journey · 2026</small><div id="status" class="status" role="status">Connecting…</div></div></div><button id="account" disabled>Connecting…</button></header>
 <main>
@@ -363,10 +375,10 @@ textarea{resize:vertical}input[type=file]{font-size:13px;padding:10px}
 <p id="mapMessage" class="sub" role="status" hidden></p>
 </div></div>
 <p class="sub">Illustrative route via the Jordan Valley and Jericho, scaled to 90 challenge miles.</p>
-<h2 class="sec">Traveling companions</h2><div id="mapList"></div>
+<h2 class="sec">Traveling companions</h2><div id="mapList"></div><button type="button" class="secondary wide" id="companionToggle" aria-expanded="false" aria-controls="mapList" hidden>Show all</button>
 </section>
 <dialog id="mapFull" aria-labelledby="mapFullTitle"><div class="spread"><h3 id="mapFullTitle">Journey map</h3><button class="close" id="closeMap" type="button" aria-label="Exit full screen">×</button></div></dialog>
-<section id="board" hidden><div class="eyebrow">The fellowship</div><h2 class="sec">Leaderboard</h2><p class="sub">Ranked by total distance. Everyone who reaches 90 miles finishes the journey.</p><div class="card fellowship-total" id="group"></div><div id="ranks"></div></section>
+<section id="board" hidden><div class="eyebrow">The fellowship</div><h2 class="sec">Leaderboard</h2><p class="sub">Ranked by total distance. Everyone who reaches 90 miles finishes the journey.</p><div class="card fellowship-total" id="group"></div><button type="button" class="card spread" id="yourRank" hidden></button><div id="ranks"></div></section>
 <section id="feed" hidden><div class="feed-head"><h2 class="sec">Journey feed</h2><button class="primary small" id="feedLog" disabled>＋ Log activity</button></div><p class="sub" style="margin-top:0">Celebrate every step together.</p><div id="posts" class="feedgrid"></div></section>
 <div class="foot">NAZARETH ✦ BETHLEHEM · DECEMBER 2026</div></main>
 <div id="saveAnnouncement" class="save-announcer" role="status" aria-atomic="true"></div>
@@ -413,7 +425,9 @@ let undoBusy=false, walksReady=DEMO, saving=false, editRows=[], originalPhoto=""
 function lastWalk(){return me?[...walks].filter(w=>w.uid===me.uid).sort((a,b)=>(b.created||0)-(a.created||0)||String(b.id).localeCompare(String(a.id)))[0]:null}
 function renderUndo(){const b=$('undoWalk'),w=lastWalk();b.hidden=!w;b.disabled=!w||undoBusy||!walksReady;b.textContent=undoBusy?'Undoing…':'↶ Undo last entry'}
 let social=[],socialReady=DEMO,socialError=false;
-let loadState=DEMO?'ready':'loading',authKnown=DEMO,authFailed=false;const drafts=new Map(),openComments=new Set(),SOCIAL='bethlehem2026_social',REACTIONS=['😂','😤','🫡','🥶','💪','🔥','❤️','🙌'];let me=null,players=[],walks=[],auth,db,F,A,unsubs=[],map,markers,routeLine,tab='home',feedLimit=30;
+let loadState=DEMO?'ready':'loading',authKnown=DEMO,authFailed=false;const drafts=new Map(),openComments=new Set(),SOCIAL='bethlehem2026_social',REACTIONS=['😂','😤','🫡','🥶','💪','🔥','❤️','🙌'];let me=null,players=[],walks=[],auth,db,F,A,unsubs=[],map,markers,routeLine,tab='home';
+const FEED_PAGE_SIZE=20;
+let feedLimit=FEED_PAGE_SIZE,showAllCompanions=false;
 const colors=['#28654c','#a65b35','#526f9b','#8a527a','#8b782c','#367c85','#765d4a'];
 // Geographic waypoints, with virtual challenge distance normalized to 90 miles.
 const route=[[32.6996,35.3035],[32.675,35.34],[32.617,35.39],[32.58,35.49],[32.497,35.496],[32.44,35.53],[32.35,35.55],[32.25,35.55],[32.14,35.53],[32.04,35.51],[31.94,35.49],[31.86,35.46],[31.855,35.46],[31.83,35.39],[31.81,35.31],[31.78,35.235],[31.74,35.225],[31.7054,35.2024]];
@@ -425,7 +439,20 @@ const htmlCache=new Map();function setHTML(id,html,key=html){if(htmlCache.get(id
 function status(s,error=false){$('status').textContent=s;$('status').classList.toggle('error',error)}
 function totals(){let p=new Map(players.map(x=>[x.uid,{...x,total:0,days:{},count:0}]));if(me&&!p.has(me.uid))p.set(me.uid,{...me,total:0,days:{},count:0});for(const w of walks){if(w.date<START||w.date>END||!Number.isFinite(w.miles)||w.miles<=0)continue;if(!p.has(w.uid))p.set(w.uid,{uid:w.uid,name:w.name||'Walker',total:0,days:{},count:0});let u=p.get(w.uid);u.total+=w.miles;u.days[w.date]=(u.days[w.date]||0)+w.miles;u.count=Object.keys(u.days).length;u.steps=(u.steps||0)+(Number.isInteger(w.steps)?w.steps:0)}return [...p.values()].sort((a,b)=>b.total-a.total||a.name.localeCompare(b.name))}
 function avatar(p){return typeof p?.avatar==='string'&&p.avatar.startsWith('data:image/jpeg;base64,')?`<img class="avatar" src="${esc(p.avatar)}" alt="" loading="lazy">`:`<span class="avatar">${esc(initials(p?.name||'Walker'))}</span>`}
-function rankRows(list){return list.map((p,i)=>`<div class="card"><div class="spread"><div class="person" data-player="${esc(p.uid)}" tabindex="0" role="button"><span class="rank">${i+1}</span>${avatar(p)}<div><b>${esc(p.name)}${p.uid===me?.uid?' · You':''}</b><div class="sub">${p.total>=90?'✦ Arrived in Bethlehem':fmt(Math.max(0,90-p.total))+' mi to go'}</div></div></div><div style="text-align:right"><b>${fmt(p.total)} mi</b><div class="sub">${Math.floor(pct(p.total))}%</div></div></div><div class="bar"><i style="width:${pct(p.total)}%"></i></div></div>`).join('')||'<div class="empty">No walkers yet. Sign in to join.</div>'}
+function rankRows(list){return list.map((p,i)=>`<div class="card"${p.uid===me?.uid?' id="yourRankEntry" tabindex="-1"':''}><div class="spread"><div class="person" data-player="${esc(p.uid)}" tabindex="0" role="button"><span class="rank">${i+1}</span>${avatar(p)}<div><b>${esc(p.name)}${p.uid===me?.uid?' · You':''}</b><div class="sub">${p.total>=90?'✦ Arrived in Bethlehem':fmt(Math.max(0,90-p.total))+' mi to go'}</div></div></div><div style="text-align:right"><b>${fmt(p.total)} mi</b><div class="sub">${Math.floor(pct(p.total))}%</div></div></div><div class="bar"><i style="width:${pct(p.total)}%"></i></div></div>`).join('')||'<div class="empty">No walkers yet. Sign in to join.</div>'}
+function renderYourRank(list){
+ const index=list.findIndex(p=>p.uid===me?.uid);
+ $('yourRank').hidden=index<0;
+ if(index<0)return;
+ const player=list[index];
+ setHTML('yourRank',`${avatar(player)}<span class="your-rank-copy"><b>Your rank</b><span class="sub">#${index+1} of ${list.length} walkers</span></span><b class="your-rank-distance">${fmt(player.total)} mi</b><span aria-hidden="true">↓</span>`);
+}
+$('yourRank').onclick=()=>{
+ const row=$('yourRankEntry');
+ if(!row)return;
+ row.focus({preventScroll:true});
+ row.scrollIntoView({block:'nearest'});
+};
 function skeleton(width,height=12){
  return `<span class="skeleton" aria-hidden="true" style="width:${width}%;height:${height}px"></span>`;
 }
@@ -440,6 +467,8 @@ function renderUnavailable(){
  if($('entry').open&&!saving&&!me)$('entry').close();
  $('undoWalk').hidden=true;
  $('arrival').hidden=true;
+ $('yourRank').hidden=true;
+ $('companionToggle').hidden=true;
  $('calendarSelection').hidden=true;
  $('myBar').style.width='0%';
  $('percent').textContent='';
@@ -498,7 +527,7 @@ function render(){
  if(loadState!=='ready'){renderUnavailable();return}
  for(const id of dataPanels)$(id).setAttribute('aria-busy','false');
  $('log').textContent='＋ Log daily activity';
- renderUndo();let list=totals(),p=list.find(x=>x.uid===me?.uid)||{...me,total:0,days:{},count:0},d=dateKey(),day=d<START?0:d>END?25:Number(d.slice(-2)),remaining=d>END?0:26-Math.max(1,day)-(p.days[d]?1:0),left=Math.max(0,90-p.total);$('dayLabel').textContent=`${d<START?'December 1–25':d>END?'Journey complete':'Day '+day+' of 25'} · 90 miles`;$('myTotal').innerHTML=`${fmt(p.total)} <small>/ 90 mi</small>`;$('percent').textContent=Math.floor(pct(p.total))+'%';$('myBar').style.width=pct(p.total)+'%';setHTML('stats',[[fmt(left),'Miles remaining'],[left===0?'0':remaining?fmt(left/remaining):'—','Mi/day needed']].map(([value,label])=>`<div class="hero-stat"><b>${value}</b><span>${label}</span></div>`).join(''));$('log').disabled=$('feedLog').disabled=!!me&&!walksReady;renderCalendar(p.days,d);setHTML('group',`<div class="spread"><div><div class="eyebrow">Together we have walked</div><div style="font-size:32px;font-weight:800">${fmt(list.reduce((s,p)=>s+p.total,0))} mi</div></div><span class="star">✦</span></div><p class="sub">${list.length} walkers · ${list.filter(x=>x.total>=90).length} arrived</p><div class="bar"><i style="width:${list.length?list.reduce((s,p)=>s+pct(p.total),0)/list.length:0}%"></i></div>`);setHTML('ranks',rankRows(list));renderCompanions(list,p);renderFeed();renderExtras(p);if(tab==='journey')drawMap(list)}
+ renderUndo();let list=totals(),p=list.find(x=>x.uid===me?.uid)||{...me,total:0,days:{},count:0},d=dateKey(),day=d<START?0:d>END?25:Number(d.slice(-2)),remaining=d>END?0:26-Math.max(1,day)-(p.days[d]?1:0),left=Math.max(0,90-p.total);$('dayLabel').textContent=`${d<START?'December 1–25':d>END?'Journey complete':'Day '+day+' of 25'} · 90 miles`;$('myTotal').innerHTML=`${fmt(p.total)} <small>/ 90 mi</small>`;$('percent').textContent=Math.floor(pct(p.total))+'%';$('myBar').style.width=pct(p.total)+'%';setHTML('stats',[[fmt(left),'Miles remaining'],[left===0?'0':remaining?fmt(left/remaining):'—','Mi/day needed']].map(([value,label])=>`<div class="hero-stat"><b>${value}</b><span>${label}</span></div>`).join(''));$('log').disabled=$('feedLog').disabled=!!me&&!walksReady;renderCalendar(p.days,d);setHTML('group',`<div class="spread"><div><div class="eyebrow">Together we have walked</div><div style="font-size:32px;font-weight:800">${fmt(list.reduce((s,p)=>s+p.total,0))} mi</div></div><span class="star">✦</span></div><p class="sub">${list.length} walkers · ${list.filter(x=>x.total>=90).length} arrived</p><div class="bar"><i style="width:${list.length?list.reduce((s,p)=>s+pct(p.total),0)/list.length:0}%"></i></div>`);setHTML('ranks',rankRows(list));renderYourRank(list);renderCompanions(list,p);renderFeed();renderExtras(p);if(tab==='journey')drawMap(list)}
 function formatDuration(minutes){const total=Math.max(0,Math.round(Number(minutes||0)*60));const h=Math.floor(total/3600),m=Math.floor(total/60)%60,sec=total%60;return (h?h+':'+String(m).padStart(2,'0'):String(m))+':'+String(sec).padStart(2,'0')}
 // Virtual journey captions: derived from dated activity, never from real GPS.
 // Each stretch offers interchangeable scenery and endings, selected deterministically.
@@ -525,7 +554,7 @@ function journeyCaption(w,p,endMiles){
 }
 function dailyJourneyTotals(){const result=new Map(),running=new Map();const ordered=[...walks].filter(w=>w.date>=START&&w.date<=END&&Number.isFinite(w.miles)&&w.miles>0).sort((a,b)=>a.date.localeCompare(b.date)||(a.created||0)-(b.created||0)||String(a.id).localeCompare(String(b.id)));for(const w of ordered){const n=(running.get(w.uid)||0)+w.miles;running.set(w.uid,n);result.set(w.id,n)}return result}
 function feedDate(w){const activity=String(w.date||'');const parts=activity.split('-');const day=parts.length===3?`${parts[1]}/${parts[2]}/${parts[0]}`:activity;const t=new Date(w.created);if(!Number.isFinite(w.created)||w.created<946684800000||!Number.isFinite(t.getTime()))return day;const time=t.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'}).replace(/\s/g,'').toLowerCase();const posted=t.toLocaleDateString('en-US',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'America/New_York'});return time+' '+posted+(posted!==day?' · Activity '+day:'')}
-function renderFeed(){if(loadState!=='ready')return;captureDrafts();const journeyTotals=dailyJourneyTotals();let ordered=[...walks].sort((a,b)=>(b.created||0)-(a.created||0));const html=ordered.slice(0,feedLimit).map(w=>{let p=players.find(p=>p.uid===w.uid)||w,n=journeyTotals.get(w.id)||0,percent=Math.min(100,Math.max(0,n/90*100)),hasSteps=Number.isInteger(w.steps)&&w.steps>0;return `<article class="card journal-post"><div class="journal-head"><div class="spread journal-identity"><div class="person" data-player="${esc(w.uid)}" tabindex="0" role="button">${avatar(p)}<div><b>${esc(p.name||'Walker')}</b><div class="sub">${esc(feedDate(w))}</div></div></div>${w.uid===me?.uid?`<details class="journal-menu"><summary aria-label="Post options">•••</summary><div><button type="button" data-day="${esc(w.date)}">Edit day</button><button type="button" class="danger" data-delete="${esc(w.id)}">Delete entry</button></div></details>`:''}</div></div><div class="journal-body"><div class="journal-stats">${hasSteps?`<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><ellipse cx="7" cy="7" rx="3" ry="5" transform="rotate(-20 7 7)"/><ellipse cx="17" cy="14" rx="3" ry="5" transform="rotate(20 17 14)"/><path d="M8 14v2m8 5v1"/></svg><b>${w.steps.toLocaleString('en-US')}</b><small>Daily steps</small></div>`:''}<div class="journal-distance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="2.5"/></svg><b>${fmt(w.miles)} <em>mi</em></b><small>${hasSteps?'Est. distance':'Daily distance'}</small></div></div><div class="journal-progress"><div class="journal-progress-row"><svg viewBox="0 0 74 74" role="img" aria-label="${percent.toFixed(1)} percent complete"><circle cx="37" cy="37" r="30" fill="none" stroke="currentColor" opacity=".15" stroke-width="6"/><circle cx="37" cy="37" r="30" fill="none" stroke="#65936b" stroke-width="6" stroke-linecap="round" stroke-dasharray="${percent*1.885} 188.5" transform="rotate(-90 37 37)"/><text x="37" y="41" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">${percent.toFixed(1)}%</text></svg><div><b>Journey progress</b><strong>${fmt(Math.min(90,n))} / 90 mi</strong><small>${fmt(Math.max(0,90-n))} miles until Bethlehem</small></div></div><div class="journal-track"><i style="width:${percent}%"></i><span style="left:${percent}%">✦</span></div><div class="spread sub"><span>Nazareth</span><span>Bethlehem</span></div></div>${journeyTotals.has(w.id)?`<div class="journal-story"><span>✦ TODAY’S JOURNEY</span><p>${esc(journeyCaption(w,p,n))}</p></div>`:''}<div class="journal-reflection">${w.note?`<div class="journal-note"><small>DAILY REFLECTION</small><p>${esc(w.note)}</p></div>`:''}${typeof w.photo==='string'&&w.photo.startsWith('data:image/jpeg;base64,')?`<button type="button" class="attachment-thumb" data-photo aria-label="View full activity screenshot"><img src="${esc(w.photo)}" alt="" loading="lazy"><span class="attachment-copy"><strong>Activity screenshot</strong><small>Tap to view full photo</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3m-8 0H5a2 2 0 0 1-2-2v-3"/></svg></button>`:''}</div>${socialMarkup(w)}</div></article>`}).join('')+(ordered.length>feedLimit?'<button class="secondary wide" id="more">Load more</button>':'')||'<div class="empty">The journey starts with one step. No daily activity logged yet.</div>';setHTML('posts',html,html.replace(/ value="[^"]*"/g,''))}
+function renderFeed(){if(loadState!=='ready')return;captureDrafts();const journeyTotals=dailyJourneyTotals();let ordered=[...walks].sort((a,b)=>(b.created||0)-(a.created||0));const html=ordered.slice(0,feedLimit).map(w=>{let p=players.find(p=>p.uid===w.uid)||w,n=journeyTotals.get(w.id)||0,percent=Math.min(100,Math.max(0,n/90*100)),hasSteps=Number.isInteger(w.steps)&&w.steps>0;return `<article class="card journal-post"><div class="journal-head"><div class="spread journal-identity"><div class="person" data-player="${esc(w.uid)}" tabindex="0" role="button">${avatar(p)}<div><b>${esc(p.name||'Walker')}</b><div class="sub">${esc(feedDate(w))}</div></div></div>${w.uid===me?.uid?`<details class="journal-menu"><summary aria-label="Post options">•••</summary><div><button type="button" data-day="${esc(w.date)}">Edit day</button><button type="button" class="danger" data-delete="${esc(w.id)}">Delete entry</button></div></details>`:''}</div></div><div class="journal-body"><div class="journal-stats">${hasSteps?`<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><ellipse cx="7" cy="7" rx="3" ry="5" transform="rotate(-20 7 7)"/><ellipse cx="17" cy="14" rx="3" ry="5" transform="rotate(20 17 14)"/><path d="M8 14v2m8 5v1"/></svg><b>${w.steps.toLocaleString('en-US')}</b><small>Daily steps</small></div>`:''}<div class="journal-distance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="2.5"/></svg><b>${fmt(w.miles)} <em>mi</em></b><small>${hasSteps?'Est. distance':'Daily distance'}</small></div></div><div class="journal-progress"><div class="journal-progress-row"><svg viewBox="0 0 74 74" role="img" aria-label="${percent.toFixed(1)} percent complete"><circle cx="37" cy="37" r="30" fill="none" stroke="currentColor" opacity=".15" stroke-width="6"/><circle cx="37" cy="37" r="30" fill="none" stroke="#65936b" stroke-width="6" stroke-linecap="round" stroke-dasharray="${percent*1.885} 188.5" transform="rotate(-90 37 37)"/><text x="37" y="41" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">${percent.toFixed(1)}%</text></svg><div><b>Journey progress</b><strong>${fmt(Math.min(90,n))} / 90 mi</strong><small>${fmt(Math.max(0,90-n))} miles until Bethlehem</small></div></div><div class="journal-track"><i style="width:${percent}%"></i><span style="left:${percent}%">✦</span></div><div class="spread sub"><span>Nazareth</span><span>Bethlehem</span></div></div>${journeyTotals.has(w.id)?`<div class="journal-story"><span>✦ TODAY’S JOURNEY</span><p>${esc(journeyCaption(w,p,n))}</p></div>`:''}<div class="journal-reflection">${w.note?`<div class="journal-note"><small>DAILY REFLECTION</small><p>${esc(w.note)}</p></div>`:''}${typeof w.photo==='string'&&w.photo.startsWith('data:image/jpeg;base64,')?`<button type="button" class="attachment-thumb" data-photo aria-label="View full activity screenshot"><img src="${esc(w.photo)}" alt="" loading="lazy"><span class="attachment-copy"><strong>Activity screenshot</strong><small>Tap to view full photo</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3m-8 0H5a2 2 0 0 1-2-2v-3"/></svg></button>`:''}</div>${socialMarkup(w)}</div></article>`}).join('')+(ordered.length>feedLimit?'<button class="secondary wide" id="more">Show more feed posts</button>':'')||'<div class="empty">The journey starts with one step. No daily activity logged yet.</div>';setHTML('posts',html,html.replace(/ value="[^"]*"/g,''))}
 async function englishBasemap(target){
  const loadScript=url=>new Promise((resolve,reject)=>{const el=document.createElement('script');el.src=url;el.onload=resolve;el.onerror=reject;document.head.appendChild(el)});
  let layer;
@@ -547,10 +576,25 @@ function renderCompanions(list,p){
  const next=stops.find(s=>s.m>p.total);
  const location=p.total===0||!next?stop.name:`${stop.name} → ${next.name}`;
  setHTML('mapLocation',`<div class="eyebrow">Your virtual location</div><h3>${esc(location)}</h3><p class="sub">${fmt(p.total)} mi traveled · ${fmt(Math.max(0,GOAL-p.total))} mi to Bethlehem</p><div class="bar"><i style="width:${pct(p.total)}%"></i></div>`);
- setHTML('mapList',`<div class="card map-companions">${list.map(w=>`<div class="companion-row">
+ const distance=Math.min(GOAL,p.total);
+ const nearby=list.filter(w=>w.uid!==p.uid).sort((a,b)=>
+  Math.abs(Math.min(GOAL,a.total)-distance)-Math.abs(Math.min(GOAL,b.total)-distance));
+ const visible=[...list.filter(w=>w.uid===p.uid),...(showAllCompanions?nearby:nearby.slice(0,3))];
+ const toggle=$('companionToggle');
+ toggle.hidden=nearby.length<=3;
+ toggle.setAttribute('aria-expanded',String(showAllCompanions));
+ toggle.textContent=showAllCompanions?'Show fewer':`Show all ${list.length} walkers`;
+ setHTML('mapList',`<div class="card map-companions">${visible.map(w=>`<div class="companion-row">
  <button type="button" class="companion-focus" data-pin="${esc(w.uid)}">${avatar(w)}<b class="companion-name">${esc(w.name)}${w.uid===me?.uid?' · You':''}</b><span class="companion-miles">${fmt(w.total)} mi</span></button>
  <button type="button" class="secondary small companion-profile" data-companion-profile="${esc(w.uid)}" aria-label="View ${esc(w.name)}’s profile">Profile</button></div>`).join('')}</div>`);
 }
+$('companionToggle').onclick=()=>{
+ const list=totals();
+ const player=list.find(w=>w.uid===me?.uid);
+ if(!player)return;
+ showAllCompanions=!showAllCompanions;
+ renderCompanions(list,player);
+};
 function focusPin(uid){
  const pin=playerPins.get(uid);
  if(!pin)return;
@@ -673,7 +717,7 @@ $('walkForm').addEventListener('submit',async e=>{e.preventDefault();let uid=me?
  const after=before-replaced.reduce((sum,row)=>sum+row.miles,0)+miles;
  const newStops=stops.flatMap((stop,index)=>before<stop.m&&after>=stop.m?[index]:[]);
  if(DEMO){const old=walks;walks=[...walks.filter(x=>!prior.some(y=>y.id===x.id)&&x.id!==id),{...w,id}];try{persist()}catch(e){walks=old;throw e}render()}else{const batch=F.writeBatch(db);batch.set(F.doc(db,WALKS,id),w);for(const x of prior)if(x.id!==id)batch.delete(F.doc(db,WALKS,x.id));await batch.commit()}if(me?.uid===uid){$('entry').close();showSaveNotice(date,miles,newStops)}}catch(e){$('formError').textContent='Could not save: '+e.message}finally{saving=false;$('date').disabled=false;$('save').disabled=false;$('save').textContent=editRows.length?'Update daily total':'Save daily activity'}});
-document.addEventListener('click',async e=>{let b=e.target.closest('button');if(b?.dataset.tab)switchTab(b.dataset.tab);if(b?.dataset.day){if(b.closest('#calendar')&&compactCalendar.matches)selectCalendarDay(b.dataset.day);else openLog(b.dataset.day)}if(b?.dataset.close&&!(b.dataset.close==='entry'&&saving))$(b.dataset.close).close();if(b?.id==='more'){feedLimit+=30;renderFeed()}if(b?.dataset.delete){let w=walks.find(x=>x.id===b.dataset.delete);if(!walksReady||!w||w.uid!==me?.uid||!confirm('Delete this activity entry? Mileage will be removed.'))return;try{if(DEMO){let old=walks;walks=walks.filter(x=>x.id!==w.id);try{persist()}catch(e){walks=old;throw e}render()}else await F.deleteDoc(F.doc(db,WALKS,w.id))}catch(e){status('Delete failed: '+e.message,true)}}const attachment=e.target.closest('[data-photo]');if(attachment){const img=attachment.querySelector('img');if(img){$('fullPhoto').src=img.src;$('photoDialog').showModal()}}});
+document.addEventListener('click',async e=>{let b=e.target.closest('button');if(b?.dataset.tab)switchTab(b.dataset.tab);if(b?.dataset.day){if(b.closest('#calendar')&&compactCalendar.matches)selectCalendarDay(b.dataset.day);else openLog(b.dataset.day)}if(b?.dataset.close&&!(b.dataset.close==='entry'&&saving))$(b.dataset.close).close();if(b?.id==='more'){const firstNew=feedLimit;feedLimit+=FEED_PAGE_SIZE;renderFeed();const post=$('posts').querySelectorAll('.journal-post')[firstNew];if(post){post.tabIndex=-1;post.focus({preventScroll:true});post.scrollIntoView({block:'start'})}}if(b?.dataset.delete){let w=walks.find(x=>x.id===b.dataset.delete);if(!walksReady||!w||w.uid!==me?.uid||!confirm('Delete this activity entry? Mileage will be removed.'))return;try{if(DEMO){let old=walks;walks=walks.filter(x=>x.id!==w.id);try{persist()}catch(e){walks=old;throw e}render()}else await F.deleteDoc(F.doc(db,WALKS,w.id))}catch(e){status('Delete failed: '+e.message,true)}}const attachment=e.target.closest('[data-photo]');if(attachment){const img=attachment.querySelector('img');if(img){$('fullPhoto').src=img.src;$('photoDialog').showModal()}}});
 // Profile pictures: small square JPEGs stored in the existing player document.
 let cropImage=null,cropAngle=0,cropX=0,cropY=0,cropDrag=null,profileBusy=false,loadVersion=0;
 const profilePlayer=()=>players.find(p=>p.uid===me?.uid)||me;
@@ -838,6 +882,7 @@ if(DEMO){socialReady=true;players=[{uid:'demo-me',name:'You'},{uid:'demo-1',name
    unsubs.forEach(unsubscribe=>unsubscribe());
    unsubs=[];players=[];walks=[];social=[];socialReady=false;socialError=false;
    drafts.clear();openComments.clear();openReactions.clear();
+   feedLimit=FEED_PAGE_SIZE;showAllCompanions=false;
    playersKnown=walksKnown=walksReady=pendingWrites=false;dataError=joinError='';
    authKnown=true;authFailed=false;calendarDay='';
    if(me?.uid!==u?.uid){
