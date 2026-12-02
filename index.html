@@ -90,23 +90,24 @@ main{max-width:1040px;margin:auto;padding:16px 16px 130px}
 .day:not(:disabled):hover{transform:translateY(-2px);border-color:var(--gold)}
 .day.done{background:linear-gradient(180deg,#e9f1e4,#d5e5cf);border-color:#bcd3b6;color:#2b5a43}
 .night .day.done{background:linear-gradient(180deg,#21433a,#1a362f);border-color:#2f5a4b;color:#bfe0c8}
-.day.done::after{content:'✦';position:absolute;top:3px;right:5px;font-size:9px;color:var(--gold)}
-.day.xmas{background:linear-gradient(160deg,#7a2a23,#a33c30);border-color:transparent;color:#f6d3c4}.day.xmas b{color:#fff1cf}.day.xmas.future{opacity:.85}
-.day.today{border-color:transparent;box-shadow:0 0 0 2px var(--gold),0 6px 16px -6px rgba(216,166,74,.6)}
+.day.xmas{background:linear-gradient(160deg,#7a2a23,#a33c30);border-color:transparent;color:#f6d3c4}.day.xmas b{color:#fff1cf}.day.xmas.future{background:var(--paper-2);border-color:var(--line);color:var(--muted)}.day.xmas.future b{color:var(--ink)}
+.day.today{box-shadow:inset 0 0 0 2px var(--gold)}
 .calendar-note{margin:12px 0 0}
-/* ===== Milestones ===== */
-.milestone{position:relative;display:flex;gap:14px;align-items:center;padding:9px 0}
-.milestone:not(:last-child)::before{content:'';position:absolute;left:15px;top:50%;height:100%;width:2px;background:var(--line)}
-.milestone.reached:has(+ .milestone.reached)::before{background:var(--gold)}
-.milestone .dot{position:relative;z-index:1;width:32px;height:32px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--paper-2);border:2px solid var(--line);color:var(--muted);font-weight:800;font-size:13px}
-.milestone.reached .dot{background:var(--gold);border-color:var(--gold);color:#241a05;box-shadow:0 0 0 4px rgba(216,166,74,.18)}
-.milestone b{font-weight:700}
-/* ===== Postcards ===== */
-#postcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.postcard{position:relative;padding:0;margin:0;overflow:hidden}.postcard svg{display:block;width:100%;height:auto}
-.postcard-copy{padding:12px 14px 14px}.postcard-copy h3{font-size:17px;margin:3px 0 4px}.postcard-copy .sub{font-size:12px;line-height:1.45;margin:0}.postcard-copy .eyebrow{font-size:9.5px}
-.postcard.locked{background:repeating-linear-gradient(135deg,var(--paper-2) 0 10px,var(--paper) 10px 20px)}.postcard.locked h3{color:var(--muted)}
-.postcard:not(.locked)::after{content:'✦';position:absolute;top:8px;right:8px;width:26px;height:30px;display:grid;place-items:center;background:#fffaf0;color:var(--berry);border:2px dashed #d9b46b;border-radius:3px;font-size:12px}
+/* ===== Journey milestones and postcards ===== */
+.milestone-list{padding-block:4px}
+.milestone-stop+.milestone-stop{border-top:1px solid var(--line)}
+.milestone-row{min-height:53px;display:flex;align-items:center;gap:10px;padding:8px 0}
+summary.milestone-row{list-style:none;cursor:pointer;border-radius:8px}
+summary.milestone-row::-webkit-details-marker{display:none}
+.milestone-dot{width:29px;height:29px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--chip);color:var(--muted);font-weight:800}
+details .milestone-dot{background:var(--gold);color:#241a05}
+.milestone-copy{display:grid;flex:1;min-width:0}
+.milestone-copy .sub{margin:0}
+.milestone-chevron{color:var(--muted);font-size:18px;line-height:1}
+.milestone-stop[open] .milestone-chevron{transform:rotate(90deg)}
+.milestone-postcard{margin:0 0 12px 39px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper-2)}
+.milestone-postcard svg{display:block;width:100%;max-height:128px;background:#e3d8b7}
+.milestone-postcard p{margin:0;padding:10px 12px}
 /* ===== Fellowship / ranks ===== */
 .avatar{display:inline-grid;place-items:center;width:42px;height:42px;flex:none;border-radius:50%;overflow:hidden;object-fit:cover;font-weight:800;font-size:14px;background:linear-gradient(145deg,#dfe9da,#c2d6be);color:#1e4637;box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--line)}
 .person{display:flex;align-items:center;gap:11px;min-width:0}.person>div{min-width:0;overflow-wrap:anywhere}.person[data-player]{cursor:pointer;border-radius:12px}.person[data-player]:focus-visible{outline:2px solid var(--gold)}
@@ -201,8 +202,8 @@ textarea{resize:vertical}input[type=file]{font-size:13px;padding:10px}
 .map-location{margin:14px 0}.map-location h3{margin:4px 0;font-size:25px}
 .map-location p{margin:0}.map-location .bar{margin-top:12px}
 .map-frame{position:relative;display:flex;flex-direction:column;gap:8px;min-width:0}
-#map{margin:0}.map-tools{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
-.map-tools button{min-height:42px}.map-tools #expandMap{margin-inline-start:auto}
+#map{margin:0}.map-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.map-tools button{min-height:44px;padding:6px 3px}.map-tools:has(#expandMap[hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
 #mapMessage{margin:4px 0}.map-companions{padding:4px 14px}
 .companion-row{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line)}
 .companion-row:last-child{border:0}
@@ -242,22 +243,64 @@ textarea{resize:vertical}input[type=file]{font-size:13px;padding:10px}
 .skeleton-stack{display:grid;gap:12px}.skeleton-card{display:grid;gap:10px}
 .skeleton-calendar{grid-column:1/-1}
 @media(prefers-reduced-motion:reduce){.skeleton:after{animation:none}}
+
+/* Compact phone layout */
+.topbar #status{border:0;border-radius:0;background:none;padding:0;margin:3px 0 0;color:#c5d2c8;font-size:11px;line-height:1.25;display:flex;gap:6px}
+.topbar #status.error{color:#ffbcb3}
+.topbar #status::before{width:6px;height:6px}
+.topbar #status.error::before{background:#ff998b}
+.day-title{display:flex;align-items:center;justify-content:center;gap:3px}
+.day-check{font-size:11px;line-height:1;color:inherit}
+.calendar-selection{display:none}
+#journey #map{height:520px}
+@media(max-width:560px){
+ main{padding:10px 12px 115px}
+ .topbar{padding-inline:12px;gap:8px}
+ .brand small{display:none}
+ .brand b{font-size:16px}
+ .hero{padding:22px 12px 12px;border-radius:22px}
+ .hero h1{font-size:clamp(32px,8vw,42px);margin:9px 0 4px}
+ .hero h1 br,.hero h1 em{display:none}
+ .hero .hero-intro{font-size:13px;margin:0 0 12px;max-width:none}
+ .hero-star{top:22px;right:13px;width:43px}
+ .hero-panel{padding:12px}
+ .hero-panel .total{font-size:40px}
+ .hero-panel .progress{margin-top:12px}
+ .hero-stats{margin-top:10px;padding-top:8px}
+ #log{margin-top:11px;min-height:44px}
+ #journey #map{height:clamp(210px,34svh,308px);max-height:none}
+}
+@media(max-width:480px){
+ .calendar{gap:3px}
+ .day{min-height:45px;padding:3px 0;border-radius:8px}
+ .day-mileage,.calendar-wide-note{display:none}
+ .day[aria-pressed="true"]{outline:2px solid var(--pine);outline-offset:-2px}
+ .day.today[aria-pressed="true"]{outline-offset:1px}
+ .calendar-selection{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:10px;margin-top:10px;border-top:1px solid var(--line)}
+ #editSelectedDay{min-height:44px;flex:none}
+}
 </style></head><body>
-<header class="topbar"><div class="brand"><span class="brand-star" aria-hidden="true">✦</span><div><b>Road to Bethlehem</b><small>The Christmas Journey · 2026</small></div></div><button id="account" disabled>Connecting…</button></header>
-<main><div id="status" class="status" role="status">Connecting to Firebase…</div>
+<header class="topbar"><div class="brand"><span class="brand-star" aria-hidden="true">✦</span><div><b>Road to Bethlehem</b><small>The Christmas Journey · 2026</small><div id="status" class="status" role="status">Connecting…</div></div></div><button id="account" disabled>Connecting…</button></header>
+<main>
 <section id="home">
 <div class="hero">
  <div class="snow" aria-hidden="true"></div>
  <div class="festive-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
  <svg class="hero-star" viewBox="0 0 100 130" aria-hidden="true"><circle cx="50" cy="44" r="40" fill="#ffe3a1" opacity=".18"/><path d="M50 2L55 39L88 44L55 49L50 128L45 49L12 44L45 39Z" fill="#fff1cc"/><path d="M50 22L52.5 41.5L72 44L52.5 46.5L50 70L47.5 46.5L28 44L47.5 41.5Z" fill="#fff"/></svg>
  <svg class="land" viewBox="0 0 400 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 92Q70 58 140 76T280 60T400 70V140H0Z" fill="#244a3c" opacity=".75"/><g fill="#10251f"><path d="M250 96v-14h12v-8h9v8h7v-12a8 8 0 0 1 16 0v12h9v-20h3v-6h4v6h3v20h11v-9h14v23z"/></g><g fill="#f1d495" opacity=".85"><rect x="256" y="86" width="2.5" height="3.5"/><rect x="284" y="82" width="2.5" height="3.5"/><rect x="304" y="78" width="2.5" height="3.5"/><rect x="326" y="88" width="2.5" height="3.5"/></g><path d="M0 140V108Q90 84 190 102T400 94V140Z" fill="#0f241d"/></svg>
- <div class="hero-copy"><div class="chip" id="dayLabel">December 1–25 · 90 miles</div><h1>Follow the star.<br><em>Every step counts.</em></h1><p>One Christmas. 25 days. Every bit of daily movement brings you closer to Bethlehem.</p></div>
+ <div class="hero-copy"><div class="chip" id="dayLabel">December 1–25 · 90 miles</div><h1>Follow the star.<br><em>Every step counts.</em></h1><p class="hero-intro">Every step brings you closer to Bethlehem.</p></div>
  <div class="hero-panel"><div class="panel-label">Your journey</div><div class="spread"><div class="total" id="myTotal"><span class="skeleton" aria-hidden="true" style="width:110px;height:34px"></span></div><span id="percent"></span></div><div class="progress"><i id="myBar"></i></div><div class="spread route-ends"><span>Nazareth</span><span>Bethlehem ✦</span></div><div class="hero-stats" id="stats"></div><button id="log" disabled class="primary wide">＋ Log daily activity</button><button id="undoWalk" class="secondary wide small" hidden disabled>↶ Undo last entry</button></div>
 </div>
 <section aria-labelledby="calendarTitle">
- <h2 class="sec" id="calendarTitle">Your Advent calendar</h2><div class="card"><div class="calendar" id="calendar"></div><p class="sub calendar-note">Tap any date so far to log or edit that day's total. No daily minimum; every step counts.</p></div>
+ <h2 class="sec" id="calendarTitle">Your Advent calendar</h2><div class="card"><div class="calendar" id="calendar"></div>
+ <div id="calendarSelection" class="calendar-selection" hidden><div><b id="selectedDate"></b><div class="sub" id="selectedMileage" aria-live="polite"></div></div><button type="button" class="secondary small" id="editSelectedDay">Log day</button></div>
+ <p class="sub calendar-note calendar-wide-note">Tap any date so far to log or edit that day's total.</p></div>
 </section>
 <div id="arrival" hidden class="card arrival"></div>
+<section aria-labelledby="milestoneTitle">
+ <h2 class="sec" id="milestoneTitle">Journey milestones</h2>
+ <div class="card milestone-list" id="milestones"></div>
+</section>
  <div class="card scripture"><div class="eyebrow">The reason for the journey</div><p class="quote">“And Joseph also went up from Galilee, out of the city of Nazareth, into Judaea, unto the city of David, which is called Bethlehem.”</p><span class="sub">Luke 2:4 · KJV</span></div>
 <details class="card home-rules">
  <summary>Challenge rules</summary>
@@ -278,14 +321,6 @@ textarea{resize:vertical}input[type=file]{font-size:13px;padding:10px}
 </div></div>
 <p class="sub">Illustrative route via the Jordan Valley and Jericho, scaled to 90 challenge miles.</p>
 <h2 class="sec">Traveling companions</h2><div id="mapList"></div>
-<div class="grid">
-<div>
- <h2 class="sec">Journey milestones</h2><div class="card" id="milestones"></div>
-</div>
-<div>
- <h2 class="sec">Journey postcards</h2><div id="postcards"></div>
-</div>
-</div>
 </section>
 <dialog id="mapFull" aria-labelledby="mapFullTitle"><div class="spread"><h3 id="mapFullTitle">Journey map</h3><button class="close" id="closeMap" type="button" aria-label="Exit full screen">×</button></div></dialog>
 <section id="board" hidden><div class="eyebrow">The fellowship</div><h2 class="sec">Leaderboard</h2><p class="sub">Ranked by total distance. Everyone who reaches 90 miles finishes the journey.</p><div class="card fellowship-total" id="group"></div><div id="ranks"></div></section>
@@ -348,7 +383,7 @@ function skeleton(width,height=12){
 function skeletonCards(count,height=14){
  return `<div class="skeleton-stack" aria-hidden="true">${Array.from({length:count},()=>`<div class="card skeleton-card">${skeleton(52,height)}${skeleton(32)}${skeleton(90,8)}</div>`).join('')}</div>`;
 }
-const dataPanels=['myTotal','stats','calendar','milestones','postcards','group','ranks','posts','mapLocation','mapList'];
+const dataPanels=['myTotal','stats','calendar','milestones','group','ranks','posts','mapLocation','mapList'];
 function renderUnavailable(){
  const pending=loadState==='loading',signedOut=loadState==='signed-out';
  const message=signedOut?'Sign in with Google to see challenge activity.':'Live challenge data is unavailable.';
@@ -356,6 +391,7 @@ function renderUnavailable(){
  if($('entry').open&&!saving&&!me)$('entry').close();
  $('undoWalk').hidden=true;
  $('arrival').hidden=true;
+ $('calendarSelection').hidden=true;
  $('myBar').style.width='0%';
  $('percent').textContent='';
  $('log').disabled=$('feedLog').disabled=!signedOut;
@@ -363,7 +399,7 @@ function renderUnavailable(){
  const placeholders={
   myTotal:skeleton(95,34),stats:Array.from({length:2},()=>`<div class="hero-stat">${skeleton(42,22)}${skeleton(80,10)}</div>`).join(''),
   calendar:`<div class="skeleton-calendar skeleton-stack">${skeleton(100,130)}</div>`,
-  milestones:skeletonCards(2),postcards:skeletonCards(2,40),group:skeleton(60,46),
+  milestones:`<div class="skeleton-stack" aria-hidden="true">${skeleton(75,34)}${skeleton(65,34)}${skeleton(78,34)}</div>`,group:skeleton(60,46),
   ranks:skeletonCards(4),posts:skeletonCards(3,84),mapLocation:skeleton(65,34),mapList:skeletonCards(3)
  };
  for(const id of dataPanels){
@@ -372,13 +408,48 @@ function renderUnavailable(){
  }
  if(tab==='journey')drawMap([]);
 }
+const compactCalendar=matchMedia('(max-width:480px)');
+let calendarDay='',calendarMiles={};
+const calendarDateFormat=new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',timeZone:'UTC'});
+function selectCalendarDay(date){
+ calendarDay=date;
+ const label=calendarDateFormat.format(new Date(date+'T00:00:00Z'));
+ const miles=calendarMiles[date]||0;
+ $('selectedDate').textContent=label;
+ $('selectedMileage').textContent=miles?fmt(miles)+' mi logged':'No activity logged';
+ $('editSelectedDay').textContent=miles?'Edit day':'Log day';
+ $('editSelectedDay').setAttribute('aria-label',(miles?'Edit ':'Log ')+label+' activity');
+ for(const button of $('calendar').querySelectorAll('[data-day]')){
+  if(compactCalendar.matches&&!button.disabled)button.setAttribute('aria-pressed',String(button.dataset.day===date));
+  else button.removeAttribute('aria-pressed');
+ }
+}
+function renderCalendar(days,today){
+ calendarMiles=days;
+ const canLog=!!me&&walksReady&&today>=START;
+ const availableDate=today<END?today:END;
+ const weekdays=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(day=>`<div class="sub" style="text-align:center" aria-label="${day}">${day[0]}</div>`).join('');
+ const buttons=Array.from({length:25},(_,i)=>{
+  const date=`2026-12-${String(i+1).padStart(2,'0')}`;
+  const miles=days[date]||0;
+  const label=`December ${i+1}${miles?', '+fmt(miles)+' miles logged':''}`;
+  return `<button type="button" data-day="${date}" aria-label="${label}" ${date===today?'aria-current="date"':''} ${!canLog||date>today?'disabled':''} class="day ${miles?'done':''} ${date===today?'today':''} ${date>today?'future':''} ${i===24?'xmas':''}"><span class="day-title"><b>${i+1}</b>${miles?'<span class="day-check" aria-hidden="true">✓</span>':''}</span><span class="day-mileage" aria-hidden="true">${miles?fmt(miles)+' mi':i===24?'✦':'—'}</span></button>`;
+ }).join('');
+ setHTML('calendar',weekdays+'<div></div><div></div>'+buttons);
+ $('calendarSelection').hidden=!canLog;
+ if(canLog)selectCalendarDay(calendarDay>=START&&calendarDay<=availableDate?calendarDay:availableDate);
+}
+compactCalendar.addEventListener('change',()=>{
+ if(loadState==='ready')render();
+});
+$('editSelectedDay').onclick=()=>openLog(calendarDay);
 function render(){
  $('account').disabled=!DEMO&&!authKnown&&!authFailed;
  setHTML('account',me?avatar(players.find(p=>p.uid===me.uid)||me)+`<span class="accountname">${esc(me.name)}</span>`:authFailed?'Retry connection':authKnown?'Sign in':'Connecting…');
  if(loadState!=='ready'){renderUnavailable();return}
  for(const id of dataPanels)$(id).setAttribute('aria-busy','false');
  $('log').textContent='＋ Log daily activity';
- renderUndo();let list=totals(),p=list.find(x=>x.uid===me?.uid)||{...me,total:0,days:{},count:0},d=dateKey(),day=d<START?0:d>END?25:Number(d.slice(-2)),remaining=d>END?0:26-Math.max(1,day)-(p.days[d]?1:0),left=Math.max(0,90-p.total);$('dayLabel').textContent=`${d<START?'December 1–25':d>END?'Journey complete':'Day '+day+' of 25'} · 90 miles`;$('myTotal').innerHTML=`${fmt(p.total)} <small>/ 90 mi</small>`;$('percent').textContent=Math.floor(pct(p.total))+'%';$('myBar').style.width=pct(p.total)+'%';setHTML('stats',[[fmt(left),'Miles remaining'],[left===0?'0':remaining?fmt(left/remaining):'—','Mi/day needed']].map(([value,label])=>`<div class="hero-stat"><b>${value}</b><span>${label}</span></div>`).join(''));$('log').disabled=$('feedLog').disabled=!!me&&!walksReady;setHTML('calendar',['S','M','T','W','T','F','S'].map(x=>`<div class="sub" style="text-align:center">${x}</div>`).join('')+'<div></div><div></div>'+Array.from({length:25},(_,i)=>{let k=`2026-12-${String(i+1).padStart(2,'0')}`,n=p.days[k]||0;return `<button type="button" data-day="${k}" ${k>d||!me||!walksReady?'disabled':''} class="day ${n?'done':''} ${k===d?'today':''} ${k>d?'future':''} ${i===24?'xmas':''}"><b>${i+1}</b>${n?fmt(n)+' mi':i===24?'✦':'—'}</button>`}).join(''));setHTML('milestones',stops.map(s=>`<div class="milestone ${p.total>=s.m?'reached':''}"><span class="dot">${p.total>=s.m?'✓':'·'}</span><div style="flex:1"><b>${s.name}</b><div class="sub">${fmt(s.m)} virtual mi</div></div></div>`).join(''));setHTML('group',`<div class="spread"><div><div class="eyebrow">Together we have walked</div><div style="font-size:32px;font-weight:800">${fmt(list.reduce((s,p)=>s+p.total,0))} mi</div></div><span class="star">✦</span></div><p class="sub">${list.length} walkers · ${list.filter(x=>x.total>=90).length} arrived</p><div class="bar"><i style="width:${list.length?list.reduce((s,p)=>s+pct(p.total),0)/list.length:0}%"></i></div>`);setHTML('ranks',rankRows(list));renderCompanions(list,p);renderFeed();renderExtras(p);if(tab==='journey')drawMap(list)}
+ renderUndo();let list=totals(),p=list.find(x=>x.uid===me?.uid)||{...me,total:0,days:{},count:0},d=dateKey(),day=d<START?0:d>END?25:Number(d.slice(-2)),remaining=d>END?0:26-Math.max(1,day)-(p.days[d]?1:0),left=Math.max(0,90-p.total);$('dayLabel').textContent=`${d<START?'December 1–25':d>END?'Journey complete':'Day '+day+' of 25'} · 90 miles`;$('myTotal').innerHTML=`${fmt(p.total)} <small>/ 90 mi</small>`;$('percent').textContent=Math.floor(pct(p.total))+'%';$('myBar').style.width=pct(p.total)+'%';setHTML('stats',[[fmt(left),'Miles remaining'],[left===0?'0':remaining?fmt(left/remaining):'—','Mi/day needed']].map(([value,label])=>`<div class="hero-stat"><b>${value}</b><span>${label}</span></div>`).join(''));$('log').disabled=$('feedLog').disabled=!!me&&!walksReady;renderCalendar(p.days,d);setHTML('group',`<div class="spread"><div><div class="eyebrow">Together we have walked</div><div style="font-size:32px;font-weight:800">${fmt(list.reduce((s,p)=>s+p.total,0))} mi</div></div><span class="star">✦</span></div><p class="sub">${list.length} walkers · ${list.filter(x=>x.total>=90).length} arrived</p><div class="bar"><i style="width:${list.length?list.reduce((s,p)=>s+pct(p.total),0)/list.length:0}%"></i></div>`);setHTML('ranks',rankRows(list));renderCompanions(list,p);renderFeed();renderExtras(p);if(tab==='journey')drawMap(list)}
 function formatDuration(minutes){const total=Math.max(0,Math.round(Number(minutes||0)*60));const h=Math.floor(total/3600),m=Math.floor(total/60)%60,sec=total%60;return (h?h+':'+String(m).padStart(2,'0'):String(m))+':'+String(sec).padStart(2,'0')}
 // Virtual journey captions: derived from dated activity, never from real GPS.
 // Each stretch offers interchangeable scenery and endings, selected deterministically.
@@ -510,7 +581,7 @@ $('undoWalk').addEventListener('click',async()=>{const w=lastWalk();if(!w||undoB
 function persist(){localStorage.setItem('bethlehem2026_demo',JSON.stringify(walks.filter(w=>w.uid==='demo-me')))}
 async function login(){if(DEMO){me=players[0];render();return}if(authFailed){location.reload();return}if(!auth||!authKnown)return;try{await A.signInWithPopup(auth,new A.GoogleAuthProvider())}catch(e){if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment'].includes(e.code)){try{await A.signInWithRedirect(auth,new A.GoogleAuthProvider())}catch(redirectError){status('Sign-in failed: '+redirectError.message,true)}}else status('Sign-in failed: '+e.message,true)}}
 $('walkForm').addEventListener('submit',async e=>{e.preventDefault();let uid=me?.uid;if(!uid||saving)return;if(!walksReady||loadState!=='ready'){$('formError').textContent='Wait for live data to reconnect before saving.';return}let date=$('date').value,steps=distanceMode==='steps'?Number($('steps').value):null,miles=steps===null?Number($('miles').value):stepsToMiles(steps);if((steps!==null&&(!Number.isInteger(steps)||steps<10||steps>180000))||date<START||date>END||date>dateKey()||!Number.isFinite(miles)||miles<.01||miles>90){$('formError').textContent='Check date and daily distance.';return}const prior=dailyRows(date);if(prior.map(x=>x.id).join()!==editRows.map(x=>x.id).join()||prior.some((x,i)=>x.created!==editRows[i].created)){loadDay();$('formError').textContent='This day changed on another device. Review the latest total and try again.';return}if(prior.length>1&&!confirm('Replace all older entries for this date with this one daily total? Only the latest note and screenshot are retained unless changed.'))return;saving=true;$('save').disabled=true;$('date').disabled=true;$('save').textContent='Saving…';try{let photo=$('picture').files[0]?await compress($('picture').files[0]):$('removePhoto').checked?'':originalPhoto;if(me?.uid!==uid||!walksReady)throw Error('Your session changed. Reopen the activity form.');let w={uid,name:me.name,date,miles,minutes:0,note:$('caption').value.trim(),photo,created:Date.now(),...(steps===null?{}:{steps,stepsPerMile:STEPS_PER_MILE})};const id=uid+'_'+date;if(DEMO){const old=walks;walks=[...walks.filter(x=>!prior.some(y=>y.id===x.id)&&x.id!==id),{...w,id}];try{persist()}catch(e){walks=old;throw e}render()}else{const batch=F.writeBatch(db);batch.set(F.doc(db,WALKS,id),w);for(const x of prior)if(x.id!==id)batch.delete(F.doc(db,WALKS,x.id));await batch.commit()}$('entry').close()}catch(e){$('formError').textContent='Could not save: '+e.message}finally{saving=false;$('date').disabled=false;$('save').disabled=false;$('save').textContent=editRows.length?'Update daily total':'Save daily activity'}});
-document.addEventListener('click',async e=>{let b=e.target.closest('button');if(b?.dataset.tab)switchTab(b.dataset.tab);if(b?.dataset.day)openLog(b.dataset.day);if(b?.dataset.close&&!(b.dataset.close==='entry'&&saving))$(b.dataset.close).close();if(b?.id==='more'){feedLimit+=30;renderFeed()}if(b?.dataset.delete){let w=walks.find(x=>x.id===b.dataset.delete);if(!walksReady||!w||w.uid!==me?.uid||!confirm('Delete this activity entry? Mileage will be removed.'))return;try{if(DEMO){let old=walks;walks=walks.filter(x=>x.id!==w.id);try{persist()}catch(e){walks=old;throw e}render()}else await F.deleteDoc(F.doc(db,WALKS,w.id))}catch(e){status('Delete failed: '+e.message,true)}}const attachment=e.target.closest('[data-photo]');if(attachment){const img=attachment.querySelector('img');if(img){$('fullPhoto').src=img.src;$('photoDialog').showModal()}}});
+document.addEventListener('click',async e=>{let b=e.target.closest('button');if(b?.dataset.tab)switchTab(b.dataset.tab);if(b?.dataset.day){if(b.closest('#calendar')&&compactCalendar.matches)selectCalendarDay(b.dataset.day);else openLog(b.dataset.day)}if(b?.dataset.close&&!(b.dataset.close==='entry'&&saving))$(b.dataset.close).close();if(b?.id==='more'){feedLimit+=30;renderFeed()}if(b?.dataset.delete){let w=walks.find(x=>x.id===b.dataset.delete);if(!walksReady||!w||w.uid!==me?.uid||!confirm('Delete this activity entry? Mileage will be removed.'))return;try{if(DEMO){let old=walks;walks=walks.filter(x=>x.id!==w.id);try{persist()}catch(e){walks=old;throw e}render()}else await F.deleteDoc(F.doc(db,WALKS,w.id))}catch(e){status('Delete failed: '+e.message,true)}}const attachment=e.target.closest('[data-photo]');if(attachment){const img=attachment.querySelector('img');if(img){$('fullPhoto').src=img.src;$('photoDialog').showModal()}}});
 // Profile pictures: small square JPEGs stored in the existing player document.
 let cropImage=null,cropAngle=0,cropX=0,cropY=0,cropDrag=null,profileBusy=false,loadVersion=0;
 const profilePlayer=()=>players.find(p=>p.uid===me?.uid)||me;
@@ -537,7 +608,19 @@ document.addEventListener('submit',async e=>{const form=e.target;if(!form.matche
 function showPlayer(uid){const list=totals(),p=list.find(x=>x.uid===uid);if(!p)return;const values=Object.values(p.days),dates=Object.keys(p.days).sort();let streak=0,bestStreak=0,prev=0;for(const d of dates){const n=Number(d.slice(-2));streak=n===prev+1?streak+1:1;bestStreak=Math.max(bestStreak,streak);prev=n}const nowDay=dateKey();if(dates.at(-1)!==nowDay&&Date.parse(nowDay)-Date.parse(dates.at(-1))!==86400000)streak=0;const max=Math.max(3.6,...values),bars=Array.from({length:25},(_,i)=>{const d=START.slice(0,8)+String(i+1).padStart(2,'0'),v=p.days[d]||0;return `<rect x="${25+i*11.4}" y="${105-v/max*85}" width="8" height="${v/max*85}" rx="2" fill="#65936b"><title>Dec ${i+1}: ${fmt(v)} mi</title></rect>`}).join('');$('playerDetails').innerHTML=`<div class="profile-center">${avatar(p)}<h2>${esc(p.name)}</h2><p class="sub">Rank ${list.indexOf(p)+1} · ${esc(stops.filter(s=>s.m<=p.total).at(-1).name)}${p.total>=90?' · Arrived':''}</p></div><div class="profilegrid">${[[fmt(p.total)+' mi','Total distance'],[fmt(p.count?p.total/p.count:0)+' mi','Average logged day'],[fmt(Math.max(0,...values))+' mi','Best day'],[streak+' days','Current streak'],[bestStreak+' days','Longest streak'],[p.count+' / 25','Days logged']].map(([v,k])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('')}</div><h3>Daily mileage</h3><svg viewBox="0 0 320 125" width="100%" role="img" aria-label="Daily mileage chart"><line x1="25" x2="315" y1="${105-3.6/max*85}" y2="${105-3.6/max*85}" stroke="#b7924b" stroke-dasharray="4 3"/>${bars}<text x="25" y="120" font-size="9" fill="currentColor">Dec 1</text><text x="286" y="120" font-size="9" fill="currentColor">25</text></svg><p class="sub">Gold line: 3.6-mile daily target.</p><h3>Daily history</h3>${dates.reverse().map(d=>`<div class="spread" style="padding:7px 0"><span>${esc(d)}</span><b>${fmt(p.days[d])} mi</b></div>`).join('')||'<p class="sub">No entries yet.</p>'}`;$('playerDialog').showModal()}
 const postcardFacts=['A hillside city in Lower Galilee, remembered as Jesus’ childhood home.','A broad agricultural valley framed by the hills of Galilee.','An ancient settlement near the junction of the Jezreel and Jordan valleys.','A long valley corridor alongside the Jordan River.','An oasis near the Dead Sea, surrounded by arid hills.','A historic hilltop city in the Judean mountains.','The destination of the Christmas journey, remembered as the birthplace of Jesus.'];
 function landscape(i){return `<svg viewBox="0 0 340 92" aria-hidden="true"><rect width="340" height="92" fill="#e3d8b7"/><circle cx="${245-i*14}" cy="22" r="13" fill="#e9bd70"/><path d="M0 80Q65 ${18+i*5} 130 59T340 39V92H0Z" fill="#9aa684"/><path d="M0 92Q80 52 170 76T340 59V92Z" fill="#4f7158"/><path d="M170 92Q140 70 205 54" stroke="#e9d7af" stroke-width="5" fill="none"/></svg>`}
-function renderExtras(p){setHTML('postcards',stops.map((s,i)=>`<div class="card postcard ${p.total<s.m?'locked':''}">${p.total>=s.m?landscape(i):''}<div class="postcard-copy"><div class="eyebrow">${p.total>=s.m?'✦ Discovered':'◇ Locked'} · ${fmt(s.m)} mi</div><h3>${esc(s.name)}</h3><p class="sub">${p.total>=s.m?postcardFacts[i]:'Keep moving to unlock this postcard.'}</p></div></div>`).join(''));$('arrival').hidden=p.total<90||!me;if(!$('arrival').hidden){$('arrival').innerHTML='<div class="star">✦</div><h2>You’ve arrived in Bethlehem.</h2><p>90 miles. One Christmas journey.</p><p>“We have seen his star in the east, and are come to worship him.”</p><small>Matthew 2:2 · KJV</small><button class="primary wide" id="certificate" style="margin-top:12px">Download completion certificate</button>';const key='arrival2026_'+me.uid;if(!localStorage.getItem(key)){localStorage.setItem(key,'1');celebrate()}}else if(me){localStorage.removeItem('arrival2026_'+me.uid)}}
+function renderExtras(p){
+ const opened=new Set([...$('milestones').querySelectorAll('details[open]')].map(row=>row.dataset.stop));
+ const unlocked=stops.map(stop=>!!me&&p.total>=stop.m);
+ setHTML('milestones',stops.map((stop,i)=>{
+  const reached=unlocked[i];
+  const row=`<span class="milestone-dot" aria-hidden="true">${reached?'✓':'·'}</span><span class="milestone-copy"><b>${esc(stop.name)}</b><span class="sub">${fmt(stop.m)} mi · ${reached?'View postcard':'Postcard locked'}</span></span>`;
+  if(!reached)return `<div class="milestone-stop milestone-row">${row}</div>`;
+  return `<details class="milestone-stop" data-stop="${i}"${opened.has(String(i))?' open':''}>
+   <summary class="milestone-row">${row}<span class="milestone-chevron" aria-hidden="true">›</span></summary>
+   <div class="milestone-postcard">${landscape(i)}<p class="sub">${esc(postcardFacts[i])}</p></div>
+  </details>`;
+ }).join(''),'milestones:'+unlocked.map(Number).join(''));
+ $('arrival').hidden=p.total<90||!me;if(!$('arrival').hidden){$('arrival').innerHTML='<div class="star">✦</div><h2>You’ve arrived in Bethlehem.</h2><p>90 miles. One Christmas journey.</p><p>“We have seen his star in the east, and are come to worship him.”</p><small>Matthew 2:2 · KJV</small><button class="primary wide" id="certificate" style="margin-top:12px">Download completion certificate</button>';const key='arrival2026_'+me.uid;if(!localStorage.getItem(key)){localStorage.setItem(key,'1');celebrate()}}else if(me){localStorage.removeItem('arrival2026_'+me.uid)}}
 function celebrate(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.body.classList.contains('no-festive'))return;for(let i=0;i<36;i++){const el=document.createElement('span');el.textContent='✦';Object.assign(el.style,{position:'fixed',left:Math.random()*100+'vw',top:'-20px',color:'#e8bd72',zIndex:9999,pointerEvents:'none'});document.body.append(el);el.animate([{transform:'translateY(0) rotate(0)'},{transform:'translateY(105vh) rotate(360deg)'}],{duration:1600+Math.random()*1800}).onfinish=()=>el.remove()}}
 document.addEventListener('click',e=>{if(e.target.id!=='certificate'||!me)return;const p=totals().find(x=>x.uid===me.uid);if(!p||p.total<90)return;const c=document.createElement('canvas');c.width=1200;c.height=850;const g=c.getContext('2d');g.fillStyle='#15382d';g.fillRect(0,0,1200,850);g.strokeStyle='#e8bd72';g.lineWidth=6;g.strokeRect(35,35,1130,780);g.textAlign='center';g.fillStyle='#e8bd72';g.font='75px Georgia';g.fillText('✦',600,150);g.font='28px Georgia';g.fillText('ROAD TO BETHLEHEM · DECEMBER 2026',600,225);g.fillStyle='#fffdf7';g.font='55px Georgia';g.fillText('Certificate of Completion',600,330);g.font='bold 64px Georgia';g.fillText(p.name,600,440,1050);g.font='36px Georgia';g.fillText('90 miles · 25 days · One destination',600,540);g.font='27px Georgia';g.fillText('Every step counts.',600,640);const a=document.createElement('a');a.download='Bethlehem-certificate.png';a.href=c.toDataURL('image/png');a.click()});
 $('nightToggle').checked=localStorage.getItem('bethlehemNight')==='1';$('festiveToggle').checked=localStorage.getItem('bethlehemFestive')!=='0';function applyTheme(){document.body.classList.toggle('night',$('nightToggle').checked);document.body.classList.toggle('no-festive',!$('festiveToggle').checked)}applyTheme();$('nightToggle').onchange=()=>{localStorage.setItem('bethlehemNight',$('nightToggle').checked?'1':'0');applyTheme()};$('festiveToggle').onchange=()=>{localStorage.setItem('bethlehemFestive',$('festiveToggle').checked?'1':'0');applyTheme()};document.querySelector('.snow').innerHTML=Array.from({length:18},(_,i)=>`<i style="left:${i*37%100}%;font-size:${5+i%7}px;animation-duration:${8+i%7}s;animation-delay:-${i%10}s">•</i>`).join('');
@@ -558,7 +641,7 @@ if(DEMO){socialReady=true;players=[{uid:'demo-me',name:'You'},{uid:'demo-1',name
    loadState='ready';
    if(joinError)status(joinError,true);
    else if(!walksReady)status('Offline or reconnecting · showing last synced activity');
-   else status(pendingWrites?'Syncing changes…':'Live · shared with signed-in walkers');
+   else status(pendingWrites?'Syncing changes…':'Live sync');
   }
   render();
  }
@@ -585,7 +668,7 @@ if(DEMO){socialReady=true;players=[{uid:'demo-me',name:'You'},{uid:'demo-1',name
    unsubs=[];players=[];walks=[];social=[];socialReady=false;socialError=false;
    drafts.clear();openComments.clear();openReactions.clear();
    playersKnown=walksKnown=walksReady=pendingWrites=false;dataError=joinError='';
-   authKnown=true;authFailed=false;
+   authKnown=true;authFailed=false;calendarDay='';
    if(me?.uid!==u?.uid){
     for(const id of ['entry','profile','playerDialog','photoDialog'])if($(id).open)$(id).close();
    }
