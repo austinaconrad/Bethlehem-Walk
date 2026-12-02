@@ -292,6 +292,15 @@ textarea{resize:vertical}input[type=file]{font-size:13px;padding:10px}
  .calendar-selection{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:10px;margin-top:10px;border-top:1px solid var(--line)}
  #editSelectedDay{min-height:44px;flex:none}
 }
+
+/* Save feedback and milestone stamp */
+#saveNotice{position:fixed;z-index:650;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100% - 24px),390px);margin:0;padding:11px 12px;display:grid;grid-template-columns:1fr auto;gap:5px 10px;border-color:var(--gold);box-shadow:0 10px 28px #0004}
+#saveNotice .sub{margin:2px 0 0}#saveNotice [id="viewUnlocked"]{justify-self:start;min-height:44px}
+#dismissSaveNotice{grid-column:2;grid-row:1 / span 2;align-self:start;min-width:44px;min-height:44px}
+.save-announcer{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.milestone-stamp{flex:none;display:inline-flex;gap:3px;align-items:center;border:1px dashed #c19037;border-radius:5px;background:#f3dba9;color:#60420e;padding:3px 6px;font-size:10px;font-weight:800;white-space:nowrap;transform:rotate(-4deg)}
+.pin.photo-pin.self-pin,.journey-cluster.self-pin{border-color:#edbd5d;outline:2px solid #ffe2a4;box-shadow:0 0 0 3px #563a16,0 2px 8px #0007}
+.self-pin-label{position:absolute;left:50%;top:100%;transform:translate(-50%,2px);padding:1px 5px;border-radius:5px;background:#ffe2a4;color:#37250b;font:800 10px/1.3 var(--body);white-space:nowrap;pointer-events:none}
 </style></head><body>
 <header class="topbar"><div class="brand"><span class="brand-star" aria-hidden="true">✦</span><div><b>Road to Bethlehem</b><small>The Christmas Journey · 2026</small><div id="status" class="status" role="status">Connecting…</div></div></div><button id="account" disabled>Connecting…</button></header>
 <main>
@@ -332,7 +341,7 @@ textarea{resize:vertical}input[type=file]{font-size:13px;padding:10px}
 </section>
 <div id="arrival" hidden class="card arrival"></div>
 <section aria-labelledby="milestoneTitle">
- <h2 class="sec" id="milestoneTitle">Journey milestones</h2>
+ <h2 class="sec" id="milestoneTitle" tabindex="-1">Journey milestones</h2>
  <div class="card milestone-list" id="milestones"></div>
 </section>
  <div class="card scripture"><div class="eyebrow">The reason for the journey</div><p class="quote">“And Joseph also went up from Galilee, out of the city of Nazareth, into Judaea, unto the city of David, which is called Bethlehem.”</p><span class="sub">Luke 2:4 · KJV</span></div>
@@ -360,6 +369,12 @@ textarea{resize:vertical}input[type=file]{font-size:13px;padding:10px}
 <section id="board" hidden><div class="eyebrow">The fellowship</div><h2 class="sec">Leaderboard</h2><p class="sub">Ranked by total distance. Everyone who reaches 90 miles finishes the journey.</p><div class="card fellowship-total" id="group"></div><div id="ranks"></div></section>
 <section id="feed" hidden><div class="feed-head"><h2 class="sec">Journey feed</h2><button class="primary small" id="feedLog" disabled>＋ Log activity</button></div><p class="sub" style="margin-top:0">Celebrate every step together.</p><div id="posts" class="feedgrid"></div></section>
 <div class="foot">NAZARETH ✦ BETHLEHEM · DECEMBER 2026</div></main>
+<div id="saveAnnouncement" class="save-announcer" role="status" aria-atomic="true"></div>
+<div id="saveNotice" class="card" role="group" aria-label="Activity saved" hidden>
+ <div><b id="saveNoticeText"></b><p id="unlockNoticeText" class="sub" hidden></p></div>
+ <button type="button" class="close" id="dismissSaveNotice" aria-label="Dismiss save confirmation">×</button>
+ <button type="button" class="secondary small" id="viewUnlocked" hidden>View postcard</button>
+</div>
 <nav class="nav" aria-label="Main navigation"><button data-tab="home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Home</button><button data-tab="journey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Journey</button><button data-tab="board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Ranks</button><button data-tab="feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Feed</button></nav><dialog id="entry" aria-labelledby="entryTitle">
 <div class="spread entry-heading"><h3 id="entryTitle">Log daily activity</h3><button type="button" class="close" data-close="entry" aria-label="Close">×</button></div>
 <form id="walkForm">
@@ -582,21 +597,24 @@ function drawMap(list){
  $('locateMe').disabled=!list.some(p=>p.uid===me?.uid);
  map.invalidateSize();
  const ordered=[...list].sort((a,b)=>a.uid.localeCompare(b.uid));
- const sig=ordered.map(p=>[p.uid,p.name,p.total.toFixed(4),captionHash(p.avatar||'')].join('|')).join(';');
+ const sig=(me?.uid||'')+';'+ordered.map(p=>[p.uid,p.name,p.total.toFixed(4),captionHash(p.avatar||'')].join('|')).join(';');
  if(sig===lastMapSig)return;
  lastMapSig=sig;
  markers.clearLayers();
  playerPins.clear();
- const popup=p=>`<div class="map-popup-person">${avatar(p)}<div><b>${esc(p.name)}</b><br>${fmt(p.total)} / 90 mi</div></div>`;
+ const popup=p=>`<div class="map-popup-person">${avatar(p)}<div><b>${esc(p.name)}${p.uid===me?.uid?' · You':''}</b><br>${fmt(p.total)} / 90 mi</div></div>`;
+ const youLabel='<span class="self-pin-label" aria-hidden="true">You</span>';
+ const pinHtml=(p,color)=>{const own=p.uid===me?.uid;return `<div class="pin photo-pin${own?' self-pin':''}" style="--pin:${color}">${avatar(p)}</div>${own?youLabel:''}`};
+ const pinTitle=p=>p.name+(p.uid===me?.uid?' (You)':'');
  if(typeof markers.getVisibleParent==='function'){
-  const pins=ordered.map((p,i)=>L.marker(position(p.total),{icon:L.divIcon({className:'walker-map-icon',html:`<div class="pin photo-pin" style="--pin:${colors[i%colors.length]}">${avatar(p)}</div>`,iconSize:[34,34],iconAnchor:[17,17],popupAnchor:[0,-17]}),title:p.name}).bindPopup(popup(p)));markers.addLayers(pins);
+  const pins=ordered.map((p,i)=>L.marker(position(p.total),{icon:L.divIcon({className:'walker-map-icon',html:pinHtml(p,colors[i%colors.length]),iconSize:[34,34],iconAnchor:[17,17],popupAnchor:[0,-17]}),title:pinTitle(p),zIndexOffset:p.uid===me?.uid?250:0}).bindPopup(popup(p)));markers.addLayers(pins);
   ordered.forEach((p,i)=>playerPins.set(p.uid,pins[i]));
  }else{
   const grouped=new Map();ordered.forEach((p,i)=>{const key=position(p.total).map(x=>x.toFixed(3)).join(',');if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push({...p,color:colors[i%colors.length]})});
-  for(const group of grouped.values()){const p=group[0],n=group.length;const pin=L.marker(position(p.total),{icon:L.divIcon({className:'walker-map-icon',html:n>1?`<span class="journey-cluster">${n}</span>`:`<div class="pin photo-pin" style="--pin:${p.color}">${avatar(p)}</div>`,iconSize:[40,40],iconAnchor:[20,20]}),title:group.map(p=>p.name).join(', ')}).addTo(markers).bindPopup(group.map(popup).join(''));for(const walker of group)playerPins.set(walker.uid,pin);}
+  for(const group of grouped.values()){const p=group[0],n=group.length,hasSelf=group.some(walker=>walker.uid===me?.uid);const pin=L.marker(position(p.total),{icon:L.divIcon({className:'walker-map-icon',html:n>1?`<span class="journey-cluster${hasSelf?' self-pin':''}">${n}</span>${hasSelf?youLabel:''}`:pinHtml(p,p.color),iconSize:[40,40],iconAnchor:[20,20]}),title:group.map(pinTitle).join(', '),zIndexOffset:hasSelf?250:0}).addTo(markers).bindPopup(group.map(popup).join(''));for(const walker of group)playerPins.set(walker.uid,pin);}
  }
 }
-function switchTab(t){tab=t;for(const b of document.querySelectorAll('[data-tab]')){b.classList.toggle('active',b.dataset.tab===t);b.setAttribute('aria-current',b.dataset.tab===t?'page':'false');$(b.dataset.tab).hidden=b.dataset.tab!==t}window.scrollTo(0,0);if(t==='journey')drawMap(loadState==='ready'?totals():[])}
+function switchTab(t){tab=t;for(const b of document.querySelectorAll('[data-tab]')){b.classList.toggle('active',b.dataset.tab===t);b.setAttribute('aria-current',b.dataset.tab===t?'page':'false');$(b.dataset.tab).hidden=b.dataset.tab!==t}window.scrollTo(0,0);if(t==='journey')drawMap(loadState==='ready'?totals():[]);if(t==='home')openPendingPostcard()}
 const STEPS_PER_MILE=2000;
 let distanceMode='miles';
 function stepsToMiles(n){return Math.round(n/STEPS_PER_MILE*100)/100}
@@ -610,8 +628,51 @@ $('date').onchange=loadDay;
 async function compress(file){if(!file)return '';if(!file.type.startsWith('image/'))throw Error('Choose an image file.');let url=URL.createObjectURL(file);try{let im=new Image();im.src=url;await im.decode();let c=document.createElement('canvas'),scale=Math.min(1,1000/Math.max(im.width,im.height));c.width=Math.max(1,Math.round(im.width*scale));c.height=Math.max(1,Math.round(im.height*scale));let ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);let q=.72,out=c.toDataURL('image/jpeg',q);while(out.length>160000&&q>.4){q-=.08;out=c.toDataURL('image/jpeg',q)}if(out.length>160000){const c2=document.createElement('canvas');c2.width=Math.max(1,Math.round(c.width*.75));c2.height=Math.max(1,Math.round(c.height*.75));const x2=c2.getContext('2d');x2.fillStyle='white';x2.fillRect(0,0,c2.width,c2.height);x2.drawImage(c,0,0,c2.width,c2.height);out=c2.toDataURL('image/jpeg',.6)}if(out.length>300000)throw Error('Image is too large. Try a smaller screenshot.');return out}finally{URL.revokeObjectURL(url)}}
 $('undoWalk').addEventListener('click',async()=>{const w=lastWalk();if(!w||undoBusy||!walksReady)return;if(!confirm(`Undo your last daily entry?\n${w.date} · ${fmt(w.miles)} mi\nThis deletes the entry and its screenshot. You can log the date again; this does not restore an earlier version.`))return;undoBusy=true;renderUndo();try{if(DEMO){const old=walks;walks=walks.filter(x=>x.id!==w.id);try{persist()}catch(e){walks=old;throw e}render()}else await F.deleteDoc(F.doc(db,WALKS,w.id));}catch(e){alert('Could not undo walk: '+e.message)}finally{undoBusy=false;renderUndo()}});
 function persist(){localStorage.setItem('bethlehem2026_demo',JSON.stringify(walks.filter(w=>w.uid==='demo-me')))}
+let saveNoticeTimer,unlockedNoticeIndex=-1,pendingPostcard=-1;
+function hideSaveNotice(){
+ clearTimeout(saveNoticeTimer);
+ $('saveNotice').hidden=true;
+ $('saveAnnouncement').textContent='';
+ unlockedNoticeIndex=-1;
+}
+function showSaveNotice(date,miles,newStops){
+ hideSaveNotice();
+ const saved=calendarDateFormat.format(new Date(date+'T00:00:00Z'))+' saved · '+fmt(miles)+' mi';
+ unlockedNoticeIndex=newStops.at(-1)??-1;
+ const unlock=newStops.length>1?'Postcards unlocked · '+newStops.map(i=>stops[i].name).join(', '):
+  unlockedNoticeIndex>=0?'Postcard unlocked · '+stops[unlockedNoticeIndex].name:'';
+ $('saveNoticeText').textContent=saved;
+ $('unlockNoticeText').textContent=unlock;
+ $('unlockNoticeText').hidden=!unlock;
+ $('viewUnlocked').hidden=!unlock;
+ $('saveNotice').hidden=false;
+ $('saveAnnouncement').textContent=[saved,unlock].filter(Boolean).join('. ');
+ if(!unlock)saveNoticeTimer=setTimeout(hideSaveNotice,8000);
+}
+function openPendingPostcard(){
+ if(pendingPostcard<0||tab!=='home')return;
+ const details=$('milestones').querySelector(`details[data-stop="${pendingPostcard}"]`);
+ if(!details)return;
+ pendingPostcard=-1;
+ details.open=true;
+ details.querySelector('summary').focus({preventScroll:true});
+ details.scrollIntoView({block:'start'});
+}
+$('dismissSaveNotice').onclick=hideSaveNotice;
+$('viewUnlocked').onclick=()=>{
+ pendingPostcard=unlockedNoticeIndex;
+ hideSaveNotice();
+ switchTab('home');
+ $('milestoneTitle').focus();
+ openPendingPostcard();
+};
 async function login(){if(DEMO){me=players[0];render();return}if(authFailed){location.reload();return}if(!auth||!authKnown)return;try{await A.signInWithPopup(auth,new A.GoogleAuthProvider())}catch(e){if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment'].includes(e.code)){try{await A.signInWithRedirect(auth,new A.GoogleAuthProvider())}catch(redirectError){status('Sign-in failed: '+redirectError.message,true)}}else status('Sign-in failed: '+e.message,true)}}
-$('walkForm').addEventListener('submit',async e=>{e.preventDefault();let uid=me?.uid;if(!uid||saving)return;if(!walksReady||loadState!=='ready'){$('formError').textContent='Wait for live data to reconnect before saving.';return}let date=$('date').value,steps=distanceMode==='steps'?Number($('steps').value):null,miles=steps===null?Number($('miles').value):stepsToMiles(steps);if((steps!==null&&(!Number.isInteger(steps)||steps<10||steps>180000))||date<START||date>END||date>dateKey()||!Number.isFinite(miles)||miles<.01||miles>90){$('formError').textContent='Check date and daily distance.';return}const prior=dailyRows(date);if(prior.map(x=>x.id).join()!==editRows.map(x=>x.id).join()||prior.some((x,i)=>x.created!==editRows[i].created)){loadDay();$('formError').textContent='This day changed on another device. Review the latest total and try again.';return}if(prior.length>1&&!confirm('Replace all older entries for this date with this one daily total? Only the latest note and screenshot are retained unless changed.'))return;saving=true;$('save').disabled=true;$('date').disabled=true;$('save').textContent='Saving…';try{let photo=$('picture').files[0]?await compress($('picture').files[0]):$('removePhoto').checked?'':originalPhoto;if(me?.uid!==uid||!walksReady)throw Error('Your session changed. Reopen the activity form.');let w={uid,name:me.name,date,miles,minutes:0,note:$('caption').value.trim(),photo,created:Date.now(),...(steps===null?{}:{steps,stepsPerMile:STEPS_PER_MILE})};const id=uid+'_'+date;if(DEMO){const old=walks;walks=[...walks.filter(x=>!prior.some(y=>y.id===x.id)&&x.id!==id),{...w,id}];try{persist()}catch(e){walks=old;throw e}render()}else{const batch=F.writeBatch(db);batch.set(F.doc(db,WALKS,id),w);for(const x of prior)if(x.id!==id)batch.delete(F.doc(db,WALKS,x.id));await batch.commit()}$('entry').close()}catch(e){$('formError').textContent='Could not save: '+e.message}finally{saving=false;$('date').disabled=false;$('save').disabled=false;$('save').textContent=editRows.length?'Update daily total':'Save daily activity'}});
+$('walkForm').addEventListener('submit',async e=>{e.preventDefault();let uid=me?.uid;if(!uid||saving)return;if(!walksReady||loadState!=='ready'){$('formError').textContent='Wait for live data to reconnect before saving.';return}let date=$('date').value,steps=distanceMode==='steps'?Number($('steps').value):null,miles=steps===null?Number($('miles').value):stepsToMiles(steps);if((steps!==null&&(!Number.isInteger(steps)||steps<10||steps>180000))||date<START||date>END||date>dateKey()||!Number.isFinite(miles)||miles<.01||miles>90){$('formError').textContent='Check date and daily distance.';return}const prior=dailyRows(date);if(prior.map(x=>x.id).join()!==editRows.map(x=>x.id).join()||prior.some((x,i)=>x.created!==editRows[i].created)){loadDay();$('formError').textContent='This day changed on another device. Review the latest total and try again.';return}if(prior.length>1&&!confirm('Replace all older entries for this date with this one daily total? Only the latest note and screenshot are retained unless changed.'))return;saving=true;$('save').disabled=true;$('date').disabled=true;$('save').textContent='Saving…';try{let photo=$('picture').files[0]?await compress($('picture').files[0]):$('removePhoto').checked?'':originalPhoto;if(me?.uid!==uid||!walksReady)throw Error('Your session changed. Reopen the activity form.');let w={uid,name:me.name,date,miles,minutes:0,note:$('caption').value.trim(),photo,created:Date.now(),...(steps===null?{}:{steps,stepsPerMile:STEPS_PER_MILE})};const id=uid+'_'+date;
+ const before=totals().find(p=>p.uid===uid)?.total||0;
+ const replaced=walks.filter(row=>row.uid===uid&&row.date===date&&Number.isFinite(row.miles)&&row.miles>0&&(row.id===id||prior.some(old=>old.id===row.id)));
+ const after=before-replaced.reduce((sum,row)=>sum+row.miles,0)+miles;
+ const newStops=stops.flatMap((stop,index)=>before<stop.m&&after>=stop.m?[index]:[]);
+ if(DEMO){const old=walks;walks=[...walks.filter(x=>!prior.some(y=>y.id===x.id)&&x.id!==id),{...w,id}];try{persist()}catch(e){walks=old;throw e}render()}else{const batch=F.writeBatch(db);batch.set(F.doc(db,WALKS,id),w);for(const x of prior)if(x.id!==id)batch.delete(F.doc(db,WALKS,x.id));await batch.commit()}if(me?.uid===uid){$('entry').close();showSaveNotice(date,miles,newStops)}}catch(e){$('formError').textContent='Could not save: '+e.message}finally{saving=false;$('date').disabled=false;$('save').disabled=false;$('save').textContent=editRows.length?'Update daily total':'Save daily activity'}});
 document.addEventListener('click',async e=>{let b=e.target.closest('button');if(b?.dataset.tab)switchTab(b.dataset.tab);if(b?.dataset.day){if(b.closest('#calendar')&&compactCalendar.matches)selectCalendarDay(b.dataset.day);else openLog(b.dataset.day)}if(b?.dataset.close&&!(b.dataset.close==='entry'&&saving))$(b.dataset.close).close();if(b?.id==='more'){feedLimit+=30;renderFeed()}if(b?.dataset.delete){let w=walks.find(x=>x.id===b.dataset.delete);if(!walksReady||!w||w.uid!==me?.uid||!confirm('Delete this activity entry? Mileage will be removed.'))return;try{if(DEMO){let old=walks;walks=walks.filter(x=>x.id!==w.id);try{persist()}catch(e){walks=old;throw e}render()}else await F.deleteDoc(F.doc(db,WALKS,w.id))}catch(e){status('Delete failed: '+e.message,true)}}const attachment=e.target.closest('[data-photo]');if(attachment){const img=attachment.querySelector('img');if(img){$('fullPhoto').src=img.src;$('photoDialog').showModal()}}});
 // Profile pictures: small square JPEGs stored in the existing player document.
 let cropImage=null,cropAngle=0,cropX=0,cropY=0,cropDrag=null,profileBusy=false,loadVersion=0;
@@ -719,15 +780,17 @@ function postcardPhoto(i){
 function renderExtras(p){
  const opened=new Set([...$('milestones').querySelectorAll('details[open]')].map(row=>row.dataset.stop));
  const unlocked=stops.map(stop=>!!me&&p.total>=stop.m);
+ const newest=unlocked.lastIndexOf(true);
  setHTML('milestones',stops.map((stop,i)=>{
   const reached=unlocked[i];
   const row=`<span class="milestone-dot" aria-hidden="true">${reached?'✓':'·'}</span><span class="milestone-copy"><b>${esc(stop.name)}</b><span class="sub">${fmt(stop.m)} mi · ${reached?'View postcard':'Postcard locked'}</span></span>`;
   if(!reached)return `<div class="milestone-stop milestone-row">${row}</div>`;
   return `<details class="milestone-stop" data-stop="${i}"${opened.has(String(i))?' open':''}>
-   <summary class="milestone-row">${row}<span class="milestone-chevron" aria-hidden="true">›</span></summary>
+   <summary class="milestone-row">${row}${i===newest&&i>0?'<span class="milestone-stamp">✦ Latest</span>':''}<span class="milestone-chevron" aria-hidden="true">›</span></summary>
    <div class="milestone-postcard">${postcardPhoto(i)}</div>
   </details>`;
  }).join(''),'milestones:'+unlocked.map(Number).join(''));
+ openPendingPostcard();
  $('arrival').hidden=p.total<90||!me;if(!$('arrival').hidden){$('arrival').innerHTML='<div class="star">✦</div><h2>You’ve arrived in Bethlehem.</h2><p>90 miles. One Christmas journey.</p><p>“We have seen his star in the east, and are come to worship him.”</p><small>Matthew 2:2 · KJV</small><button class="primary wide" id="certificate" style="margin-top:12px">Download completion certificate</button>';const key='arrival2026_'+me.uid;if(!localStorage.getItem(key)){localStorage.setItem(key,'1');celebrate()}}else if(me){localStorage.removeItem('arrival2026_'+me.uid)}}
 function celebrate(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.body.classList.contains('no-festive'))return;for(let i=0;i<36;i++){const el=document.createElement('span');el.textContent='✦';Object.assign(el.style,{position:'fixed',left:Math.random()*100+'vw',top:'-20px',color:'#e8bd72',zIndex:9999,pointerEvents:'none'});document.body.append(el);el.animate([{transform:'translateY(0) rotate(0)'},{transform:'translateY(105vh) rotate(360deg)'}],{duration:1600+Math.random()*1800}).onfinish=()=>el.remove()}}
 document.addEventListener('click',e=>{if(e.target.id!=='certificate'||!me)return;const p=totals().find(x=>x.uid===me.uid);if(!p||p.total<90)return;const c=document.createElement('canvas');c.width=1200;c.height=850;const g=c.getContext('2d');g.fillStyle='#15382d';g.fillRect(0,0,1200,850);g.strokeStyle='#e8bd72';g.lineWidth=6;g.strokeRect(35,35,1130,780);g.textAlign='center';g.fillStyle='#e8bd72';g.font='75px Georgia';g.fillText('✦',600,150);g.font='28px Georgia';g.fillText('ROAD TO BETHLEHEM · DECEMBER 2026',600,225);g.fillStyle='#fffdf7';g.font='55px Georgia';g.fillText('Certificate of Completion',600,330);g.font='bold 64px Georgia';g.fillText(p.name,600,440,1050);g.font='36px Georgia';g.fillText('90 miles · 25 days · One destination',600,540);g.font='27px Georgia';g.fillText('Every step counts.',600,640);const a=document.createElement('a');a.download='Bethlehem-certificate.png';a.href=c.toDataURL('image/png');a.click()});
@@ -778,6 +841,7 @@ if(DEMO){socialReady=true;players=[{uid:'demo-me',name:'You'},{uid:'demo-1',name
    playersKnown=walksKnown=walksReady=pendingWrites=false;dataError=joinError='';
    authKnown=true;authFailed=false;calendarDay='';
    if(me?.uid!==u?.uid){
+    hideSaveNotice();pendingPostcard=-1;
     for(const id of ['entry','profile','playerDialog','photoDialog'])if($(id).open)$(id).close();
    }
    me=u?{uid:u.uid,name:u.displayName||'Walker'}:null;
