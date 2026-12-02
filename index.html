@@ -62,11 +62,19 @@ main{max-width:1040px;margin:auto;padding:16px 16px 130px}
 .festive-lights i:nth-child(3n){background:#86cf97;box-shadow:0 0 10px 2px rgba(134,207,151,.45);animation-delay:1.6s}
 @keyframes twinkle{50%{opacity:.4}}
 .snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}.snow i{position:absolute;top:-10px;color:#fff;opacity:.55;font-style:normal;animation:fall linear infinite}@keyframes fall{to{transform:translate(24px,620px)}}
-.hero-sleigh{position:absolute;z-index:-1;top:14px;left:100%;width:clamp(138px,32%,228px);height:auto;color:#f8dc9c;fill:currentColor;opacity:0;pointer-events:none;filter:drop-shadow(0 0 5px #e8bd7244);animation:sleigh-pass 42s linear 7s infinite}
+.hero-sleigh{position:absolute;z-index:-1;top:14px;left:100%;width:clamp(138px,32%,228px);height:auto;color:#f8dc9c;fill:currentColor;opacity:0;pointer-events:none;filter:drop-shadow(0 0 5px #e8bd7244);animation:sleigh-pass 20s linear 5s infinite}
 @keyframes sleigh-pass{
  0%{left:100%;transform:translateY(0);opacity:.78}
- 16%{left:0;transform:translate(-100%,5px);opacity:.78}
- 16.01%,100%{left:0;transform:translate(-100%,5px);opacity:0}
+ 21%{left:0;transform:translate(-100%,5px);opacity:.78}
+ 21.01%,100%{left:0;transform:translate(-100%,5px);opacity:0}
+}
+.hero-sleigh .reindeer-gallop{animation:reindeer-gallop .64s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.hero-sleigh .reindeer-gallop:nth-of-type(2){animation-delay:-.19s}
+.hero-sleigh .reindeer-gallop:nth-of-type(3){animation-delay:-.38s}
+@keyframes reindeer-gallop{
+ 0%,100%{transform:translateY(2px) rotate(3deg)}
+ 42%{transform:translateY(-5px) rotate(-4deg)}
+ 68%{transform:translateY(-2px) rotate(0)}
 }
 .no-festive .snow,.no-festive .festive-lights,.no-festive .hero-sleigh{display:none}
 @media(prefers-reduced-motion:reduce){.hero-sleigh{display:none}}
@@ -313,6 +321,13 @@ textarea{resize:vertical}input[type=file]{font-size:13px;padding:10px}
 #companionToggle,#more{min-height:44px}
 #companionToggle{margin-top:8px}
 #more{grid-column:1/-1}
+
+.reaction-view{min-height:44px}
+#reactionDialog .reaction-group{margin-top:13px;padding-top:10px;border-top:1px solid var(--line)}
+#reactionDialog .reaction-group h4{margin:0 0 7px;font-size:14px}
+.reaction-names{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.reaction-names li{display:flex;align-items:center;gap:9px;overflow-wrap:anywhere}
+.reaction-names .avatar{width:32px;height:32px;font-size:11px}
 </style></head><body>
 <header class="topbar"><div class="brand"><span class="brand-star" aria-hidden="true">✦</span><div><b>Road to Bethlehem</b><small>The Christmas Journey · 2026</small><div id="status" class="status" role="status">Connecting…</div></div></div><button id="account" disabled>Connecting…</button></header>
 <main>
@@ -329,9 +344,9 @@ textarea{resize:vertical}input[type=file]{font-size:13px;padding:10px}
    </g>
   </defs>
   <path d="M17 29Q45 36 79 32T141 35Q179 44 215 33" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".8"/>
-  <use href="#sleigh-reindeer" x="4" y="5"/>
-  <use href="#sleigh-reindeer" x="68" y="9"/>
-  <use href="#sleigh-reindeer" x="132" y="13"/>
+  <g class="reindeer-gallop"><use href="#sleigh-reindeer" x="4" y="5"/></g>
+  <g class="reindeer-gallop"><use href="#sleigh-reindeer" x="68" y="9"/></g>
+  <g class="reindeer-gallop"><use href="#sleigh-reindeer" x="132" y="13"/></g>
   <path fill="#a62a32" stroke="#e9bb74" stroke-width="1.3" d="M210 34c-5-1-9-3-11-7-2-3-6-1-5 2 4 14 14 22 28 22h43c10 0 17-7 18-15l-1-12c0-3-3-3-5-1l-8 8c-5 4-9 5-17 5h-32z"/>
   <path d="M224 49l3 7m35-7-4 7m-49-3c-1 4 2 6 7 6h48c7 0 12-2 15-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
   <path fill="#ed5352" d="M218 36l3-10-10-2-6 3-3-3 8-5 15 1 10 4 4 12z"/>
@@ -400,7 +415,10 @@ textarea{resize:vertical}input[type=file]{font-size:13px;padding:10px}
 <details class="entry-extra" id="screenshotDetails"><summary>Activity screenshot <span class="sub">· optional</span></summary><input id="picture" aria-label="Activity screenshot" type="file" accept="image/*"><div id="existingPhoto" hidden><img id="existingPhotoImg" class="postimg" alt="Current daily screenshot"><label><input id="removePhoto" type="checkbox" style="width:auto"> Remove existing screenshot</label></div><p class="sub">Visible to signed-in walkers. Crop out private locations if needed.</p></details>
 </div>
 <div class="entry-save"><div id="formError" class="status error" role="alert"></div><button class="primary wide" id="save" type="submit">Save daily activity</button></div>
-</form></dialog><dialog id="profile"><div class="spread"><h3>Your account</h3><button class="close" data-close="profile" aria-label="Close">×</button></div><div class="profile-center"><div id="profileAvatar"></div><p id="profileText"></p></div><label for="avatarFile">Choose a profile picture</label><input id="avatarFile" type="file" accept="image/*"><div id="cropControls" hidden><div class="cropstage" id="cropStage"><canvas id="cropCanvas" width="320" height="320" aria-label="Profile image crop preview"></canvas></div><p class="sub">Drag to reposition. Zoom to adjust the circular crop.</p><label for="cropZoom">Zoom</label><input id="cropZoom" type="range" min="1" max="4" step="0.01" value="1"><div class="cropbuttons"><button id="rotatePhoto" class="secondary">↻ Rotate</button><button id="resetCrop" class="secondary">Reset crop</button></div><button id="saveAvatar" class="primary wide">Save profile picture</button></div><button id="removeAvatar" class="secondary wide" style="margin:12px 0">Remove picture</button><p id="profileError" role="status"></p><label class="settings-row">Silent Night dark mode <input id="nightToggle" type="checkbox"></label><label class="settings-row">Christmas effects <input id="festiveToggle" type="checkbox" checked></label><button id="logout" class="secondary wide">Sign out</button></dialog><dialog id="playerDialog"><div class="spread"><h3>Journey profile</h3><button class="close" data-close="playerDialog" aria-label="Close">×</button></div><div id="playerDetails"></div></dialog><dialog id="photoDialog"><div class="spread"><h3>Activity photo</h3><button class="close" data-close="photoDialog" aria-label="Close">×</button></div><img class="photo-view" id="fullPhoto" alt="Activity attachment"></dialog>
+</form></dialog><dialog id="profile"><div class="spread"><h3>Your account</h3><button class="close" data-close="profile" aria-label="Close">×</button></div><div class="profile-center"><div id="profileAvatar"></div><p id="profileText"></p></div><label for="avatarFile">Choose a profile picture</label><input id="avatarFile" type="file" accept="image/*"><div id="cropControls" hidden><div class="cropstage" id="cropStage"><canvas id="cropCanvas" width="320" height="320" aria-label="Profile image crop preview"></canvas></div><p class="sub">Drag to reposition. Zoom to adjust the circular crop.</p><label for="cropZoom">Zoom</label><input id="cropZoom" type="range" min="1" max="4" step="0.01" value="1"><div class="cropbuttons"><button id="rotatePhoto" class="secondary">↻ Rotate</button><button id="resetCrop" class="secondary">Reset crop</button></div><button id="saveAvatar" class="primary wide">Save profile picture</button></div><button id="removeAvatar" class="secondary wide" style="margin:12px 0">Remove picture</button><p id="profileError" role="status"></p><label class="settings-row">Silent Night dark mode <input id="nightToggle" type="checkbox"></label><label class="settings-row">Christmas effects <input id="festiveToggle" type="checkbox" checked></label><button id="logout" class="secondary wide">Sign out</button></dialog><dialog id="playerDialog"><div class="spread"><h3>Journey profile</h3><button class="close" data-close="playerDialog" aria-label="Close">×</button></div><div id="playerDetails"></div></dialog><dialog id="reactionDialog" aria-labelledby="reactionTitle">
+ <div class="spread"><h3 id="reactionTitle">Post reactions</h3><button type="button" class="close" data-close="reactionDialog" aria-label="Close reactions">×</button></div>
+ <div id="reactionDetails"></div>
+</dialog><dialog id="photoDialog"><div class="spread"><h3>Activity photo</h3><button class="close" data-close="photoDialog" aria-label="Close">×</button></div><img class="photo-view" id="fullPhoto" alt="Activity attachment"></dialog>
 
 <script type="module">
 // CONFIGURATION: set DEMO=false after publishing Firestore rules and configuring Google sign-in.
@@ -532,12 +550,20 @@ function formatDuration(minutes){const total=Math.max(0,Math.round(Number(minute
 // Virtual journey captions: derived from dated activity, never from real GPS.
 // Each stretch offers interchangeable scenery and endings, selected deterministically.
 function captionHash(value){let h=2166136261;for(const c of String(value)){h=Math.imul(h^c.charCodeAt(0),16777619)}return h>>>0}
+const journeyLandscapes=[
+ ['the low hills beyond Nazareth','the folds of Lower Galilee','the wooded slopes of Galilee','the open hillsides south of Nazareth'],
+ ['the fields of the Jezreel Valley','the broad valley beneath the Galilean hills','the low fields toward Beit She’an','the open farmland on the valley floor'],
+ ['the hills south of Beit She’an','the lowlands of the northern Jordan Valley','the widening valley near the Jordan River','the slopes at the edge of the river valley'],
+ ['the dry slopes above the Jordan Valley','the long valley between the hills','the open country north of Jericho','the hills above the approach to Jericho'],
+ ['the rocky slopes west of Jericho','the ridges of the Judean wilderness','the rising ground toward Jerusalem','the bare hills between Jericho and Jerusalem'],
+ ['the rolling hills south of Jerusalem','the slopes on the approach to Bethlehem','the last ridges of the Judean hills','the hills between Jerusalem and Bethlehem']
+];
 function journeyCaption(w,p,endMiles,variant){
  const name=String(p.name||w.name||'Walker').trim().split(/\s+/)[0]||'Walker';
  const before=Math.max(0,endMiles-w.miles);
- const daily=fmt(w.miles)+' mi', total=fmt(endMiles)+' mi';
+ const daily=fmt(w.miles)+' mi';
  if(endMiles>=GOAL-1e-8){
-  if(before>=GOAL-1e-8)return `${name} logged ${daily} beyond Bethlehem, bringing their total to ${total}.`;
+  if(before>=GOAL-1e-8)return `${name} logged ${daily} beyond Bethlehem, after finishing the Christmas route.`;
   return [
    `${name} reached Bethlehem today and completed the 90-mile Christmas journey!`,
    `The Star of Bethlehem marks the finish for ${name}. All 90 miles are complete!`,
@@ -551,34 +577,35 @@ function journeyCaption(w,p,endMiles,variant){
  const from=stops[nextIndex-1].name, next=stops[nextIndex].name;
  const passed=stops[nextIndex-1].m>before;
  const remaining=fmt(stops[nextIndex].m-endMiles)+' mi';
- const route=`from ${from} to ${next}`;
+ const landscapes=journeyLandscapes[nextIndex-1];
+ const terrain=landscapes[variant%landscapes.length];
  const updates=[
-  `${name} logged ${daily} today on the virtual route ${route}.`,
-  `Next stop for ${name}: ${next}, ${remaining} away on the challenge route.`,
-  `The journey counter for ${name} is up to ${total}, with ${daily} added today.`,
-  `On the route ${route}, ${name} recorded another ${daily}.`,
-  `${name} is ${remaining} from the ${next} milestone after today’s ${daily}.`,
-  `Today’s distance for ${name}: ${daily}. The map pin is between ${from} and ${next}.`,
-  `The stretch ahead leads to ${next}. ${name} has covered ${total} since Nazareth.`,
-  `${daily} went into ${name}’s log today, bringing the Christmas journey to ${total}.`,
-  `${name} is still on the ${from}–${next} stretch, with ${remaining} to the next postcard.`,
-  `One more entry for ${name}: ${daily}, with ${next} next on the route.`,
-  `${name} has traveled ${total} on the virtual map and is working toward ${next}.`,
-  `After ${daily} today, ${name} has ${remaining} left before reaching ${next}.`,
-  `${from} is behind ${name} on the map. Today’s entry brings the total to ${total}.`,
-  `The map places ${name} on the way to ${next}, with ${daily} added to the journey.`
+  `The virtual trail took ${name} through ${terrain} today.`,
+  `Across ${terrain}, the route continues toward ${next}. ${name} has ${remaining} to that stop.`,
+  `${name} added ${daily} on the stretch through ${terrain}.`,
+  `There’s a little less road between ${name} and ${next} after today’s walk through ${terrain}.`,
+  `${name}’s virtual route winds through ${terrain} on the way to ${next}.`,
+  `Today’s ${daily} puts ${name} farther along the trail through ${terrain}.`,
+  `From ${from}, ${name}’s route leads through ${terrain} toward ${next}.`,
+  `${name} is still on the stretch through ${terrain}, with ${remaining} to the next postcard.`,
+  `Beyond ${from}, the trail opens into ${terrain}. That’s where ${name}’s virtual walk picked up today.`,
+  `${next} is the next stop for ${name}; the route passes through ${terrain} along the way.`,
+  `${name}’s map pin moved ${daily} along the route through ${terrain}.`,
+  `There’s ${remaining} to ${next}, with ${terrain} marking this part of ${name}’s journey.`,
+  `Today’s entry takes ${name} another step through ${terrain}, following the route toward ${next}.`,
+  `The scenery on ${name}’s virtual walk is shifting as the route continues through ${terrain}.`
  ];
  if(!passed)return updates[variant%updates.length];
  return [
-  `${name} reached ${from} with today’s ${daily}. The next stop is ${next}.`,
-  `A new postcard stop for ${name}: ${from}. The route continues toward ${next}.`,
-  `${daily} carried ${name} past the ${from} milestone and onto the stretch to ${next}.`,
-  `The latest stop on ${name}’s journey is ${from}, with ${total} logged so far.`
+  `${name} reached ${from} today. The next stretch runs through ${terrain}.`,
+  `A new postcard stop for ${name}: ${from}. From here the route continues through ${terrain}.`,
+  `${daily} carried ${name} past the ${from} milestone and onto the route through ${terrain}.`,
+  `${name} reached ${from}, where the route turns toward ${terrain} on the way to ${next}.`
  ][variant%4];
 }
 function dailyJourneyTotals(){const result=new Map(),running=new Map();const ordered=[...walks].filter(w=>w.date>=START&&w.date<=END&&Number.isFinite(w.miles)&&w.miles>0).sort((a,b)=>a.date.localeCompare(b.date)||(a.created||0)-(b.created||0)||String(a.id).localeCompare(String(b.id)));for(const w of ordered){const n=(running.get(w.uid)||0)+w.miles;running.set(w.uid,n);result.set(w.id,n)}return result}
 function feedDate(w){const activity=String(w.date||'');const parts=activity.split('-');const day=parts.length===3?`${parts[1]}/${parts[2]}/${parts[0]}`:activity;const t=new Date(w.created);if(!Number.isFinite(w.created)||w.created<946684800000||!Number.isFinite(t.getTime()))return day;const time=t.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'}).replace(/\s/g,'').toLowerCase();const posted=t.toLocaleDateString('en-US',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'America/New_York'});return time+' '+posted+(posted!==day?' · Activity '+day:'')}
-function renderFeed(){if(loadState!=='ready')return;captureDrafts();const journeyTotals=dailyJourneyTotals();let ordered=[...walks].sort((a,b)=>(b.created||0)-(a.created||0)||String(b.id).localeCompare(String(a.id)));const html=ordered.slice(0,feedLimit).map((w,index)=>{let p=players.find(p=>p.uid===w.uid)||w,n=journeyTotals.get(w.id)||0,percent=Math.min(100,Math.max(0,n/90*100)),hasSteps=Number.isInteger(w.steps)&&w.steps>0;return `<article class="card journal-post"><div class="journal-head"><div class="spread journal-identity"><div class="person" data-player="${esc(w.uid)}" tabindex="0" role="button">${avatar(p)}<div><b>${esc(p.name||'Walker')}</b><div class="sub">${esc(feedDate(w))}</div></div></div>${w.uid===me?.uid?`<details class="journal-menu"><summary aria-label="Post options">•••</summary><div><button type="button" data-day="${esc(w.date)}">Edit day</button><button type="button" class="danger" data-delete="${esc(w.id)}">Delete entry</button></div></details>`:''}</div></div><div class="journal-body"><div class="journal-stats">${hasSteps?`<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><ellipse cx="7" cy="7" rx="3" ry="5" transform="rotate(-20 7 7)"/><ellipse cx="17" cy="14" rx="3" ry="5" transform="rotate(20 17 14)"/><path d="M8 14v2m8 5v1"/></svg><b>${w.steps.toLocaleString('en-US')}</b><small>Daily steps</small></div>`:''}<div class="journal-distance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="2.5"/></svg><b>${fmt(w.miles)} <em>mi</em></b><small>${hasSteps?'Est. distance':'Daily distance'}</small></div></div><div class="journal-progress"><div class="journal-progress-row"><svg viewBox="0 0 74 74" role="img" aria-label="${percent.toFixed(1)} percent complete"><circle cx="37" cy="37" r="30" fill="none" stroke="currentColor" opacity=".15" stroke-width="6"/><circle cx="37" cy="37" r="30" fill="none" stroke="#65936b" stroke-width="6" stroke-linecap="round" stroke-dasharray="${percent*1.885} 188.5" transform="rotate(-90 37 37)"/><text x="37" y="41" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">${percent.toFixed(1)}%</text></svg><div><b>Journey progress</b><strong>${fmt(Math.min(90,n))} / 90 mi</strong><small>${fmt(Math.max(0,90-n))} miles until Bethlehem</small></div></div><div class="journal-track"><i style="width:${percent}%"></i><span style="left:${percent}%">✦</span></div><div class="spread sub"><span>Nazareth</span><span>Bethlehem</span></div></div>${journeyTotals.has(w.id)?`<div class="journal-story"><span>✦ TODAY’S JOURNEY</span><p>${esc(journeyCaption(w,p,n,ordered.length-1-index))}</p></div>`:''}<div class="journal-reflection">${w.note?`<div class="journal-note"><small>DAILY REFLECTION</small><p>${esc(w.note)}</p></div>`:''}${typeof w.photo==='string'&&w.photo.startsWith('data:image/jpeg;base64,')?`<button type="button" class="attachment-thumb" data-photo aria-label="View full activity screenshot"><img src="${esc(w.photo)}" alt="" loading="lazy"><span class="attachment-copy"><strong>Activity screenshot</strong><small>Tap to view full photo</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3m-8 0H5a2 2 0 0 1-2-2v-3"/></svg></button>`:''}</div>${socialMarkup(w)}</div></article>`}).join('')+(ordered.length>feedLimit?'<button class="secondary wide" id="more">Show more feed posts</button>':'')||'<div class="empty">The journey starts with one step. No daily activity logged yet.</div>';setHTML('posts',html,html.replace(/ value="[^"]*"/g,''))}
+function renderFeed(){renderReactionDetails();if(loadState!=='ready')return;captureDrafts();const journeyTotals=dailyJourneyTotals();let ordered=[...walks].sort((a,b)=>(b.created||0)-(a.created||0)||String(b.id).localeCompare(String(a.id)));const html=ordered.slice(0,feedLimit).map((w,index)=>{let p=players.find(p=>p.uid===w.uid)||w,n=journeyTotals.get(w.id)||0,percent=Math.min(100,Math.max(0,n/90*100)),hasSteps=Number.isInteger(w.steps)&&w.steps>0;return `<article class="card journal-post"><div class="journal-head"><div class="spread journal-identity"><div class="person" data-player="${esc(w.uid)}" tabindex="0" role="button">${avatar(p)}<div><b>${esc(p.name||'Walker')}</b><div class="sub">${esc(feedDate(w))}</div></div></div>${w.uid===me?.uid?`<details class="journal-menu"><summary aria-label="Post options">•••</summary><div><button type="button" data-day="${esc(w.date)}">Edit day</button><button type="button" class="danger" data-delete="${esc(w.id)}">Delete entry</button></div></details>`:''}</div></div><div class="journal-body"><div class="journal-stats">${hasSteps?`<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><ellipse cx="7" cy="7" rx="3" ry="5" transform="rotate(-20 7 7)"/><ellipse cx="17" cy="14" rx="3" ry="5" transform="rotate(20 17 14)"/><path d="M8 14v2m8 5v1"/></svg><b>${w.steps.toLocaleString('en-US')}</b><small>Daily steps</small></div>`:''}<div class="journal-distance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="2.5"/></svg><b>${fmt(w.miles)} <em>mi</em></b><small>${hasSteps?'Est. distance':'Daily distance'}</small></div></div><div class="journal-progress"><div class="journal-progress-row"><svg viewBox="0 0 74 74" role="img" aria-label="${percent.toFixed(1)} percent complete"><circle cx="37" cy="37" r="30" fill="none" stroke="currentColor" opacity=".15" stroke-width="6"/><circle cx="37" cy="37" r="30" fill="none" stroke="#65936b" stroke-width="6" stroke-linecap="round" stroke-dasharray="${percent*1.885} 188.5" transform="rotate(-90 37 37)"/><text x="37" y="41" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">${percent.toFixed(1)}%</text></svg><div><b>Journey progress</b><strong>${fmt(Math.min(90,n))} / 90 mi</strong><small>${fmt(Math.max(0,90-n))} miles until Bethlehem</small></div></div><div class="journal-track"><i style="width:${percent}%"></i><span style="left:${percent}%">✦</span></div><div class="spread sub"><span>Nazareth</span><span>Bethlehem</span></div></div>${journeyTotals.has(w.id)?`<div class="journal-story"><span>✦ TODAY’S JOURNEY</span><p>${esc(journeyCaption(w,p,n,ordered.length-1-index))}</p></div>`:''}<div class="journal-reflection">${w.note?`<div class="journal-note"><small>DAILY REFLECTION</small><p>${esc(w.note)}</p></div>`:''}${typeof w.photo==='string'&&w.photo.startsWith('data:image/jpeg;base64,')?`<button type="button" class="attachment-thumb" data-photo aria-label="View full activity screenshot"><img src="${esc(w.photo)}" alt="" loading="lazy"><span class="attachment-copy"><strong>Activity screenshot</strong><small>Tap to view full photo</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3m-8 0H5a2 2 0 0 1-2-2v-3"/></svg></button>`:''}</div>${socialMarkup(w)}</div></article>`}).join('')+(ordered.length>feedLimit?'<button class="secondary wide" id="more">Show more feed posts</button>':'')||'<div class="empty">The journey starts with one step. No daily activity logged yet.</div>';setHTML('posts',html,html.replace(/ value="[^"]*"/g,''))}
 async function englishBasemap(target){
  const loadScript=url=>new Promise((resolve,reject)=>{const el=document.createElement('script');el.src=url;el.onload=resolve;el.onerror=reject;document.head.appendChild(el)});
  let layer;
@@ -758,9 +785,36 @@ $('log').onclick=$('feedLog').onclick=openLog;$('fit').onclick=()=>map?.fitBound
 
 function captureDrafts(){for(const el of document.querySelectorAll('.commentform input'))drafts.set(el.dataset.post,el.value)}
 const openReactions=new Set();
+const reactionNames=['Laugh','Determined','Salute','Cold','Strong','Fire','Heart','Celebrate'];
+function renderReactionDetails(){
+ const dialog=$('reactionDialog');
+ if(!dialog.open)return;
+ const postId=dialog.dataset.postId;
+ if(!socialReady){
+  setHTML('reactionDetails',socialError?'<p class="sub">Reactions are unavailable.</p>':'<p class="sub">Loading reactions…</p>');
+  return;
+ }
+ const rows=social.filter(row=>row.kind==='reaction'&&row.postId===postId);
+ const groups=REACTIONS.map((emoji,i)=>{
+  const uids=[...new Set(rows.filter(row=>row.emoji===emoji).map(row=>row.uid))];
+  if(!uids.length)return '';
+  const people=uids.map(uid=>players.find(p=>p.uid===uid)||walks.find(w=>w.uid===uid)||{uid,name:'Walker'});
+  people.sort((a,b)=>(a.name||'Walker').localeCompare(b.name||'Walker'));
+  return `<section class="reaction-group"><h4><span aria-hidden="true">${emoji}</span> ${reactionNames[i]} · ${people.length}</h4><ul class="reaction-names">${people.map(p=>`<li>${avatar(p)}<span>${esc(p.name||'Walker')}${p.uid===me?.uid?' · You':''}</span></li>`).join('')}</ul></section>`;
+ }).join('');
+ setHTML('reactionDetails',groups||'<p class="sub">No reactions yet.</p>');
+}
+$('posts').addEventListener('click',e=>{
+ const button=e.target.closest('[data-view-reactions]');
+ if(!button)return;
+ const dialog=$('reactionDialog');
+ dialog.dataset.postId=button.dataset.viewReactions;
+ dialog.showModal();
+ renderReactionDetails();
+});
 function socialMarkup(w){
  if(!socialReady)return socialError?'<p class="sub" role="status">Comments and reactions are unavailable.</p>':`<div aria-busy="true" aria-label="Loading comments and reactions">${skeleton(55,26)}</div>`;
- const id=esc(w.id),rows=social.filter(x=>x.postId===w.id),comments=rows.filter(x=>x.kind==='comment').sort((a,b)=>a.created-b.created),open=openComments.has(w.id);return `<div class="social"><div class="reactionrow"><button type="button" class="secondary journal-react" data-reaction-picker="${id}" aria-expanded="${openReactions.has(w.id)}">☺ React</button>${REACTIONS.map((emoji,i)=>{const rs=rows.filter(x=>x.kind==='reaction'&&x.emoji===emoji),mine=rs.some(x=>x.uid===me?.uid);if(!rs.length&&!openReactions.has(w.id))return '';return `<button type="button" class="secondary" data-react="${id}" data-emoji="${i}" aria-pressed="${mine}" ${!me||!socialReady?'disabled':''} title="${esc(rs.map(x=>players.find(p=>p.uid===x.uid)?.name||'Walker').join(', '))}">${emoji}${rs.length?' '+rs.length:''}</button>`}).join('')}</div><button type="button" class="secondary small" data-comments="${id}" style="margin-top:10px">${open?'Hide':'Show'} comments (${comments.length})</button>${open?`<div>${comments.map(c=>{const p=players.find(x=>x.uid===c.uid)||{name:'Walker'};return `<div class="commentline">${avatar(p)}<div><b>${esc(p.name)}</b><div>${esc(c.text)}</div></div>${c.uid===me?.uid?`<button class="danger" data-comment-delete="${esc(c.id)}" aria-label="Delete comment">×</button>`:''}</div>`}).join('')}<form class="commentform" data-comment-form="${id}"><input data-post="${id}" aria-label="Comment" maxlength="300" required placeholder="Encourage a friend…" value="${esc(drafts.get(w.id)||'')}" ${!me||!socialReady?'disabled':''}><button class="primary small" ${!me||!socialReady?'disabled':''}>Post</button></form></div>`:''}</div>`}
+ const id=esc(w.id),rows=social.filter(x=>x.postId===w.id),comments=rows.filter(x=>x.kind==='comment').sort((a,b)=>a.created-b.created),open=openComments.has(w.id),hasReactions=rows.some(x=>x.kind==='reaction');return `<div class="social"><div class="reactionrow"><button type="button" class="secondary journal-react" data-reaction-picker="${id}" aria-expanded="${openReactions.has(w.id)}">☺ React</button>${REACTIONS.map((emoji,i)=>{const rs=rows.filter(x=>x.kind==='reaction'&&x.emoji===emoji),mine=rs.some(x=>x.uid===me?.uid);if(!rs.length&&!openReactions.has(w.id))return '';return `<button type="button" class="secondary" data-react="${id}" data-emoji="${i}" aria-pressed="${mine}" ${!me||!socialReady?'disabled':''} title="${esc(rs.map(x=>players.find(p=>p.uid===x.uid)?.name||'Walker').join(', '))}">${emoji}${rs.length?' '+rs.length:''}</button>`}).join('')}${hasReactions?`<button type="button" class="secondary small reaction-view" data-view-reactions="${id}" aria-haspopup="dialog">View reactions</button>`:''}</div><button type="button" class="secondary small" data-comments="${id}" style="margin-top:10px">${open?'Hide':'Show'} comments (${comments.length})</button>${open?`<div>${comments.map(c=>{const p=players.find(x=>x.uid===c.uid)||{name:'Walker'};return `<div class="commentline">${avatar(p)}<div><b>${esc(p.name)}</b><div>${esc(c.text)}</div></div>${c.uid===me?.uid?`<button class="danger" data-comment-delete="${esc(c.id)}" aria-label="Delete comment">×</button>`:''}</div>`}).join('')}<form class="commentform" data-comment-form="${id}"><input data-post="${id}" aria-label="Comment" maxlength="300" required placeholder="Encourage a friend…" value="${esc(drafts.get(w.id)||'')}" ${!me||!socialReady?'disabled':''}><button class="primary small" ${!me||!socialReady?'disabled':''}>Post</button></form></div>`:''}</div>`}
 async function socialWrite(id,data){if(DEMO){social=social.filter(x=>x.id!==id);if(data)social.push({...data,id});renderFeed();return}if(data)await F.setDoc(F.doc(db,SOCIAL,id),data);else await F.deleteDoc(F.doc(db,SOCIAL,id))}
 document.addEventListener('click',async e=>{const el=e.target.closest('[data-player],[data-react],[data-comments],[data-comment-delete],[data-reaction-picker]');if(!el)return;try{if(el.dataset.reactionPicker){const id=el.dataset.reactionPicker;openReactions.has(id)?openReactions.delete(id):openReactions.add(id);renderFeed();return}if(el.dataset.player){showPlayer(el.dataset.player);return}if(el.dataset.comments){const id=el.dataset.comments;openComments.has(id)?openComments.delete(id):openComments.add(id);renderFeed();return}if(!me||!socialReady)return;if(el.dataset.react){const postId=el.dataset.react,emoji=REACTIONS[Number(el.dataset.emoji)],id=`r_${postId}_${me.uid}_${el.dataset.emoji}`;el.disabled=true;await socialWrite(id,social.some(x=>x.id===id)?null:{postId,uid:me.uid,kind:'reaction',emoji,created:Date.now()});return}if(el.dataset.commentDelete&&confirm('Delete your comment?'))await socialWrite(el.dataset.commentDelete,null)}catch(err){alert('Could not save: '+err.message);el.disabled=false}});
 document.addEventListener('keydown',e=>{if(e.target.matches('[data-player]')&&['Enter',' '].includes(e.key)){e.preventDefault();showPlayer(e.target.dataset.player)}});
@@ -911,7 +965,7 @@ if(DEMO){socialReady=true;players=[{uid:'demo-me',name:'You'},{uid:'demo-1',name
    authKnown=true;authFailed=false;calendarDay='';
    if(me?.uid!==u?.uid){
     hideSaveNotice();pendingPostcard=-1;
-    for(const id of ['entry','profile','playerDialog','photoDialog'])if($(id).open)$(id).close();
+    for(const id of ['entry','profile','playerDialog','photoDialog','reactionDialog'])if($(id).open)$(id).close();
    }
    me=u?{uid:u.uid,name:u.displayName||'Walker'}:null;
    if(!u){
