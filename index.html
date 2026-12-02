@@ -345,6 +345,13 @@ textarea{resize:vertical}input[type=file]{font-size:13px;padding:10px}
 .arrival-artwork img{display:block;width:100%;height:auto}
 .bethlehem-pin .destination-star{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:#18372c;border:2px solid #e6b253;color:#ffde8a;box-shadow:0 2px 8px #0006;font-size:24px;line-height:1}
 .bethlehem-pin .destination-star::after{content:'';position:absolute;top:36px;left:17px;width:2px;height:12px;background:#daa54c;box-shadow:0 1px 2px #0005}
+
+#displayNameForm{padding-bottom:14px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.display-name-row{display:flex;align-items:center;gap:8px}
+.display-name-row input{flex:1;min-width:0;margin:0}
+.display-name-row button{min-height:44px;white-space:nowrap;flex:none}
+#profileNameStatus{margin:6px 0 0;overflow-wrap:anywhere}
+#profileNameStatus:empty{display:none}
 </style></head><body>
 <header class="topbar"><div class="brand"><span class="brand-star" aria-hidden="true">✦</span><div><b>Road to Bethlehem</b><small>The Christmas Journey · 2026</small><div id="status" class="status" role="status">Connecting…</div></div></div><button id="account" disabled>Connecting…</button></header>
 <main>
@@ -440,7 +447,12 @@ textarea{resize:vertical}input[type=file]{font-size:13px;padding:10px}
 <details class="entry-extra" id="screenshotDetails"><summary>Activity screenshot <span class="sub">· optional</span></summary><input id="picture" aria-label="Activity screenshot" type="file" accept="image/*"><div id="existingPhoto" hidden><img id="existingPhotoImg" class="postimg" alt="Current daily screenshot"><label><input id="removePhoto" type="checkbox" style="width:auto"> Remove existing screenshot</label></div><p class="sub">Visible to signed-in walkers. Crop out private locations if needed.</p></details>
 </div>
 <div class="entry-save"><div id="formError" class="status error" role="alert"></div><button class="primary wide" id="save" type="submit">Save daily activity</button></div>
-</form></dialog><dialog id="profile"><div class="spread"><h3>Your account</h3><button class="close" data-close="profile" aria-label="Close">×</button></div><div class="profile-center"><div id="profileAvatar"></div><p id="profileText"></p></div><label for="avatarFile">Choose a profile picture</label><input id="avatarFile" type="file" accept="image/*"><div id="cropControls" hidden><div class="cropstage" id="cropStage"><canvas id="cropCanvas" width="320" height="320" aria-label="Profile image crop preview"></canvas></div><p class="sub">Drag to reposition. Zoom to adjust the circular crop.</p><label for="cropZoom">Zoom</label><input id="cropZoom" type="range" min="1" max="4" step="0.01" value="1"><div class="cropbuttons"><button id="rotatePhoto" class="secondary">↻ Rotate</button><button id="resetCrop" class="secondary">Reset crop</button></div><button id="saveAvatar" class="primary wide">Save profile picture</button></div><button id="removeAvatar" class="secondary wide" style="margin:12px 0">Remove picture</button><p id="profileError" role="status"></p><label class="settings-row">Silent Night dark mode <input id="nightToggle" type="checkbox"></label><label class="settings-row">Christmas effects <input id="festiveToggle" type="checkbox" checked></label><button id="logout" class="secondary wide">Sign out</button></dialog><dialog id="playerDialog"><div class="spread"><h3>Journey profile</h3><button class="close" data-close="playerDialog" aria-label="Close">×</button></div><div id="playerDetails"></div></dialog><dialog id="reactionDialog" aria-labelledby="reactionTitle">
+</form></dialog><dialog id="profile"><div class="spread"><h3>Your account</h3><button class="close" data-close="profile" aria-label="Close">×</button></div><div class="profile-center"><div id="profileAvatar"></div><p id="profileText"></p></div>
+<form id="displayNameForm">
+ <label for="displayName">Display name</label>
+ <div class="display-name-row"><input id="displayName" type="text" name="displayName" autocomplete="nickname" maxlength="200" required><button type="submit" class="primary small" id="saveName">Save name</button></div>
+ <p class="sub" id="profileNameStatus" role="status"></p>
+</form><label for="avatarFile">Choose a profile picture</label><input id="avatarFile" type="file" accept="image/*"><div id="cropControls" hidden><div class="cropstage" id="cropStage"><canvas id="cropCanvas" width="320" height="320" aria-label="Profile image crop preview"></canvas></div><p class="sub">Drag to reposition. Zoom to adjust the circular crop.</p><label for="cropZoom">Zoom</label><input id="cropZoom" type="range" min="1" max="4" step="0.01" value="1"><div class="cropbuttons"><button id="rotatePhoto" class="secondary">↻ Rotate</button><button id="resetCrop" class="secondary">Reset crop</button></div><button id="saveAvatar" class="primary wide">Save profile picture</button></div><button id="removeAvatar" class="secondary wide" style="margin:12px 0">Remove picture</button><p id="profileError" role="status"></p><label class="settings-row">Silent Night dark mode <input id="nightToggle" type="checkbox"></label><label class="settings-row">Christmas effects <input id="festiveToggle" type="checkbox" checked></label><button id="logout" class="secondary wide">Sign out</button></dialog><dialog id="playerDialog"><div class="spread"><h3>Journey profile</h3><button class="close" data-close="playerDialog" aria-label="Close">×</button></div><div id="playerDetails"></div></dialog><dialog id="reactionDialog" aria-labelledby="reactionTitle">
  <div class="spread"><h3 id="reactionTitle">Post reactions</h3><button type="button" class="close" data-close="reactionDialog" aria-label="Close reactions">×</button></div>
  <div id="reactionDetails"></div>
 </dialog><dialog id="photoDialog"><div class="spread"><h3>Activity photo</h3><button class="close" data-close="photoDialog" aria-label="Close">×</button></div><img class="photo-view" id="fullPhoto" alt="Activity attachment"></dialog>
@@ -836,14 +848,65 @@ document.addEventListener('click',async e=>{let b=e.target.closest('button');if(
 // Profile pictures: small square JPEGs stored in the existing player document.
 let cropImage=null,cropAngle=0,cropX=0,cropY=0,cropDrag=null,profileBusy=false,loadVersion=0;
 const profilePlayer=()=>players.find(p=>p.uid===me?.uid)||me;
-function refreshProfile(){const p=profilePlayer();if(!p)return;$('profileAvatar').innerHTML=avatar(p);$('removeAvatar').hidden=!p.avatar;}
-function openProfile(){if(profileBusy)return;loadVersion++;cropImage=null;cropDrag=null;$('avatarFile').value='';$('cropControls').hidden=true;$('profileError').textContent='';$('profileText').textContent=me.name+(DEMO?' · local preview account':'');refreshProfile();$('profile').showModal()}
+function refreshProfile(){const p=profilePlayer();if(!p)return;$('profileText').textContent=p.name+(DEMO?' · local preview account':'');$('profileAvatar').innerHTML=avatar(p);$('removeAvatar').hidden=!p.avatar;}
+function openProfile(){if(profileBusy)return;loadVersion++;cropImage=null;cropDrag=null;$('avatarFile').value='';$('cropControls').hidden=true;$('profileError').textContent='';$('profileNameStatus').textContent='';$('displayName').value=profilePlayer().name;refreshProfile();$('profile').showModal()}
 function cropDraw(){if(!cropImage)return;let c=$('cropCanvas'),ctx=c.getContext('2d'),n=c.width,rot=cropAngle%180!==0,w=rot?cropImage.height:cropImage.width,h=rot?cropImage.width:cropImage.height,scale=Math.max(n/w,n/h)*Number($('cropZoom').value);cropX=Math.max(-(w*scale-n)/2,Math.min((w*scale-n)/2,cropX));cropY=Math.max(-(h*scale-n)/2,Math.min((h*scale-n)/2,cropY));ctx.fillStyle='#fff';ctx.fillRect(0,0,n,n);ctx.save();ctx.translate(n/2+cropX,n/2+cropY);ctx.rotate(cropAngle*Math.PI/180);ctx.scale(scale,scale);ctx.drawImage(cropImage,-cropImage.width/2,-cropImage.height/2);ctx.restore()}
 function resetCrop(){cropX=cropY=0;$('cropZoom').value='1';cropDraw()}
 $('avatarFile').onchange=async()=>{const file=$('avatarFile').files[0];if(!file)return;const v=++loadVersion;let url=URL.createObjectURL(file);try{let im=new Image();im.src=url;await im.decode();if(v!==loadVersion)return;cropImage=im;cropAngle=0;$('cropControls').hidden=false;$('profileError').textContent='';resetCrop()}catch(e){if(v===loadVersion)$('profileError').textContent='Could not open this image. Try a JPEG or PNG.'}finally{URL.revokeObjectURL(url)}};
 $('cropZoom').oninput=cropDraw;$('rotatePhoto').onclick=()=>{cropAngle=(cropAngle+90)%360;resetCrop()};$('resetCrop').onclick=()=>{cropAngle=0;resetCrop()};
 const stage=$('cropStage');stage.onpointerdown=e=>{if(!cropImage||cropDrag)return;stage.setPointerCapture(e.pointerId);cropDrag={id:e.pointerId,x:e.clientX,y:e.clientY}};stage.onpointermove=e=>{if(cropDrag?.id!==e.pointerId)return;let scale=$('cropCanvas').width/stage.getBoundingClientRect().width;cropX+=(e.clientX-cropDrag.x)*scale;cropY+=(e.clientY-cropDrag.y)*scale;cropDrag={id:e.pointerId,x:e.clientX,y:e.clientY};cropDraw()};stage.onpointerup=stage.onpointercancel=stage.onlostpointercapture=e=>{if(cropDrag?.id===e.pointerId)cropDrag=null};
-async function saveProfileAvatar(value){if(!me||profileBusy)return;const uid=me.uid;profileBusy=true;$('saveAvatar').disabled=$('removeAvatar').disabled=$('avatarFile').disabled=$('logout').disabled=true;$('profileError').textContent='Saving…';try{if(DEMO){localStorage.setItem('bethlehem_demo_avatar',value)}else{await F.setDoc(F.doc(db,PLAYERS,uid),{uid,name:me.name,avatar:value},{merge:true})}if(me?.uid!==uid)return;let p=players.find(p=>p.uid===uid);if(p)p.avatar=value;me.avatar=value;render();refreshProfile();$('cropControls').hidden=true;$('avatarFile').value='';cropImage=null;$('profileError').textContent=value?'Profile picture saved.':'Profile picture removed.'}catch(e){$('profileError').textContent='Could not save: '+e.message}finally{profileBusy=false;$('saveAvatar').disabled=$('removeAvatar').disabled=$('avatarFile').disabled=$('logout').disabled=false}}
+async function writePlayerProfile(uid,fallbackName,fields={}){
+ const ref=F.doc(db,PLAYERS,uid);
+ await F.runTransaction(db,async transaction=>{
+  const saved=await transaction.get(ref);
+  if(!saved.exists()){
+   transaction.set(ref,{uid,name:fallbackName,...fields});
+  }else if(Object.keys(fields).length){
+   transaction.update(ref,fields);
+  }
+ });
+}
+function setProfileBusy(busy){
+ profileBusy=busy;
+ for(const id of ['saveName','displayName','saveAvatar','removeAvatar','avatarFile','logout'])$(id).disabled=busy;
+}
+async function saveProfileFields(fields,statusId,success){
+ if(!me||profileBusy)return false;
+ const {uid,name}=me;
+ setProfileBusy(true);
+ $(statusId).textContent='Saving…';
+ try{
+  if(DEMO){
+   if('name' in fields)localStorage.setItem('bethlehem_demo_name',fields.name);
+   if('avatar' in fields)localStorage.setItem('bethlehem_demo_avatar',fields.avatar);
+  }else await writePlayerProfile(uid,name,fields);
+  if(me?.uid!==uid)return false;
+  Object.assign(me,fields);
+  const saved=players.find(p=>p.uid===uid);
+  if(saved)Object.assign(saved,fields);
+  else players.push({...me});
+  render();refreshProfile();
+  $(statusId).textContent=success;
+  return true;
+ }catch(e){
+  if(me?.uid===uid)$(statusId).textContent='Could not save: '+e.message;
+  return false;
+ }finally{setProfileBusy(false)}
+}
+$('displayNameForm').addEventListener('submit',async event=>{
+ event.preventDefault();
+ const input=$('displayName');
+ const name=input.value.trim();
+ if(!name||name.length>200){
+  $('profileNameStatus').textContent='Enter a display name of 1 to 200 characters.';
+  input.focus();return;
+ }
+ if(await saveProfileFields({name},'profileNameStatus','Display name saved.'))input.value=name;
+});
+async function saveProfileAvatar(value){
+ if(!await saveProfileFields({avatar:value},'profileError',value?'Profile picture saved.':'Profile picture removed.'))return;
+ $('cropControls').hidden=true;$('avatarFile').value='';cropImage=null;
+}
 $('saveAvatar').onclick=()=>{if(!cropImage)return;cropDraw();saveProfileAvatar($('cropCanvas').toDataURL('image/jpeg',.82))};$('removeAvatar').onclick=()=>{if(confirm('Remove your profile picture?'))saveProfileAvatar('')};
 $('log').onclick=$('feedLog').onclick=openLog;$('fit').onclick=()=>map?.fitBounds(routeLine.getBounds(),{padding:[24,24]});$('account').onclick=()=>{if(!me)return login();openProfile()};$('logout').onclick=async()=>{try{if(DEMO){me=null;render()}else await A.signOut(auth);$('profile').close()}catch(e){status(e.message,true)}};
 
@@ -981,7 +1044,7 @@ function renderExtras(p){
 function celebrate(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.body.classList.contains('no-festive'))return;for(let i=0;i<36;i++){const el=document.createElement('span');el.textContent='✦';Object.assign(el.style,{position:'fixed',left:Math.random()*100+'vw',top:'-20px',color:'#e8bd72',zIndex:9999,pointerEvents:'none'});document.body.append(el);el.animate([{transform:'translateY(0) rotate(0)'},{transform:'translateY(105vh) rotate(360deg)'}],{duration:1600+Math.random()*1800}).onfinish=()=>el.remove()}}
 document.addEventListener('click',e=>{if(e.target.id!=='certificate'||!me)return;const p=totals().find(x=>x.uid===me.uid);if(!p||p.total<90)return;const c=document.createElement('canvas');c.width=1200;c.height=850;const g=c.getContext('2d');g.fillStyle='#15382d';g.fillRect(0,0,1200,850);g.strokeStyle='#e8bd72';g.lineWidth=6;g.strokeRect(35,35,1130,780);g.textAlign='center';g.fillStyle='#e8bd72';g.font='75px Georgia';g.fillText('✦',600,150);g.font='28px Georgia';g.fillText('ROAD TO BETHLEHEM · DECEMBER 2026',600,225);g.fillStyle='#fffdf7';g.font='55px Georgia';g.fillText('Certificate of Completion',600,330);g.font='bold 64px Georgia';g.fillText(p.name,600,440,1050);g.font='36px Georgia';g.fillText('90 miles · 25 days · One destination',600,540);g.font='27px Georgia';g.fillText('Every step counts.',600,640);const a=document.createElement('a');a.download='Bethlehem-certificate.png';a.href=c.toDataURL('image/png');a.click()});
 $('nightToggle').checked=localStorage.getItem('bethlehemNight')==='1';$('festiveToggle').checked=localStorage.getItem('bethlehemFestive')!=='0';function applyTheme(){document.body.classList.toggle('night',$('nightToggle').checked);document.body.classList.toggle('no-festive',!$('festiveToggle').checked)}applyTheme();$('nightToggle').onchange=()=>{localStorage.setItem('bethlehemNight',$('nightToggle').checked?'1':'0');applyTheme()};$('festiveToggle').onchange=()=>{localStorage.setItem('bethlehemFestive',$('festiveToggle').checked?'1':'0');applyTheme()};document.querySelector('.snow').innerHTML=Array.from({length:18},(_,i)=>`<i style="left:${i*37%100}%;font-size:${5+i%7}px;animation-duration:${8+i%7}s;animation-delay:-${i%10}s">•</i>`).join('');
-if(DEMO){socialReady=true;players=[{uid:'demo-me',name:'You'},{uid:'demo-1',name:'Sample Walker A'},{uid:'demo-2',name:'Sample Walker B'}];me=players[0];try{me.avatar=localStorage.getItem('bethlehem_demo_avatar')||''}catch{}walks=[{id:'sample1',uid:'demo-1',name:'Sample Walker A',date:START,miles:4.2,minutes:75,note:'First steps toward Bethlehem!',created:1},{id:'sample2',uid:'demo-2',name:'Sample Walker B',date:START,miles:2.8,minutes:48,note:'A morning walk to kick things off.',created:2}];try{walks.push(...JSON.parse(localStorage.getItem('bethlehem2026_demo')||'[]'))}catch{}status('DEMO · sample walkers + local-only logs. Live sync is off.');render()}else{
+if(DEMO){socialReady=true;players=[{uid:'demo-me',name:'You'},{uid:'demo-1',name:'Sample Walker A'},{uid:'demo-2',name:'Sample Walker B'}];me=players[0];try{me.avatar=localStorage.getItem('bethlehem_demo_avatar')||'';me.name=localStorage.getItem('bethlehem_demo_name')||me.name}catch{}walks=[{id:'sample1',uid:'demo-1',name:'Sample Walker A',date:START,miles:4.2,minutes:75,note:'First steps toward Bethlehem!',created:1},{id:'sample2',uid:'demo-2',name:'Sample Walker B',date:START,miles:2.8,minutes:48,note:'A morning walk to kick things off.',created:2}];try{walks.push(...JSON.parse(localStorage.getItem('bethlehem2026_demo')||'[]'))}catch{}status('DEMO · sample walkers + local-only logs. Live sync is off.');render()}else{
  render();
  let timer,session=0,playersKnown=false,walksKnown=false,pendingWrites=false,dataError='',joinError='';
  function watchDelay(message,onTimeout){
@@ -1031,7 +1094,7 @@ if(DEMO){socialReady=true;players=[{uid:'demo-me',name:'You'},{uid:'demo-1',name
     hideSaveNotice();pendingPostcard=-1;
     for(const id of ['entry','profile','playerDialog','photoDialog','reactionDialog'])if($(id).open)$(id).close();
    }
-   me=u?{uid:u.uid,name:u.displayName||'Walker'}:null;
+   me=u?{uid:u.uid,name:u.displayName?.trim().slice(0,200)||'Walker'}:null;
    if(!u){
     loadState='signed-out';
     status('Sign in with Google to join the live challenge.');
@@ -1050,15 +1113,21 @@ if(DEMO){socialReady=true;players=[{uid:'demo-me',name:'You'},{uid:'demo-1',name
     updateLiveState();
    };
    try{
-    F.setDoc(F.doc(db,PLAYERS,u.uid),me,{merge:true}).catch(e=>{
-     if(currentSession!==session)return;
-     joinError='Could not sync your profile. '+e.message;
-     updateLiveState();
-    });
+    let profileChecked=false;
     const metadata={includeMetadataChanges:true};
     unsubs.push(F.onSnapshot(F.collection(db,PLAYERS),metadata,snapshot=>{
      if(currentSession!==session||snapshot.metadata.fromCache&&!playersKnown)return;
      players=snapshot.docs.map(d=>d.data());playersKnown=true;
+     const own=players.find(p=>p.uid===u.uid);
+     if(own?.name)me.name=own.name;
+     if(!snapshot.metadata.fromCache&&!profileChecked){
+      profileChecked=true;
+      if(!own)writePlayerProfile(u.uid,me.name).catch(e=>{
+       if(currentSession!==session)return;
+       joinError='Could not sync your profile. '+e.message;
+       updateLiveState();
+      });
+     }
      updateLiveState();
     },e=>readError('walkers',e)));
     unsubs.push(F.onSnapshot(F.collection(db,WALKS),metadata,snapshot=>{
