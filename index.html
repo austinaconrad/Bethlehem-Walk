@@ -156,6 +156,8 @@ details .milestone-dot{background:var(--gold);color:#241a05}
 .pin .avatar,.pin.photo-pin .avatar{width:100%;height:100%;font-size:12px;background:var(--pin);color:#fff;border:0;box-shadow:none}
 .map-popup-person{display:flex;align-items:center;gap:9px;padding:6px 0;min-width:125px;font-family:var(--body)}.map-popup-person+.map-popup-person{border-top:1px solid #ddd}.map-popup-person .avatar{width:34px;height:34px;font-size:11px;box-shadow:none}
 .journey-cluster-icon{background:transparent;border:0}.journey-cluster{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#0f2a2a;color:#f1d495;border:2px solid #e8bd72;box-shadow:0 0 14px rgba(232,190,114,.5);font:800 15px var(--body)}
+.journey-cluster{position:relative}
+.cluster-self-dot{position:absolute;top:-2px;right:-2px;width:12px;height:12px;border:2px solid #0f2a2a;border-radius:50%;background:#ffda83;box-shadow:0 0 0 1px #ffe6a8;pointer-events:none}
 #fit{margin-bottom:6px}
 /* ===== Feed / journal posts ===== */
 .feed-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.feed-head .sec{margin-bottom:4px}
@@ -401,7 +403,7 @@ textarea{resize:vertical}input[type=file]{font-size:13px;padding:10px}
 </details>
 </section>
 <section id="journey" hidden>
-<div class="eyebrow">A virtual pilgrimage</div><h2 class="sec" id="journeyTitle">Journey map</h2><p class="sub">Select a companion to find their pin. Select a numbered cluster to see the walkers in it.</p>
+<div class="eyebrow">A virtual pilgrimage</div><h2 class="sec" id="journeyTitle">Journey map</h2><p class="sub">Select a companion to find their pin. Tap a cluster to zoom in or spread out overlapping pins.</p>
 <div id="mapLocation" class="card map-location"></div>
 <div id="mapHost"><div class="map-frame" id="mapFrame">
 <div class="map-tools" aria-label="Map controls">
@@ -638,6 +640,22 @@ async function englishBasemap(target){
  }catch(e){fallback();}
 }
 let lastMapSig=null;
+const clusterSelfDot='<span class="cluster-self-dot" aria-hidden="true"></span><span class="save-announcer"> · includes you</span>';
+function clusterPinHtml(count,hasSelf){
+ return `<span class="journey-cluster">${count}${hasSelf?clusterSelfDot:''}</span>`;
+}
+function clusterRadius(zoom){
+ if(zoom>=12)return 34;
+ if(zoom>=9)return 38;
+ return 44;
+}
+function walkerClusterIcon(cluster){
+ const hasSelf=cluster.getAllChildMarkers().some(pin=>pin.options.isCurrentWalker);
+ return L.divIcon({
+  className:'journey-cluster-icon',html:clusterPinHtml(cluster.getChildCount(),hasSelf),
+  iconSize:[40,40],iconAnchor:[20,20]
+ });
+}
 const playerPins=new Map();
 function renderCompanions(list,p){
  const stop=stops.filter(s=>s.m<=p.total).at(-1);
@@ -708,7 +726,23 @@ function drawMap(list){
    marker.addTo(map).bindTooltip(stop.name+' · '+fmt(stop.m)+' mi');
   }
   markers=L.layerGroup().addTo(map);
-  if(L.markerClusterGroup){markers.remove();markers=L.markerClusterGroup({maxClusterRadius:48,showCoverageOnHover:false,spiderfyOnMaxZoom:true,zoomToBoundsOnClick:true,spiderfyDistanceMultiplier:1.35,iconCreateFunction:c=>{const n=c.getChildCount();return L.divIcon({className:'journey-cluster-icon',html:`<span class="journey-cluster">${n}</span>`,iconSize:[40,40],iconAnchor:[20,20]})}}).addTo(map)}
+  if(L.markerClusterGroup){
+   markers.remove();
+   markers=L.markerClusterGroup({
+    maxClusterRadius:clusterRadius,showCoverageOnHover:false,spiderfyOnMaxZoom:false,
+    zoomToBoundsOnClick:false,spiderfyDistanceMultiplier:1.45,iconCreateFunction:walkerClusterIcon
+   }).addTo(map);
+   markers.on('clusterclick clusterkeypress',event=>{
+    const keyboard=event.type==='clusterkeypress';
+    if(keyboard&&event.originalEvent?.key!=='Enter'&&event.originalEvent?.keyCode!==13)return;
+    const cluster=event.layer;
+    const pins=cluster.getAllChildMarkers();
+    const sameSpot=pins.every(pin=>pin.options.routeMiles===pins[0].options.routeMiles);
+    if(sameSpot||map.getZoom()>=map.getMaxZoom())cluster.spiderfy();
+    else cluster.zoomToBounds();
+    if(keyboard)map.getContainer().focus();
+   });
+  }
   map.fitBounds(routeLine.getBounds(),{padding:[35,35]});englishBasemap(map);
  }
  $('fit').disabled=$('expandMap').disabled=false;
@@ -725,11 +759,11 @@ function drawMap(list){
  const pinHtml=(p,color)=>{const own=p.uid===me?.uid;return `<div class="pin photo-pin${own?' self-pin':''}" style="--pin:${color}">${avatar(p)}</div>${own?youLabel:''}`};
  const pinTitle=p=>p.name+(p.uid===me?.uid?' (You)':'');
  if(typeof markers.getVisibleParent==='function'){
-  const pins=ordered.map((p,i)=>L.marker(position(p.total),{icon:L.divIcon({className:'walker-map-icon',html:pinHtml(p,colors[i%colors.length]),iconSize:[34,34],iconAnchor:[17,17],popupAnchor:[0,-17]}),title:pinTitle(p),zIndexOffset:p.uid===me?.uid?250:0}).bindPopup(popup(p)));markers.addLayers(pins);
+  const pins=ordered.map((p,i)=>L.marker(position(p.total),{icon:L.divIcon({className:'walker-map-icon',html:pinHtml(p,colors[i%colors.length]),iconSize:[34,34],iconAnchor:[17,17],popupAnchor:[0,-17]}),title:pinTitle(p),isCurrentWalker:p.uid===me?.uid,routeMiles:Math.min(GOAL,p.total),zIndexOffset:p.uid===me?.uid?250:0}).bindPopup(popup(p)));markers.addLayers(pins);
   ordered.forEach((p,i)=>playerPins.set(p.uid,pins[i]));
  }else{
   const grouped=new Map();ordered.forEach((p,i)=>{const key=position(p.total).map(x=>x.toFixed(3)).join(',');if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push({...p,color:colors[i%colors.length]})});
-  for(const group of grouped.values()){const p=group[0],n=group.length,hasSelf=group.some(walker=>walker.uid===me?.uid);const pin=L.marker(position(p.total),{icon:L.divIcon({className:'walker-map-icon',html:n>1?`<span class="journey-cluster${hasSelf?' self-pin':''}">${n}</span>${hasSelf?youLabel:''}`:pinHtml(p,p.color),iconSize:[40,40],iconAnchor:[20,20]}),title:group.map(pinTitle).join(', '),zIndexOffset:hasSelf?250:0}).addTo(markers).bindPopup(group.map(popup).join(''));for(const walker of group)playerPins.set(walker.uid,pin);}
+  for(const group of grouped.values()){const p=group[0],n=group.length,hasSelf=group.some(walker=>walker.uid===me?.uid);const pin=L.marker(position(p.total),{icon:L.divIcon({className:'walker-map-icon',html:n>1?clusterPinHtml(n,hasSelf):pinHtml(p,p.color),iconSize:[40,40],iconAnchor:[20,20]}),title:group.map(pinTitle).join(', '),zIndexOffset:hasSelf?250:0}).addTo(markers).bindPopup(group.map(popup).join(''));for(const walker of group)playerPins.set(walker.uid,pin);}
  }
 }
 function switchTab(t){tab=t;for(const b of document.querySelectorAll('[data-tab]')){b.classList.toggle('active',b.dataset.tab===t);b.setAttribute('aria-current',b.dataset.tab===t?'page':'false');$(b.dataset.tab).hidden=b.dataset.tab!==t}window.scrollTo(0,0);if(t==='journey')drawMap(loadState==='ready'?totals():[]);if(t==='home')openPendingPostcard()}
