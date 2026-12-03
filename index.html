@@ -161,33 +161,10 @@ details .milestone-dot{background:var(--gold);color:#241a05}
 #fit{margin-bottom:6px}
 /* ===== Feed / journal posts ===== */
 .feed-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.feed-head .sec{margin-bottom:4px}
-.journal-post.card{padding:0;overflow:hidden;border-radius:24px;margin-bottom:16px}
-.journal-head{color:#fff5df;padding:12px;background-color:#193e32;background-image:
- repeating-linear-gradient(90deg,transparent 0 12px,#f6cb7b70 12px 13px,transparent 13px 38px,#191f1e75 38px 40px,transparent 40px 56px,#aa3b4090 56px 79px,transparent 79px 94px),
- repeating-linear-gradient(0deg,transparent 0 12px,#f6cb7b76 12px 13px,transparent 13px 34px,#12291d99 34px 40px,transparent 40px 51px,#a42636b8 51px 76px,transparent 76px 94px);
- border-bottom:2px solid #b88b4d}
-.journal-identity{gap:9px;background:#122b25eb;border:1px solid #e8bd7260;border-radius:12px;padding:7px 9px}
-.journal-head .person{flex:1}.journal-head .sub{color:#d4ded3;font-size:12px}.journal-head .avatar{box-shadow:0 0 0 2px rgba(255,255,255,.25)}
-.journal-head .person:focus-visible,.journal-head .journal-menu summary:focus-visible{outline-offset:3px}
 .journal-menu{position:relative;flex:none}.journal-menu summary{list-style:none;cursor:pointer;padding:7px 12px;border-radius:12px;background:#ffffff18;color:#e8bd72;font-weight:800;letter-spacing:2px}.journal-menu summary::-webkit-details-marker{display:none}
 .journal-menu>div{position:absolute;right:0;top:110%;z-index:5;width:150px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:5px;box-shadow:0 12px 30px #0003}.journal-menu button{display:block;width:100%;text-align:left;background:none;padding:10px;border:0;border-radius:9px;color:var(--ink);font-weight:600}.journal-menu button:hover{background:var(--chip)}.journal-menu button.danger{color:var(--berry)}
-.journal-body{padding:14px 16px 16px}.journal-stats{display:flex;gap:9px}
-.journal-stats>div{flex:1;min-width:0;background:var(--sage);color:var(--pine);border-radius:14px;padding:12px;display:grid;gap:2px}
-.journal-stats>div.journal-distance{background:#f4ead5;color:#7a5a20}.night .journal-stats>div.journal-distance{background:#3b3426;color:#e8d4a3}
-.journal-stats svg{width:21px;height:21px}.journal-stats b{font:500 26px/1.15 var(--display);font-variant-numeric:tabular-nums}.journal-stats em{font:700 13px var(--body);font-style:normal}
-.journal-stats small,.journal-note small{font-size:10px;letter-spacing:.8px;text-transform:uppercase;font-weight:800}
-.journal-progress{border:1px solid var(--line);border-radius:14px;margin-top:10px;padding:10px 12px}.journal-progress-row{display:flex;align-items:center;gap:12px}.journal-progress-row svg{width:58px;height:58px;flex:none}
-.journal-progress-row b,.journal-progress-row small,.journal-progress-row strong{display:block}.journal-progress-row b{font-size:12px}.journal-progress-row strong{font:500 18px var(--display)}.journal-progress-row small{font-size:11px;color:var(--muted)}
-.journal-track{height:4px;background:var(--line);margin:10px 5px 4px;position:relative;border-radius:5px}.journal-track i{display:block;height:100%;background:var(--gold);border-radius:5px}.journal-track span{position:absolute;top:50%;transform:translate(-50%,-50%);color:var(--gold);font-size:16px}.journal-progress .sub{font-size:10px}
-.journal-milestone{margin:10px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;padding:8px 10px;border-left:2px solid var(--gold);border-radius:8px;background:var(--paper-2)}
-.journal-milestone b{color:var(--gold-ink)}
-.journal-milestone button{min-height:44px}
-.journal-reflection:empty{display:none}.journal-reflection{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:10px}.journal-note{flex:1;min-width:0;overflow-wrap:anywhere}.journal-note small{color:var(--muted)}.journal-note p{margin:3px 0}
-.journal-reflection .attachment-thumb{width:auto;flex:none;margin:0;padding:5px;gap:6px;max-width:150px}.journal-reflection .attachment-thumb img{width:38px;height:49px;flex-basis:38px}.journal-reflection .attachment-copy{display:none}.journal-reflection .attachment-thumb svg{width:16px;height:16px}.journal-reflection .attachment-thumb:after{content:'View photo';font-size:11px;color:var(--muted)}
 .attachment-thumb{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 0;padding:8px 12px 8px 8px;text-align:left;border:1px solid var(--line);border-radius:14px;background:transparent;color:inherit;cursor:zoom-in;min-width:0}.attachment-thumb img{display:block;width:64px;height:76px;flex:0 0 64px;object-fit:contain;background:rgba(115,130,118,.12);border-radius:8px}.attachment-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}.attachment-thumb svg{width:19px;height:19px;flex:0 0 19px;color:var(--muted)}.attachment-thumb:hover{background:var(--chip)}
-.social{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}.reactionrow{display:flex;flex-wrap:wrap;gap:6px}
-.reactionrow button{padding:6px 10px;border-radius:999px;font-size:13px;border:1px solid transparent}.reactionrow button[aria-pressed=true]{background:var(--sage);border-color:var(--pine-2)}
-.social>button{font-size:12px}.commentline{display:flex;gap:9px;align-items:start;margin:10px 0;font-size:13px;overflow-wrap:anywhere}.commentline .avatar{width:29px;height:29px;font-size:10px;box-shadow:none}.commentline div{min-width:0;flex:1}
+.commentline{display:flex;gap:9px;align-items:start;margin:10px 0;font-size:13px;overflow-wrap:anywhere}.commentline .avatar{width:29px;height:29px;font-size:10px;box-shadow:none}.commentline div{min-width:0;flex:1}
 .commentform{display:flex;gap:7px;margin-top:10px}.commentform input{flex:1;min-width:0}.commentform button{flex:none}
 #more{margin-top:4px}
 /* ===== Dialogs & forms ===== */
@@ -318,7 +295,7 @@ textarea{resize:vertical}input[type=file]{font-size:13px;padding:10px}
 .self-pin-label{position:absolute;left:50%;top:100%;transform:translate(-50%,2px);padding:1px 5px;border-radius:5px;background:#ffe2a4;color:#37250b;font:800 10px/1.3 var(--body);white-space:nowrap;pointer-events:none}
 
 /* Leaderboard and list controls */
-#ranks,#yourRankEntry,.journal-post{scroll-margin-top:80px}
+#ranks,#yourRankEntry,.pbp{scroll-margin-top:80px}
 #yourRank{width:100%;margin:0 0 10px;padding:10px 14px;min-height:56px;text-align:left;color:var(--ink);gap:9px}
 #yourRank .your-rank-copy{display:grid;flex:1}
 #yourRank .sub{margin:0}
@@ -352,6 +329,67 @@ textarea{resize:vertical}input[type=file]{font-size:13px;padding:10px}
 .display-name-row button{min-height:44px;white-space:nowrap;flex:none}
 #profileNameStatus{margin:6px 0 0;overflow-wrap:anywhere}
 #profileNameStatus:empty{display:none}
+/* ===== Play-by-play feed ===== */
+#feed{max-width:680px;margin:0 auto}
+.pbp-board{color:#f4ecd9;background:radial-gradient(80% 90% at 50% 0%,rgba(232,190,114,.16),transparent 60%),linear-gradient(170deg,#0a1922,#11302f);border-radius:22px;overflow:hidden;margin-bottom:12px;box-shadow:0 20px 40px -26px rgba(8,22,24,.8)}
+.pbp-ticker{display:flex;gap:2px;overflow-x:auto;padding:8px 8px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}.pbp-ticker::-webkit-scrollbar{display:none}
+.tick{flex:none;display:grid;justify-items:center;gap:3px;background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:#f4ecd9;padding:6px 12px 8px;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
+.tick small{display:flex;align-items:center;gap:5px;color:#c8d2c9;font-size:12px;font-weight:700}.tick small i{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.tick span{display:flex;align-items:center;gap:6px;white-space:nowrap}.tick .avatar{width:22px;height:22px;font-size:9px;box-shadow:none}
+.tick.active{border-bottom-color:var(--gold)}
+.pbp-score{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr) auto;align-items:center;gap:6px;padding:16px 14px 14px;border-top:1px solid rgba(255,255,255,.08)}
+.pbp-score>.avatar,.pbp-star{width:50px;height:50px;font-size:17px;box-shadow:0 0 0 2px rgba(255,255,255,.15)}
+.pbp-star{display:grid;place-items:center;border-radius:50%;background:#18372c;border:2px solid #e6b253;box-shadow:0 0 14px rgba(232,190,114,.35);color:#ffde8a;font-size:24px}
+.side{display:grid;justify-items:center;gap:3px;min-width:0;text-align:center}
+.side b{font:800 clamp(30px,9vw,42px)/1 var(--body);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.side span{color:#d6ded6;font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dots{display:flex;gap:5px;margin-top:2px}.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.18)}.dots i.on{background:#f1d495;box-shadow:0 0 6px rgba(241,212,149,.6)}
+.mid{display:grid;justify-items:center;gap:4px;text-align:center}
+.mid .clock{display:flex;align-items:center;gap:6px;font-size:17px;font-weight:800;white-space:nowrap}.mid .clock i{width:8px;height:8px;border-radius:50%;background:#e5705e;box-shadow:0 0 0 3px rgba(229,112,94,.25)}
+.mid-sub{display:flex;gap:10px;font-size:14px;font-weight:800;color:#f1d495;white-space:nowrap}.mid-sub span{display:flex;align-items:center;gap:4px}.mid-sub svg{width:16px;height:16px}.mid-sub span+span{color:#c8d2c9}
+
+
+.pbp-list:has(>.pbp){background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.pbp{display:grid;grid-template-columns:56px minmax(0,1fr);gap:13px;padding:14px 14px 10px;border-bottom:1px solid var(--line)}
+.pbp:last-of-type{border-bottom:0}
+.pbp.fresh{background:linear-gradient(90deg,rgba(216,166,74,.12),transparent 60%)}
+.pbp-av{position:relative;width:56px;height:56px;border-radius:50%;cursor:pointer}
+.pbp-av .avatar{width:56px;height:56px;font-size:18px}
+.pbp-badge{position:absolute;right:-5px;bottom:-5px;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#0f2a2a;border:2px solid var(--paper);color:#f1d495;font-size:12px;line-height:1}
+.pbp-badge svg{width:14px;height:14px}.pbp-badge:not(:has(svg)){font-size:12px}
+.pbp-meta{display:flex;align-items:center;gap:6px;min-height:24px;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pbp-meta b{color:var(--ink);font-weight:700}
+.pbp-meta .clock.live{color:#d4473a;font-weight:800}
+.pbp-delta{margin-left:auto;display:flex;align-items:center;gap:3px;font-weight:800;color:var(--ink);white-space:nowrap}
+.pbp-delta svg{width:15px;height:15px;color:var(--gold-ink)}
+.pbp-title{margin:2px 0 1px;font:800 19px/1.22 var(--body);letter-spacing:-.01em;overflow-wrap:anywhere}
+.pbp.chat .pbp-title{font:600 17px/1.42 var(--body);letter-spacing:0;white-space:pre-wrap}
+.pbp-sub{font-size:15px;color:var(--ink);opacity:.88}.pbp-sub span{color:var(--muted)}
+.pbp-line{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:3px;font-size:14px;color:var(--muted)}
+.pbp-tag{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:5px;background:#2f6fd0;color:#fff;font-size:11px;font-weight:800}.pbp-tag.gold{background:var(--gold);color:#241a05}
+.pbp-line button{min-height:30px;padding:4px 10px;font-size:12px}
+.pbp-note{margin:6px 0 0;font-size:14.5px;color:var(--ink);overflow-wrap:anywhere}.pbp-note::before{content:'“'}.pbp-note::after{content:'”'}
+.pbp .attachment-thumb{width:auto;max-width:220px;margin:8px 0 0;padding:5px 10px 5px 5px;gap:9px}.pbp .attachment-thumb img{width:34px;height:42px;flex-basis:34px}.pbp .attachment-copy small{display:none}.pbp .attachment-copy strong{font-size:13px}
+.pbp-actions{display:flex;align-items:center;gap:2px;margin:6px 0 0 -8px}
+.pbp-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 8px;border:0;border-radius:999px;background:none;color:var(--muted);font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+.pbp-btn svg{width:24px;height:24px}.pbp-btn:not(:disabled):hover{background:var(--chip)}.pbp-btn[aria-expanded=true]{color:var(--gold-ink)}
+.pbp-emojis{font-size:20px;letter-spacing:5px;padding-right:4px}
+.pbp-spacer{flex:1}
+.pbp-picker{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px;padding:7px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)}
+.pbp-picker button{display:inline-flex;align-items:center;gap:4px;min-height:38px;padding:4px 10px;border:1px solid transparent;border-radius:999px;background:var(--paper);font-size:18px}
+.pbp-picker button small{font-size:12px;font-weight:800;color:var(--muted)}.pbp-picker button[aria-pressed=true]{border-color:var(--gold);background:rgba(216,166,74,.16)}
+.pbp-preview{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;margin:2px 0 2px;padding:2px 0;border:0;background:none;text-align:left;color:var(--ink);font-size:15px}
+.pbp-preview>svg{width:20px;height:20px;flex:none;color:var(--muted)}.pbp-preview .avatar{width:26px;height:26px;font-size:10px;box-shadow:none}
+.pbp-preview span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pbp-preview b{color:var(--muted);font-weight:700;margin-right:4px}
+.pbp-thread{margin-top:4px;padding-top:2px;border-top:1px solid var(--line)}
+.pbp-menu summary{list-style:none;cursor:pointer;padding:0 6px;border-radius:8px;color:var(--muted);font-weight:800;letter-spacing:2px;line-height:24px}.pbp-menu summary::-webkit-details-marker{display:none}
+.pbp-list #more{border-radius:0;margin:0;border-top:1px solid var(--line)}
+.chatbar{position:fixed;z-index:590;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));width:min(calc(100% - 20px),460px);display:flex;align-items:center;gap:8px;padding:6px 6px 6px 16px;border-radius:999px;background:rgba(11,26,34,.94);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);border:1px solid rgba(232,190,114,.28);box-shadow:0 16px 34px -14px rgba(0,0,0,.6);color:#f4ecd9}
+.chatbar>svg{width:22px;height:22px;flex:none;color:#f1d495}
+.chatbar input{flex:1;min-width:0;border:0;background:none;color:#fff;padding:10px 2px;box-shadow:none!important}.chatbar input::placeholder{color:#9fb0a8}
+.chatbar button{flex:none;width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:50%;background:linear-gradient(180deg,#f3d99e,#d8a64a);color:#1f1806}.chatbar button svg{width:20px;height:20px}
+body.has-chatbar main{padding-bottom:200px}body.has-chatbar #saveNotice{bottom:calc(150px + env(safe-area-inset-bottom))}
+@media(max-width:560px){.pbp{grid-template-columns:50px minmax(0,1fr);gap:11px;padding:13px 12px 8px}.pbp-av,.pbp-av .avatar{width:50px;height:50px}.pbp-title{font-size:18px}.pbp-score{padding:14px 8px 12px;gap:4px}.pbp-score>.avatar,.pbp-star{width:42px;height:42px}.pbp-list:has(>.pbp){border-radius:16px}}
 </style></head><body>
 <header class="topbar"><div class="brand"><span class="brand-star" aria-hidden="true">✦</span><div><b>Road to Bethlehem</b><small>The Christmas Journey · 2026</small><div id="status" class="status" role="status">Connecting…</div></div></div><button id="account" disabled>Connecting…</button></header>
 <main>
@@ -426,7 +464,12 @@ textarea{resize:vertical}input[type=file]{font-size:13px;padding:10px}
 </section>
 <dialog id="mapFull" aria-labelledby="mapFullTitle"><div class="spread"><h3 id="mapFullTitle">Journey map</h3><button class="close" id="closeMap" type="button" aria-label="Exit full screen">×</button></div></dialog>
 <section id="board" hidden><div class="eyebrow">The fellowship</div><h2 class="sec">Leaderboard</h2><p class="sub">Ranked by total distance. Everyone who reaches 90 miles finishes the journey.</p><div class="card fellowship-total" id="group"></div><button type="button" class="card spread" id="yourRank" hidden></button><div id="ranks"></div></section>
-<section id="feed" hidden><div class="feed-head"><h2 class="sec">Journey feed</h2><button class="primary small" id="feedLog" disabled>＋ Log activity</button></div><p class="sub" style="margin-top:0">Celebrate every step together.</p><div id="posts" class="feedgrid"></div></section>
+<section id="feed" hidden><h2 class="save-announcer">Journey feed</h2>
+<div class="pbp-board" id="feedTop" hidden>
+ <div class="pbp-ticker" id="feedTicker" role="group" aria-label="Filter feed by walker"></div>
+ <div class="pbp-score" id="feedScore"></div>
+</div>
+<div id="posts" class="pbp-list" aria-live="off"></div></section>
 <div class="foot">NAZARETH ✦ BETHLEHEM · DECEMBER 2026</div></main>
 <div id="saveAnnouncement" class="save-announcer" role="status" aria-atomic="true"></div>
 <div id="saveNotice" class="card" role="group" aria-label="Activity saved" hidden>
@@ -434,6 +477,7 @@ textarea{resize:vertical}input[type=file]{font-size:13px;padding:10px}
  <button type="button" class="close" id="dismissSaveNotice" aria-label="Dismiss save confirmation">×</button>
  <button type="button" class="secondary small" id="viewUnlocked" hidden>View postcard</button>
 </div>
+<form id="chatBar" class="chatbar" hidden autocomplete="off"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.3-9 7.5 0 2.3 1.2 4.3 3.1 5.7L5.5 20.5l4.2-2.2c.7.1 1.5.2 2.3.2 5 0 9-3.3 9-7.5s-4-7.5-9-7.5z"/></svg><input id="chatText" maxlength="500" aria-label="Chat message" placeholder="What’s on your mind..." enterkeyhint="send"><button id="chatSend" type="submit" aria-label="Post chat to feed"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20.5 21.5 12 3 3.5l2.5 7.2L14 12l-8.5 1.3z"/></svg></button></form>
 <nav class="nav" aria-label="Main navigation"><button data-tab="home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Home</button><button data-tab="journey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Journey</button><button data-tab="board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Ranks</button><button data-tab="feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Feed</button></nav><dialog id="entry" aria-labelledby="entryTitle">
 <div class="spread entry-heading"><h3 id="entryTitle">Log daily activity</h3><button type="button" class="close" data-close="entry" aria-label="Close">×</button></div>
 <form id="walkForm">
@@ -482,7 +526,7 @@ function renderUndo(){const b=$('undoWalk'),w=lastWalk();b.hidden=!w;b.disabled=
 let social=[],socialReady=DEMO,socialError=false;
 let loadState=DEMO?'ready':'loading',authKnown=DEMO,authFailed=false;const drafts=new Map(),openComments=new Set(),SOCIAL='bethlehem2026_social',REACTIONS=['😂','😤','🫡','🥶','💪','🔥','❤️','🙌'];let me=null,players=[],walks=[],auth,db,F,A,unsubs=[],map,markers,routeLine,tab='home';
 const FEED_PAGE_SIZE=20;
-let feedLimit=FEED_PAGE_SIZE,showAllCompanions=false;
+let feedLimit=FEED_PAGE_SIZE,showAllCompanions=false,feedFilter='all',feedWalker='',chatSending=false;
 const colors=['#28654c','#a65b35','#526f9b','#8a527a','#8b782c','#367c85','#765d4a'];
 // Geographic waypoints, with virtual challenge distance normalized to 90 miles.
 const route=[[32.6996,35.3035],[32.675,35.34],[32.617,35.39],[32.58,35.49],[32.497,35.496],[32.44,35.53],[32.35,35.55],[32.25,35.55],[32.14,35.53],[32.04,35.51],[31.94,35.49],[31.86,35.46],[31.855,35.46],[31.83,35.39],[31.81,35.31],[31.78,35.235],[31.74,35.225],[31.7054,35.2024]];
@@ -521,13 +565,14 @@ function renderUnavailable(){
  const notice=`<div class="empty">${message}</div>`;
  if($('entry').open&&!saving&&!me)$('entry').close();
  $('undoWalk').hidden=true;
+ $('feedTop').hidden=true;updateChatBar();
  $('arrival').hidden=true;
  $('yourRank').hidden=true;
  $('companionToggle').hidden=true;
  $('calendarSelection').hidden=true;
  $('myBar').style.width='0%';
  $('percent').textContent='';
- $('log').disabled=$('feedLog').disabled=!signedOut;
+ $('log').disabled=!signedOut;
  $('log').textContent=signedOut?'Sign in to log activity':'＋ Log daily activity';
  const placeholders={
   myTotal:skeleton(95,34),stats:Array.from({length:2},()=>`<div class="hero-stat">${skeleton(42,22)}${skeleton(80,10)}</div>`).join(''),
@@ -622,21 +667,68 @@ function render(){
  if(loadState!=='ready'){renderUnavailable();return}
  for(const id of dataPanels)$(id).setAttribute('aria-busy','false');
  $('log').textContent='＋ Log daily activity';
- renderUndo();let list=totals(),p=list.find(x=>x.uid===me?.uid)||{...me,total:0,days:{},count:0},d=dateKey(),day=d<START?0:d>END?25:Number(d.slice(-2)),remaining=d>END?0:26-Math.max(1,day)-(p.days[d]?1:0),left=Math.max(0,90-p.total);$('dayLabel').textContent=`${d<START?'December 1–25':d>END?'Journey complete':'Day '+day+' of 25'} · 90 miles`;$('myTotal').innerHTML=`${fmt(p.total)} <small>/ 90 mi</small>`;$('percent').textContent=Math.floor(pct(p.total))+'%';$('myBar').style.width=pct(p.total)+'%';setHTML('stats',[[fmt(left),'Miles remaining'],[left===0?'0':remaining?fmt(left/remaining):'—','Mi/day needed']].map(([value,label])=>`<div class="hero-stat"><b>${value}</b><span>${label}</span></div>`).join(''));$('log').disabled=$('feedLog').disabled=!!me&&!walksReady;renderCalendar(p.days,d);setHTML('group',`<div class="spread"><div><div class="eyebrow">Together we have walked</div><div style="font-size:32px;font-weight:800">${fmt(list.reduce((s,p)=>s+p.total,0))} mi</div></div><span class="star">✦</span></div><p class="sub">${list.length} walkers · ${list.filter(x=>x.total>=90).length} arrived</p><div class="bar"><i style="width:${list.length?list.reduce((s,p)=>s+pct(p.total),0)/list.length:0}%"></i></div>`);setHTML('ranks',rankRows(list));renderYourRank(list);renderCompanions(list,p);renderFeed();renderExtras(p);if(tab==='journey')drawMap(list)}
+ renderUndo();let list=totals(),p=list.find(x=>x.uid===me?.uid)||{...me,total:0,days:{},count:0},d=dateKey(),day=d<START?0:d>END?25:Number(d.slice(-2)),remaining=d>END?0:26-Math.max(1,day)-(p.days[d]?1:0),left=Math.max(0,90-p.total);$('dayLabel').textContent=`${d<START?'December 1–25':d>END?'Journey complete':'Day '+day+' of 25'} · 90 miles`;$('myTotal').innerHTML=`${fmt(p.total)} <small>/ 90 mi</small>`;$('percent').textContent=Math.floor(pct(p.total))+'%';$('myBar').style.width=pct(p.total)+'%';setHTML('stats',[[fmt(left),'Miles remaining'],[left===0?'0':remaining?fmt(left/remaining):'—','Mi/day needed']].map(([value,label])=>`<div class="hero-stat"><b>${value}</b><span>${label}</span></div>`).join(''));$('log').disabled=!!me&&!walksReady;renderCalendar(p.days,d);setHTML('group',`<div class="spread"><div><div class="eyebrow">Together we have walked</div><div style="font-size:32px;font-weight:800">${fmt(list.reduce((s,p)=>s+p.total,0))} mi</div></div><span class="star">✦</span></div><p class="sub">${list.length} walkers · ${list.filter(x=>x.total>=90).length} arrived</p><div class="bar"><i style="width:${list.length?list.reduce((s,p)=>s+pct(p.total),0)/list.length:0}%"></i></div>`);setHTML('ranks',rankRows(list));renderYourRank(list);renderCompanions(list,p);renderFeed();renderExtras(p);if(tab==='journey')drawMap(list)}
 function formatDuration(minutes){const total=Math.max(0,Math.round(Number(minutes||0)*60));const h=Math.floor(total/3600),m=Math.floor(total/60)%60,sec=total%60;return (h?h+':'+String(m).padStart(2,'0'):String(m))+':'+String(sec).padStart(2,'0')}
 function hashString(value){let h=2166136261;for(const c of String(value)){h=Math.imul(h^c.charCodeAt(0),16777619)}return h>>>0}
-function feedMilestones(w,endMiles,unlockedMiles){
- const before=endMiles-w.miles;
- const reached=stops.slice(1).filter(stop=>before<stop.m&&endMiles>=stop.m);
- if(!reached.length)return '';
- const latest=reached.at(-1);
- const names=reached.map(stop=>esc(stop.name)).join(' · ');
- const view=unlockedMiles>=latest.m?`<button type="button" class="secondary small" data-feed-postcard="${stops.indexOf(latest)}" aria-label="View ${esc(latest.name)} postcard">View postcard</button>`:'';
- return `<div class="journal-milestone"><b><span aria-hidden="true">✦</span> Reached ${names}</b>${view}</div>`;
-}
 function dailyJourneyTotals(){const result=new Map(),running=new Map();const ordered=[...walks].filter(w=>w.date>=START&&w.date<=END&&Number.isFinite(w.miles)&&w.miles>0).sort((a,b)=>a.date.localeCompare(b.date)||(a.created||0)-(b.created||0)||String(a.id).localeCompare(String(b.id)));for(const w of ordered){const n=(running.get(w.uid)||0)+w.miles;running.set(w.uid,n);result.set(w.id,n)}return result}
 function feedDate(w){const activity=String(w.date||'');const parts=activity.split('-');const day=parts.length===3?`${parts[1]}/${parts[2]}/${parts[0]}`:activity;const t=new Date(w.created);if(!Number.isFinite(w.created)||w.created<946684800000||!Number.isFinite(t.getTime()))return day;const time=t.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'}).replace(/\s/g,'').toLowerCase();const posted=t.toLocaleDateString('en-US',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'America/New_York'});return time+' '+posted+(posted!==day?' · Activity '+day:'')}
-function renderFeed(){renderReactionDetails();if(loadState!=='ready')return;captureDrafts();const journeyTotals=dailyJourneyTotals();let ordered=[...walks].sort((a,b)=>(b.created||0)-(a.created||0)||String(b.id).localeCompare(String(a.id)));const unlockedMiles=ordered.reduce((max,w)=>w.uid===me?.uid?Math.max(max,journeyTotals.get(w.id)||0):max,0);const html=ordered.slice(0,feedLimit).map(w=>{let p=players.find(p=>p.uid===w.uid)||w,n=journeyTotals.get(w.id)||0,percent=Math.min(100,Math.max(0,n/90*100)),hasSteps=Number.isInteger(w.steps)&&w.steps>0;return `<article class="card journal-post"><div class="journal-head"><div class="spread journal-identity"><div class="person" data-player="${esc(w.uid)}" tabindex="0" role="button">${avatar(p)}<div><b>${esc(p.name||'Walker')}</b><div class="sub">${esc(feedDate(w))}</div></div></div>${w.uid===me?.uid?`<details class="journal-menu"><summary aria-label="Post options">•••</summary><div><button type="button" data-day="${esc(w.date)}">Edit day</button><button type="button" class="danger" data-delete="${esc(w.id)}">Delete entry</button></div></details>`:''}</div></div><div class="journal-body"><div class="journal-stats">${hasSteps?`<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><ellipse cx="7" cy="7" rx="3" ry="5" transform="rotate(-20 7 7)"/><ellipse cx="17" cy="14" rx="3" ry="5" transform="rotate(20 17 14)"/><path d="M8 14v2m8 5v1"/></svg><b>${w.steps.toLocaleString('en-US')}</b><small>Daily steps</small></div>`:''}<div class="journal-distance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="2.5"/></svg><b>${fmt(w.miles)} <em>mi</em></b><small>${hasSteps?'Est. distance':'Daily distance'}</small></div></div><div class="journal-progress"><div class="journal-progress-row"><svg viewBox="0 0 74 74" role="img" aria-label="${percent.toFixed(1)} percent complete"><circle cx="37" cy="37" r="30" fill="none" stroke="currentColor" opacity=".15" stroke-width="6"/><circle cx="37" cy="37" r="30" fill="none" stroke="#65936b" stroke-width="6" stroke-linecap="round" stroke-dasharray="${percent*1.885} 188.5" transform="rotate(-90 37 37)"/><text x="37" y="41" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">${percent.toFixed(1)}%</text></svg><div><b>Journey progress</b><strong>${fmt(Math.min(90,n))} / 90 mi</strong><small>${fmt(Math.max(0,90-n))} miles until Bethlehem</small></div></div><div class="journal-track"><i style="width:${percent}%"></i><span style="left:${percent}%">✦</span></div><div class="spread sub"><span>Nazareth</span><span>Bethlehem</span></div></div>${journeyTotals.has(w.id)?feedMilestones(w,n,unlockedMiles):''}<div class="journal-reflection">${w.note?`<div class="journal-note"><small>DAILY REFLECTION</small><p>${esc(w.note)}</p></div>`:''}${typeof w.photo==='string'&&w.photo.startsWith('data:image/jpeg;base64,')?`<button type="button" class="attachment-thumb" data-photo aria-label="View full activity screenshot"><img src="${esc(w.photo)}" alt="" loading="lazy"><span class="attachment-copy"><strong>Activity screenshot</strong><small>Tap to view full photo</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3m-8 0H5a2 2 0 0 1-2-2v-3"/></svg></button>`:''}</div>${socialMarkup(w)}</div></article>`}).join('')+(ordered.length>feedLimit?'<button class="secondary wide" id="more">Show more feed posts</button>':'')||'<div class="empty">The journey starts with one step. No daily activity logged yet.</div>';setHTML('posts',html,html.replace(/ value="[^"]*"/g,''))}
+const ICON={
+ smile:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8 14.5c1 1.4 2.4 2 4 2s3-.6 4-2"/><circle cx="9" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="1" fill="currentColor" stroke="none"/></svg>',
+ bubble:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.3-9 7.5 0 2.3 1.2 4.3 3.1 5.7L5.5 20.5l4.2-2.2c.7.1 1.5.2 2.3.2 5 0 9-3.3 9-7.5s-4-7.5-9-7.5z"/></svg>',
+ send:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20.5 21.5 12 3 3.5l2.5 7.2L14 12l-8.5 1.3z"/></svg>',
+ reply:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5v6a4 4 0 0 0 4 4h12"/><path d="M15 10l5 5-5 5"/></svg>',
+ eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>',
+ up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17 17 5M8 5h9v9"/></svg>',
+ steps:'👣'
+};
+const ordinal=n=>{const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])};
+const firstName=p=>String(p?.name||'Walker').trim().split(/\s+/)[0];
+function timeAgo(ts){if(!Number.isFinite(ts)||ts<946684800000)return '';const s=Math.max(0,(Date.now()-ts)/1000);if(s<60)return 'now';if(s<3600)return Math.floor(s/60)+'m';if(s<86400)return Math.floor(s/3600)+'h';return new Date(ts).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'America/New_York'})}
+function stampTitle(ts){const t=new Date(ts);return Number.isFinite(ts)&&ts>946684800000?t.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/New_York'}):''}
+function loggedDayCounts(){const result=new Map(),count=new Map();for(const w of [...walks].filter(w=>w.date>=START&&w.date<=END&&Number.isFinite(w.miles)&&w.miles>0).sort((a,b)=>a.date.localeCompare(b.date)||(a.created||0)-(b.created||0))){const n=(count.get(w.uid)||0)+1;count.set(w.uid,n);result.set(w.id,n)}return result}
+function feedAvatar(p,uid,badge){return `<div class="pbp-av" data-player="${esc(uid)}" tabindex="0" role="button" aria-label="View ${esc(p.name||'Walker')}’s journey profile">${avatar(p)}<span class="pbp-badge" aria-hidden="true">${badge}</span></div>`}
+function renderFeedTop(list){
+ const d=dateKey(),day=d<START?0:d>END?25:Number(d.slice(-2));
+ const group=list.reduce((sum,p)=>sum+p.total,0);
+ setHTML('feedTicker',`<button type="button" class="tick${feedWalker?'':' active'}" data-feed-walker="" aria-pressed="${!feedWalker}"><small><i></i>${fmt(group)} mi</small><span>✦ Everyone</span></button>`+list.map((p,i)=>`<button type="button" class="tick${feedWalker===p.uid?' active':''}" data-feed-walker="${esc(p.uid)}" aria-pressed="${feedWalker===p.uid}"><small><i></i>#${i+1} · ${fmt(p.total)}</small><span>${avatar(p)}${esc(firstName(p))}</span></button>`).join(''));
+ const sel=list.find(x=>x.uid===(feedWalker||me?.uid))||list[0];
+ if(!sel){setHTML('feedScore','');return}
+ const week=Array.from({length:7},(_,i)=>{const n=Math.max(7,day)-6+i;return `<i class="${sel.days[`2026-12-${String(n).padStart(2,'0')}`]?'on':''}"></i>`}).join('');
+ const reached=stops.slice(1).map(stop=>`<i class="${sel.total>=stop.m?'on':''}"></i>`).join('');
+ setHTML('feedScore',`${avatar(sel)}<div class="side"><b>${fmt(sel.total)}</b><span>${esc(firstName(sel))}${sel.uid===me?.uid?' · You':''}</span><span class="dots" title="Days logged this week">${week}</span></div><div class="mid"><div class="clock"><i></i>${day?'Day '+day:'Dec 1'}</div><div class="mid-sub"><span title="Walkers">${ICON.eye}${list.length}</span><span>${Math.floor(pct(sel.total))}%</span></div></div><div class="side"><b>${fmt(Math.max(0,GOAL-sel.total))}</b><span>To Bethlehem</span><span class="dots" title="Milestones reached">${reached}</span></div><span class="pbp-star" aria-hidden="true">✦</span>`);
+}
+function walkItem(w,journeyTotals,dayCounts,unlockedMiles){
+ const p=players.find(x=>x.uid===w.uid)||w,n=journeyTotals.get(w.id)||0,percent=Math.min(100,n/GOAL*100),hasSteps=Number.isInteger(w.steps)&&w.steps>0,own=w.uid===me?.uid;
+ const reached=journeyTotals.has(w.id)?stops.slice(1).filter(stop=>n-w.miles<stop.m&&n>=stop.m):[],latest=reached.at(-1),nth=dayCounts.get(w.id);
+ const title=latest?`Reached ${reached.map(stop=>stop.name).join(' · ')}`:hasSteps?`${w.steps.toLocaleString('en-US')} steps`:`${fmt(w.miles)} mile${w.miles===1?'':'s'} walked`;
+ const detail=[latest?`${hasSteps?w.steps.toLocaleString('en-US')+' steps · ':''}${fmt(w.miles)} mi today`:hasSteps?`≈ ${fmt(w.miles)} mi`:'',nth?`${ordinal(nth)} day logged`:''].filter(Boolean).join(' · ');
+ const postcard=latest&&unlockedMiles>=latest.m?`<button type="button" class="secondary small" data-feed-postcard="${stops.indexOf(latest)}">View postcard</button>`:'';
+ const live=Date.now()-(w.created||0)<3600000,dayNo=Number(String(w.date).slice(-2))||'';
+ const menu=own?`<details class="journal-menu pbp-menu"><summary aria-label="Entry options">•••</summary><div><button type="button" data-day="${esc(w.date)}">Edit day</button><button type="button" class="danger" data-delete="${esc(w.id)}">Delete entry</button></div></details>`:'';
+ const photo=typeof w.photo==='string'&&w.photo.startsWith('data:image/jpeg;base64,')?`<button type="button" class="attachment-thumb" data-photo aria-label="View full activity screenshot"><img src="${esc(w.photo)}" alt="" loading="lazy"><span class="attachment-copy"><strong>Activity screenshot</strong></span></button>`:'';
+ return `<article class="pbp${live?' fresh':''}">${feedAvatar(p,w.uid,latest?'✦':ICON.steps)}<div class="pbp-main"><div class="pbp-meta" title="${esc(stampTitle(w.created))}"><b>${fmt(Math.min(GOAL,n))}</b><span>/ 90 mi</span><span class="clock${live?' live':''}">Day ${dayNo}</span><span>· ${esc(timeAgo(w.created))}</span><span class="pbp-delta">${ICON.up}${percent.toFixed(1)}%</span>${menu}</div><h3 class="pbp-title">${esc(title)}</h3><div class="pbp-sub">${esc(p.name||'Walker')} <span>· ${fmt(Math.max(0,GOAL-n))} mi to go</span></div>${detail?`<div class="pbp-line"><span class="pbp-tag${latest?' gold':''}" aria-hidden="true">${latest?'✦':'↻'}</span>${esc(detail)}${postcard}</div>`:''}${w.note?`<p class="pbp-note">${esc(w.note)}</p>`:''}${photo}${socialMarkup(w.id)}</div></article>`;
+}
+function chatItem(c,list){
+ const p=players.find(x=>x.uid===c.uid)||{uid:c.uid,name:'Walker'},t=list.find(x=>x.uid===c.uid),own=c.uid===me?.uid,live=Date.now()-(c.created||0)<3600000;
+ const menu=own?`<details class="journal-menu pbp-menu"><summary aria-label="Chat options">•••</summary><div><button type="button" class="danger" data-chat-delete="${esc(c.id)}">Delete chat</button></div></details>`:'';
+ return `<article class="pbp chat${live?' fresh':''}">${feedAvatar(p,c.uid,ICON.bubble)}<div class="pbp-main"><div class="pbp-meta" title="${esc(stampTitle(c.created))}"><span class="clock${live?' live':''}">Chat</span><span>· ${esc(timeAgo(c.created))}</span><span class="pbp-delta"></span>${menu}</div><p class="pbp-title">${esc(c.text)}</p><div class="pbp-sub">${esc(p.name||'Walker')}${t?` <span>· ${fmt(t.total)} / 90 mi</span>`:''}</div>${socialMarkup(c.id)}</div></article>`;
+}
+function renderFeed(){renderReactionDetails();updateChatBar();if(loadState!=='ready'){$('feedTop').hidden=true;return}$('feedTop').hidden=false;captureDrafts();
+ const list=totals();if(feedWalker&&!list.some(p=>p.uid===feedWalker))feedWalker='';
+ renderFeedTop(list);
+ const journeyTotals=dailyJourneyTotals(),dayCounts=loggedDayCounts();
+ const unlockedMiles=walks.reduce((max,w)=>w.uid===me?.uid?Math.max(max,journeyTotals.get(w.id)||0):max,0);
+ const chats=socialReady?social.filter(x=>x.kind==='chat'&&typeof x.text==='string'):[];
+ let items=[...(feedFilter==='chat'?[]:walks.map(w=>({w,uid:w.uid,created:w.created||0,id:w.id}))),...(feedFilter==='activity'?[]:chats.map(c=>({c,uid:c.uid,created:c.created||0,id:c.id})))];
+ if(feedWalker)items=items.filter(x=>x.uid===feedWalker);
+ items.sort((a,b)=>b.created-a.created||String(b.id).localeCompare(String(a.id)));
+ const empty=feedFilter==='chat'?(socialError?'Chat is unavailable right now.':!socialReady?'Loading chat…':'No chats yet. Say hello to the fellowship 👋'):feedFilter==='activity'?'No daily activity logged yet.':'The journey starts with one step. Log your activity or start the chat.';
+ const html=items.slice(0,feedLimit).map(x=>x.w?walkItem(x.w,journeyTotals,dayCounts,unlockedMiles):chatItem(x.c,list)).join('')+(items.length>feedLimit?'<button class="secondary wide" id="more">Show more</button>':'')||`<div class="empty">${empty}</div>`;
+ setHTML('posts',html,html.replace(/ value="[^"]*"/g,''))}
+function updateChatBar(){const show=tab==='feed'&&!!me&&loadState==='ready';$('chatBar').hidden=!show;document.body.classList.toggle('has-chatbar',show);$('chatText').disabled=$('chatSend').disabled=!socialReady||chatSending;$('chatText').placeholder=socialReady?'What’s on your mind...':socialError?'Chat is unavailable':'Connecting chat…'}
+$('feedTop').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('feedWalker' in b.dataset){feedWalker=b.dataset.feedWalker;feedLimit=FEED_PAGE_SIZE;renderFeed()}});
+$('chatBar').addEventListener('submit',async e=>{e.preventDefault();if(!me||!socialReady||chatSending)return;const input=$('chatText'),text=input.value.trim();if(!text)return;chatSending=true;input.value='';updateChatBar();try{await socialWrite('ch_'+crypto.randomUUID(),{postId:'feed',uid:me.uid,kind:'chat',text,created:Date.now()});if(feedWalker&&feedWalker!==me.uid)feedWalker='';feedLimit=FEED_PAGE_SIZE;renderFeed();window.scrollTo({top:0,behavior:'smooth'})}catch(err){if(!input.value)input.value=text;alert('Could not post: '+err.message)}finally{chatSending=false;updateChatBar();input.focus({preventScroll:true})}});
+setInterval(()=>{if(tab==='feed'&&!document.querySelector('#posts :focus, #posts details[open]'))renderFeed()},60000);
 async function englishBasemap(target){
  const loadScript=url=>new Promise((resolve,reject)=>{const el=document.createElement('script');el.src=url;el.onload=resolve;el.onerror=reject;document.head.appendChild(el)});
  let layer;
@@ -778,7 +870,7 @@ function drawMap(list){
   for(const group of grouped.values()){const p=group[0],n=group.length,hasSelf=group.some(walker=>walker.uid===me?.uid);const pin=L.marker(position(p.total),{icon:L.divIcon({className:'walker-map-icon',html:n>1?clusterPinHtml(n,hasSelf):pinHtml(p,p.color),iconSize:[40,40],iconAnchor:[20,20]}),title:group.map(pinTitle).join(', '),zIndexOffset:hasSelf?250:0}).addTo(markers).bindPopup(group.map(popup).join(''));for(const walker of group)playerPins.set(walker.uid,pin);}
  }
 }
-function switchTab(t){tab=t;for(const b of document.querySelectorAll('[data-tab]')){b.classList.toggle('active',b.dataset.tab===t);b.setAttribute('aria-current',b.dataset.tab===t?'page':'false');$(b.dataset.tab).hidden=b.dataset.tab!==t}window.scrollTo(0,0);if(t==='journey')drawMap(loadState==='ready'?totals():[]);if(t==='home')openPendingPostcard()}
+function switchTab(t){tab=t;for(const b of document.querySelectorAll('[data-tab]')){b.classList.toggle('active',b.dataset.tab===t);b.setAttribute('aria-current',b.dataset.tab===t?'page':'false');$(b.dataset.tab).hidden=b.dataset.tab!==t}window.scrollTo(0,0);updateChatBar();if(t==='journey')drawMap(loadState==='ready'?totals():[]);if(t==='home')openPendingPostcard()}
 const STEPS_PER_MILE=2000;
 let distanceMode='miles';
 function stepsToMiles(n){return Math.round(n/STEPS_PER_MILE*100)/100}
@@ -844,7 +936,7 @@ $('walkForm').addEventListener('submit',async e=>{e.preventDefault();let uid=me?
  const after=before-replaced.reduce((sum,row)=>sum+row.miles,0)+miles;
  const newStops=stops.flatMap((stop,index)=>before<stop.m&&after>=stop.m?[index]:[]);
  if(DEMO){const old=walks;walks=[...walks.filter(x=>!prior.some(y=>y.id===x.id)&&x.id!==id),{...w,id}];try{persist()}catch(e){walks=old;throw e}render()}else{const batch=F.writeBatch(db);batch.set(F.doc(db,WALKS,id),w);for(const x of prior)if(x.id!==id)batch.delete(F.doc(db,WALKS,x.id));await batch.commit()}if(me?.uid===uid){$('entry').close();showSaveNotice(date,miles,newStops)}}catch(e){$('formError').textContent='Could not save: '+e.message}finally{saving=false;$('date').disabled=false;$('save').disabled=false;$('save').textContent=editRows.length?'Update daily total':'Save daily activity'}});
-document.addEventListener('click',async e=>{let b=e.target.closest('button');if(b?.dataset.tab)switchTab(b.dataset.tab);if(b?.dataset.day){if(b.closest('#calendar')&&compactCalendar.matches)selectCalendarDay(b.dataset.day);else openLog(b.dataset.day)}if(b?.dataset.close&&!(b.dataset.close==='entry'&&saving))$(b.dataset.close).close();if(b?.id==='more'){const firstNew=feedLimit;feedLimit+=FEED_PAGE_SIZE;renderFeed();const post=$('posts').querySelectorAll('.journal-post')[firstNew];if(post){post.tabIndex=-1;post.focus({preventScroll:true});post.scrollIntoView({block:'start'})}}if(b?.dataset.delete){let w=walks.find(x=>x.id===b.dataset.delete);if(!walksReady||!w||w.uid!==me?.uid||!confirm('Delete this activity entry? Mileage will be removed.'))return;try{if(DEMO){let old=walks;walks=walks.filter(x=>x.id!==w.id);try{persist()}catch(e){walks=old;throw e}render()}else await F.deleteDoc(F.doc(db,WALKS,w.id))}catch(e){status('Delete failed: '+e.message,true)}}const attachment=e.target.closest('[data-photo]');if(attachment){const img=attachment.querySelector('img');if(img){$('fullPhoto').src=img.src;$('photoDialog').showModal()}}});
+document.addEventListener('click',async e=>{let b=e.target.closest('button');if(b?.dataset.tab)switchTab(b.dataset.tab);if(b?.dataset.day){if(b.closest('#calendar')&&compactCalendar.matches)selectCalendarDay(b.dataset.day);else openLog(b.dataset.day)}if(b?.dataset.close&&!(b.dataset.close==='entry'&&saving))$(b.dataset.close).close();if(b?.id==='more'){const firstNew=feedLimit;feedLimit+=FEED_PAGE_SIZE;renderFeed();const post=$('posts').querySelectorAll('.pbp')[firstNew];if(post){post.tabIndex=-1;post.focus({preventScroll:true});post.scrollIntoView({block:'start'})}}if(b?.dataset.delete){let w=walks.find(x=>x.id===b.dataset.delete);if(!walksReady||!w||w.uid!==me?.uid||!confirm('Delete this activity entry? Mileage will be removed.'))return;try{if(DEMO){let old=walks;walks=walks.filter(x=>x.id!==w.id);try{persist()}catch(e){walks=old;throw e}render()}else await F.deleteDoc(F.doc(db,WALKS,w.id))}catch(e){status('Delete failed: '+e.message,true)}}const attachment=e.target.closest('[data-photo]');if(attachment){const img=attachment.querySelector('img');if(img){$('fullPhoto').src=img.src;$('photoDialog').showModal()}}});
 // Profile pictures: small square JPEGs stored in the existing player document.
 let cropImage=null,cropAngle=0,cropX=0,cropY=0,cropDrag=null,profileBusy=false,loadVersion=0;
 const profilePlayer=()=>players.find(p=>p.uid===me?.uid)||me;
@@ -908,7 +1000,7 @@ async function saveProfileAvatar(value){
  $('cropControls').hidden=true;$('avatarFile').value='';cropImage=null;
 }
 $('saveAvatar').onclick=()=>{if(!cropImage)return;cropDraw();saveProfileAvatar($('cropCanvas').toDataURL('image/jpeg',.82))};$('removeAvatar').onclick=()=>{if(confirm('Remove your profile picture?'))saveProfileAvatar('')};
-$('log').onclick=$('feedLog').onclick=openLog;$('fit').onclick=()=>map?.fitBounds(routeLine.getBounds(),{padding:[24,24]});$('account').onclick=()=>{if(!me)return login();openProfile()};$('logout').onclick=async()=>{try{if(DEMO){me=null;render()}else await A.signOut(auth);$('profile').close()}catch(e){status(e.message,true)}};
+$('log').onclick=openLog;$('fit').onclick=()=>map?.fitBounds(routeLine.getBounds(),{padding:[24,24]});$('account').onclick=()=>{if(!me)return login();openProfile()};$('logout').onclick=async()=>{try{if(DEMO){me=null;render()}else await A.signOut(auth);$('profile').close()}catch(e){status(e.message,true)}};
 
 function captureDrafts(){for(const el of document.querySelectorAll('.commentform input'))drafts.set(el.dataset.post,el.value)}
 const openReactions=new Set();
@@ -939,9 +1031,24 @@ $('posts').addEventListener('click',e=>{
  dialog.showModal();
  renderReactionDetails();
 });
-function socialMarkup(w){
- if(!socialReady)return socialError?'<p class="sub" role="status">Comments and reactions are unavailable.</p>':`<div aria-busy="true" aria-label="Loading comments and reactions">${skeleton(55,26)}</div>`;
- const id=esc(w.id),rows=social.filter(x=>x.postId===w.id),comments=rows.filter(x=>x.kind==='comment').sort((a,b)=>a.created-b.created),open=openComments.has(w.id),hasReactions=rows.some(x=>x.kind==='reaction');return `<div class="social"><div class="reactionrow"><button type="button" class="secondary journal-react" data-reaction-picker="${id}" aria-expanded="${openReactions.has(w.id)}">☺ React</button>${REACTIONS.map((emoji,i)=>{const rs=rows.filter(x=>x.kind==='reaction'&&x.emoji===emoji),mine=rs.some(x=>x.uid===me?.uid);if(!rs.length&&!openReactions.has(w.id))return '';return `<button type="button" class="secondary" data-react="${id}" data-emoji="${i}" aria-pressed="${mine}" ${!me||!socialReady?'disabled':''} title="${esc(rs.map(x=>players.find(p=>p.uid===x.uid)?.name||'Walker').join(', '))}">${emoji}${rs.length?' '+rs.length:''}</button>`}).join('')}${hasReactions?`<button type="button" class="secondary small reaction-view" data-view-reactions="${id}" aria-haspopup="dialog">View reactions</button>`:''}</div><button type="button" class="secondary small" data-comments="${id}" style="margin-top:10px">${open?'Hide':'Show'} comments (${comments.length})</button>${open?`<div>${comments.map(c=>{const p=players.find(x=>x.uid===c.uid)||{name:'Walker'};return `<div class="commentline">${avatar(p)}<div><b>${esc(p.name)}</b><div>${esc(c.text)}</div></div>${c.uid===me?.uid?`<button class="danger" data-comment-delete="${esc(c.id)}" aria-label="Delete comment">×</button>`:''}</div>`}).join('')}<form class="commentform" data-comment-form="${id}"><input data-post="${id}" aria-label="Comment" maxlength="300" required placeholder="Encourage a friend…" value="${esc(drafts.get(w.id)||'')}" ${!me||!socialReady?'disabled':''}><button class="primary small" ${!me||!socialReady?'disabled':''}>Post</button></form></div>`:''}</div>`}
+function socialMarkup(postId){
+ if(!socialReady)return socialError?'<p class="sub" role="status">Comments and reactions are unavailable.</p>':`<div aria-busy="true" aria-label="Loading comments and reactions" style="margin-top:8px">${skeleton(45,22)}</div>`;
+ const id=esc(postId),rows=social.filter(x=>x.postId===postId),reactions=rows.filter(x=>x.kind==='reaction'),comments=rows.filter(x=>x.kind==='comment').sort((a,b)=>a.created-b.created),open=openComments.has(postId),picker=openReactions.has(postId),off=!me?' disabled':'';
+ const nameOf=uid=>(players.find(p=>p.uid===uid)||{name:'Walker'}).name;
+ const top=REACTIONS.map(emoji=>({emoji,n:reactions.filter(r=>r.emoji===emoji).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n).slice(0,3).map(x=>x.emoji).join('');
+ const actions=`<div class="pbp-actions"><button type="button" class="pbp-btn" data-reaction-picker="${id}" aria-expanded="${picker}" aria-label="React${reactions.length?' · '+reactions.length+' reactions':''}">${ICON.smile}<span>${reactions.length||''}</span></button>${top?`<button type="button" class="pbp-btn pbp-emojis" data-view-reactions="${id}" aria-haspopup="dialog" aria-label="See who reacted">${top}</button>`:''}<span class="pbp-spacer"></span><button type="button" class="pbp-btn" data-comments="${id}" aria-expanded="${open}" aria-label="${open?'Hide':'Show'} comments (${comments.length})">${ICON.bubble}<span>${comments.length||''}</span></button><button type="button" class="pbp-btn" data-reply="${id}" aria-label="Reply"${off}>${ICON.send}</button></div>`;
+ const pick=picker?`<div class="pbp-picker">${REACTIONS.map((emoji,i)=>{const rs=reactions.filter(r=>r.emoji===emoji),mine=rs.some(r=>r.uid===me?.uid);return `<button type="button" data-react="${id}" data-emoji="${i}" aria-pressed="${mine}" aria-label="${reactionNames[i]}" title="${esc(rs.map(r=>nameOf(r.uid)).join(', '))}"${off}>${emoji}${rs.length?`<small>${rs.length}</small>`:''}</button>`}).join('')}</div>`:'';
+ const last=comments.at(-1),lastP=last&&(players.find(p=>p.uid===last.uid)||{name:'Walker'});
+ const preview=!open&&last?`<button type="button" class="pbp-preview" data-comments="${id}" aria-label="Show ${comments.length} comments">${ICON.reply}${avatar(lastP)}<span><b>${esc(firstName(lastP))}</b>${esc(last.text)}</span></button>`:'';
+ const thread=open?`<div class="pbp-thread">${comments.map(c=>{const p=players.find(x=>x.uid===c.uid)||{name:'Walker'};return `<div class="commentline">${avatar(p)}<div><b>${esc(p.name)}</b><div>${esc(c.text)}</div></div>${c.uid===me?.uid?`<button class="danger" data-comment-delete="${esc(c.id)}" aria-label="Delete comment">×</button>`:''}</div>`}).join('')}<form class="commentform" data-comment-form="${id}"><input data-post="${id}" aria-label="Comment" maxlength="300" required placeholder="Reply…" value="${esc(drafts.get(postId)||'')}"${off}><button class="primary small"${off}>Post</button></form></div>`:'';
+ return actions+pick+preview+thread;
+}
+$('posts').addEventListener('click',async e=>{
+ const reply=e.target.closest('[data-reply]');
+ if(reply){const id=reply.dataset.reply;openComments.add(id);renderFeed();$('posts').querySelector(`.commentform input[data-post="${CSS.escape(id)}"]`)?.focus();return}
+ const del=e.target.closest('[data-chat-delete]');
+ if(del&&me&&socialReady&&confirm('Delete this chat from the feed?')){try{await socialWrite(del.dataset.chatDelete,null)}catch(err){alert('Could not delete: '+err.message)}}
+});
 async function socialWrite(id,data){if(DEMO){social=social.filter(x=>x.id!==id);if(data)social.push({...data,id});renderFeed();return}if(data)await F.setDoc(F.doc(db,SOCIAL,id),data);else await F.deleteDoc(F.doc(db,SOCIAL,id))}
 document.addEventListener('click',async e=>{const el=e.target.closest('[data-player],[data-react],[data-comments],[data-comment-delete],[data-reaction-picker]');if(!el)return;try{if(el.dataset.reactionPicker){const id=el.dataset.reactionPicker;openReactions.has(id)?openReactions.delete(id):openReactions.add(id);renderFeed();return}if(el.dataset.player){showPlayer(el.dataset.player);return}if(el.dataset.comments){const id=el.dataset.comments;openComments.has(id)?openComments.delete(id):openComments.add(id);renderFeed();return}if(!me||!socialReady)return;if(el.dataset.react){const postId=el.dataset.react,emoji=REACTIONS[Number(el.dataset.emoji)],id=`r_${postId}_${me.uid}_${el.dataset.emoji}`;el.disabled=true;await socialWrite(id,social.some(x=>x.id===id)?null:{postId,uid:me.uid,kind:'reaction',emoji,created:Date.now()});return}if(el.dataset.commentDelete&&confirm('Delete your comment?'))await socialWrite(el.dataset.commentDelete,null)}catch(err){alert('Could not save: '+err.message);el.disabled=false}});
 document.addEventListener('keydown',e=>{if(e.target.matches('[data-player]')&&['Enter',' '].includes(e.key)){e.preventDefault();showPlayer(e.target.dataset.player)}});
@@ -1087,7 +1194,7 @@ if(DEMO){socialReady=true;players=[{uid:'demo-me',name:'You'},{uid:'demo-1',name
    unsubs.forEach(unsubscribe=>unsubscribe());
    unsubs=[];players=[];walks=[];social=[];socialReady=false;socialError=false;
    drafts.clear();openComments.clear();openReactions.clear();
-   feedLimit=FEED_PAGE_SIZE;showAllCompanions=false;
+   feedLimit=FEED_PAGE_SIZE;showAllCompanions=false;feedFilter='all';feedWalker='';
    playersKnown=walksKnown=walksReady=pendingWrites=false;dataError=joinError='';
    authKnown=true;authFailed=false;calendarDay='';
    if(me?.uid!==u?.uid){
