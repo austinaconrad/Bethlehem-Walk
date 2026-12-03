@@ -335,7 +335,7 @@ textarea{resize:vertical}input[type=file]{font-size:13px;padding:10px}
 .pbp-ticker{display:flex;gap:2px;overflow-x:auto;padding:8px 8px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}.pbp-ticker::-webkit-scrollbar{display:none}
 .tick{flex:none;display:grid;justify-items:center;gap:3px;background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:#f4ecd9;padding:6px 12px 8px;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
 .tick small{display:flex;align-items:center;gap:5px;color:#c8d2c9;font-size:12px;font-weight:700}.tick small i{width:6px;height:6px;border-radius:50%;background:var(--gold)}
-.tick span{display:flex;align-items:center;gap:6px;white-space:nowrap}.tick .avatar{width:22px;height:22px;font-size:9px;box-shadow:none}
+.tick>span{display:flex;align-items:center;gap:6px;white-space:nowrap}.tick .avatar{display:inline-grid;place-items:center;width:24px;height:24px;font-size:9.5px;line-height:1;text-align:center;box-shadow:none}
 .tick.active{border-bottom-color:var(--gold)}
 .pbp-score{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr) auto;align-items:center;gap:6px;padding:16px 14px 14px;border-top:1px solid rgba(255,255,255,.08)}
 .pbp-score>.avatar,.pbp-star{width:50px;height:50px;font-size:17px;box-shadow:0 0 0 2px rgba(255,255,255,.15)}
@@ -353,10 +353,10 @@ textarea{resize:vertical}input[type=file]{font-size:13px;padding:10px}
 .pbp{display:grid;grid-template-columns:56px minmax(0,1fr);gap:13px;padding:14px 14px 10px;border-bottom:1px solid var(--line)}
 .pbp:last-of-type{border-bottom:0}
 .pbp.fresh{background:linear-gradient(90deg,rgba(216,166,74,.12),transparent 60%)}
-.pbp-av{position:relative;width:56px;height:56px;border-radius:50%;cursor:pointer}
-.pbp-av .avatar{width:56px;height:56px;font-size:18px}
-.pbp-badge{position:absolute;right:-5px;bottom:-5px;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#0f2a2a;border:2px solid var(--paper);color:#f1d495;font-size:12px;line-height:1}
-.pbp-badge svg{width:14px;height:14px}.pbp-badge:not(:has(svg)){font-size:12px}
+.pbp-avwrap{position:relative;width:56px;height:56px}.pbp-av{position:relative;width:56px;height:56px;border-radius:50%;cursor:pointer}
+.pbp-av .avatar{width:56px;height:56px;font-size:18px;display:inline-grid;place-items:center;line-height:1}
+.pbp-badge{position:absolute;right:-5px;bottom:-5px;padding:0;cursor:pointer;font-family:inherit;transition:transform .15s;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#0f2a2a;border:2px solid var(--paper);color:#f1d495;font-size:12px;line-height:1;text-align:center;overflow:hidden}.pbp-badge>i{display:block;font-style:normal;line-height:1}
+.pbp-badge svg{width:14px;height:14px}.pbp-badge:not(:has(svg)){font-size:13px}
 .pbp-meta{display:flex;align-items:center;gap:6px;min-height:24px;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 .pbp-meta b{color:var(--ink);font-weight:700}
 .pbp-meta .clock.live{color:#d4473a;font-weight:800}
@@ -384,12 +384,24 @@ textarea{resize:vertical}input[type=file]{font-size:13px;padding:10px}
 .pbp-thread{margin-top:4px;padding-top:2px;border-top:1px solid var(--line)}
 .pbp-menu summary{list-style:none;cursor:pointer;padding:0 6px;border-radius:8px;color:var(--muted);font-weight:800;letter-spacing:2px;line-height:24px}.pbp-menu summary::-webkit-details-marker{display:none}
 .pbp-list #more{border-radius:0;margin:0;border-top:1px solid var(--line)}
+.pbp-badge:hover,.pbp-badge[aria-expanded=true]{transform:scale(1.12)}.pbp-badge[aria-expanded=true]{border-color:var(--gold)}
+.pbp-badge::after{content:'';position:absolute;inset:-9px;border-radius:50%}
+.pbp-tip{display:flex;align-items:flex-start;gap:10px;margin:8px 0 2px;padding:10px 6px 10px 12px;border:1px solid var(--gold);border-radius:14px;background:var(--paper-2);animation:pop .18s ease-out}
+.pbp-tip-e{font-size:26px;line-height:1.1}.pbp-tip div{flex:1;min-width:0}.pbp-tip b{display:block;font-size:14px}.pbp-tip p{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.4}
+.pbp-tip-x{flex:none;width:32px;height:32px;border:0;border-radius:50%;background:none;color:var(--muted);font-size:20px;line-height:1}
+.pbp-route{margin:12px 7px 2px}
+.pbp-trk{position:relative;height:6px;border-radius:3px;background:var(--chip)}
+.pbp-trk i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,#b07c2e,#f1d495)}
+.pbp-trk b{position:absolute;top:50%;width:9px;height:9px;border-radius:50%;transform:translate(-50%,-50%);background:var(--paper);border:1.5px solid var(--muted)}
+.pbp-trk b.on{background:#f1d495;border-color:#b07c2e}
+.pbp-trk span{position:absolute;top:50%;width:15px;height:15px;border-radius:50%;transform:translate(-50%,-50%);background:var(--gold);border:2px solid var(--paper);box-shadow:0 0 8px rgba(232,190,114,.65)}
+.pbp-ends{display:flex;justify-content:space-between;margin-top:7px;font-size:11px;font-weight:700;color:var(--muted)}
 .chatbar{position:fixed;z-index:590;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));width:min(calc(100% - 20px),460px);display:flex;align-items:center;gap:8px;padding:6px 6px 6px 16px;border-radius:999px;background:rgba(11,26,34,.94);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);border:1px solid rgba(232,190,114,.28);box-shadow:0 16px 34px -14px rgba(0,0,0,.6);color:#f4ecd9}
 .chatbar>svg{width:22px;height:22px;flex:none;color:#f1d495}
 .chatbar input{flex:1;min-width:0;border:0;background:none;color:#fff;padding:10px 2px;box-shadow:none!important}.chatbar input::placeholder{color:#9fb0a8}
 .chatbar button{flex:none;width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:50%;background:linear-gradient(180deg,#f3d99e,#d8a64a);color:#1f1806}.chatbar button svg{width:20px;height:20px}
 body.has-chatbar main{padding-bottom:200px}body.has-chatbar #saveNotice{bottom:calc(150px + env(safe-area-inset-bottom))}
-@media(max-width:560px){.pbp{grid-template-columns:50px minmax(0,1fr);gap:11px;padding:13px 12px 8px}.pbp-av,.pbp-av .avatar{width:50px;height:50px}.pbp-title{font-size:18px}.pbp-score{padding:14px 8px 12px;gap:4px}.pbp-score>.avatar,.pbp-star{width:42px;height:42px}.pbp-list:has(>.pbp){border-radius:16px}}
+@media(max-width:560px){.pbp{grid-template-columns:50px minmax(0,1fr);gap:11px;padding:13px 12px 8px}.pbp-avwrap,.pbp-av,.pbp-av .avatar{width:50px;height:50px}.pbp-title{font-size:18px}.pbp-score{padding:14px 8px 12px;gap:4px}.pbp-score>.avatar,.pbp-star{width:42px;height:42px}.pbp-list:has(>.pbp){border-radius:16px}}
 </style></head><body>
 <header class="topbar"><div class="brand"><span class="brand-star" aria-hidden="true">✦</span><div><b>Road to Bethlehem</b><small>The Christmas Journey · 2026</small><div id="status" class="status" role="status">Connecting…</div></div></div><button id="account" disabled>Connecting…</button></header>
 <main>
@@ -686,7 +698,7 @@ const firstName=p=>String(p?.name||'Walker').trim().split(/\s+/)[0];
 function timeAgo(ts){if(!Number.isFinite(ts)||ts<946684800000)return '';const s=Math.max(0,(Date.now()-ts)/1000);if(s<60)return 'now';if(s<3600)return Math.floor(s/60)+'m';if(s<86400)return Math.floor(s/3600)+'h';return new Date(ts).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'America/New_York'})}
 function stampTitle(ts){const t=new Date(ts);return Number.isFinite(ts)&&ts>946684800000?t.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/New_York'}):''}
 function loggedDayCounts(){const result=new Map(),count=new Map();for(const w of [...walks].filter(w=>w.date>=START&&w.date<=END&&Number.isFinite(w.miles)&&w.miles>0).sort((a,b)=>a.date.localeCompare(b.date)||(a.created||0)-(b.created||0))){const n=(count.get(w.uid)||0)+1;count.set(w.uid,n);result.set(w.id,n)}return result}
-function feedAvatar(p,uid,badge){return `<div class="pbp-av" data-player="${esc(uid)}" tabindex="0" role="button" aria-label="View ${esc(p.name||'Walker')}’s journey profile">${avatar(p)}<span class="pbp-badge" aria-hidden="true">${badge}</span></div>`}
+function feedAvatar(p,uid,badge,postId){return `<div class="pbp-avwrap"><div class="pbp-av" data-player="${esc(uid)}" tabindex="0" role="button" aria-label="View ${esc(p.name||'Walker')}’s journey profile">${avatar(p)}</div><button type="button" class="pbp-badge" data-badge="${esc(postId)}" aria-expanded="${openBadge===postId}" aria-label="Badge: ${esc(badge.name)}. Show what it means"><i>${badge.e}</i></button></div>`}
 function renderFeedTop(list){
  const d=dateKey(),day=d<START?0:d>END?25:Number(d.slice(-2));
  const group=list.reduce((sum,p)=>sum+p.total,0);
@@ -697,33 +709,71 @@ function renderFeedTop(list){
  const reached=stops.slice(1).map(stop=>`<i class="${sel.total>=stop.m?'on':''}"></i>`).join('');
  setHTML('feedScore',`${avatar(sel)}<div class="side"><b>${fmt(sel.total)}</b><span>${esc(firstName(sel))}${sel.uid===me?.uid?' · You':''}</span><span class="dots" title="Days logged this week">${week}</span></div><div class="mid"><div class="clock"><i></i>${day?'Day '+day:'Dec 1'}</div><div class="mid-sub"><span title="Walkers">${ICON.eye}${list.length}</span><span>${Math.floor(pct(sel.total))}%</span></div></div><div class="side"><b>${fmt(Math.max(0,GOAL-sel.total))}</b><span>To Bethlehem</span><span class="dots" title="Milestones reached">${reached}</span></div><span class="pbp-star" aria-hidden="true">✦</span>`);
 }
-function walkItem(w,journeyTotals,dayCounts,unlockedMiles){
+const STOP_BADGES={'Jezreel Valley':'🌾','Beit She’an':'🏛️','Jordan Valley':'🌊','Jericho':'🌴','Jerusalem':'🏰','Bethlehem':'⭐'};
+const etHour=new Intl.DateTimeFormat('en-US',{hour:'numeric',hourCycle:'h23',timeZone:'America/New_York'});
+function walkBadges(){
+ const valid=walks.filter(w=>w.date>=START&&w.date<=END&&Number.isFinite(w.miles)&&w.miles>0),info=new Map(),byUser=new Map();
+ for(const w of valid){if(!byUser.has(w.uid))byUser.set(w.uid,[]);byUser.get(w.uid).push(w)}
+ for(const rows of byUser.values()){
+  rows.sort((a,b)=>a.date.localeCompare(b.date)||(a.created||0)-(b.created||0));
+  const dates=new Set(rows.map(w=>w.date));let best=0;
+  rows.forEach((w,i)=>{let streak=0,d=new Date(w.date+'T00:00:00Z');while(dates.has(d.toISOString().slice(0,10))){streak++;d.setUTCDate(d.getUTCDate()-1)}info.set(w.id,{first:i===0,pb:i>0&&w.miles>best,streak});best=Math.max(best,w.miles)});
+ }
+ const running=new Map();let leader=null;
+ for(const w of [...valid].sort((a,b)=>(a.created||0)-(b.created||0)||String(a.id).localeCompare(String(b.id)))){
+  running.set(w.uid,(running.get(w.uid)||0)+w.miles);
+  let top=null;for(const [uid,n] of running)if(top===null||n>running.get(top))top=uid;
+  if(top===w.uid&&leader!==null&&leader!==w.uid)info.get(w.id).lead=true;
+  leader=top;
+ }
+ return info;
+}
+function pickWalkBadge(w,info,reached,total){
+ const i=info||{},hour=Number.isFinite(w.created)&&w.created>946684800000?Number(etHour.format(new Date(w.created))):12,B=(e,name,desc,label=name,extra={})=>({e,name,desc,label,...extra});
+ if(total>=GOAL&&total-w.miles<GOAL)return B('👑','Arrived in Bethlehem','Crossed the 90-mile finish line and completed the journey.');
+ const stop=reached.at(-1);if(stop)return B(STOP_BADGES[stop.name]||'✦','Reached '+stop.name,`Passed the ${stop.name} milestone at ${fmt(stop.m)} miles and unlocked its postcard.`,'');
+ if(w.date===END)return B('🎄','Christmas Day walk','Logged miles on Christmas Day, the final day of the journey.');
+ if(i.lead)return B('🥇','Took the lead','This entry moved them into first place on the leaderboard.');
+ if(i.pb)return B('🏆','Personal best','Their biggest single day of the challenge so far.');
+ if(w.miles>=6)return B('🔥','Big day','Walked 6 or more miles in one day.');
+ if(i.streak>=3)return B('⚡',`${i.streak}-day streak`,`Logged activity ${i.streak} days in a row.`);
+ if(i.first)return B('🌱','First log','Their very first day logged in the challenge.','First log',{first:true});
+ if(hour<8)return B('🌅','Early bird','Posted before 8 a.m.');
+ if(hour>=22)return B('🌙','Night owl','Posted after 10 p.m.');
+ if(typeof w.photo==='string'&&w.photo.startsWith('data:image/jpeg;base64,'))return B('📷','Screenshot shared','Shared a screenshot of their activity.','');
+ return w.miles<2?B('🐑','Gentle day','Under 2 miles today. Every step counts, just like the shepherds tending their flocks.',''):w.miles<4?B('🫏','Steady day','2 to 4 miles today, steady like the donkey that carried Mary to Bethlehem.',''):B('🐫','Long haul','4 to 6 miles today, a long trek like the wise men’s camels.','');
+}
+let openBadge='';
+function badgeTip(postId,badge){return openBadge===postId?`<div class="pbp-tip" role="note"><span class="pbp-tip-e" aria-hidden="true">${badge.e}</span><div><b>${esc(badge.name)}</b><p>${esc(badge.desc)}</p></div><button type="button" class="pbp-tip-x" data-badge="${esc(postId)}" aria-label="Close badge info">×</button></div>`:''}
+function routeTrack(n){const p=Math.min(100,Math.max(0,n/GOAL*100));return `<div class="pbp-route" role="img" aria-label="${fmt(Math.min(GOAL,n))} of 90 miles from Nazareth to Bethlehem"><div class="pbp-trk"><i style="width:${p}%"></i>${stops.slice(1,-1).map(stop=>`<b class="${n>=stop.m?'on':''}" style="left:${stop.m/GOAL*100}%" title="${esc(stop.name)}"></b>`).join('')}<span style="left:${p}%"></span></div><div class="pbp-ends"><span>Nazareth</span><span>Bethlehem</span></div></div>`}
+function walkItem(w,journeyTotals,dayCounts,unlockedMiles,badgeInfo){
  const p=players.find(x=>x.uid===w.uid)||w,n=journeyTotals.get(w.id)||0,percent=Math.min(100,n/GOAL*100),hasSteps=Number.isInteger(w.steps)&&w.steps>0,own=w.uid===me?.uid;
- const reached=journeyTotals.has(w.id)?stops.slice(1).filter(stop=>n-w.miles<stop.m&&n>=stop.m):[],latest=reached.at(-1),nth=dayCounts.get(w.id);
+ const reached=journeyTotals.has(w.id)?stops.slice(1).filter(stop=>n-w.miles<stop.m&&n>=stop.m):[],latest=reached.at(-1),nth=dayCounts.get(w.id),badge=pickWalkBadge(w,badgeInfo.get(w.id),reached,n);
  const title=latest?`Reached ${reached.map(stop=>stop.name).join(' · ')}`:hasSteps?`${w.steps.toLocaleString('en-US')} steps`:`${fmt(w.miles)} mile${w.miles===1?'':'s'} walked`;
- const detail=[latest?`${hasSteps?w.steps.toLocaleString('en-US')+' steps · ':''}${fmt(w.miles)} mi today`:hasSteps?`≈ ${fmt(w.miles)} mi`:'',nth?`${ordinal(nth)} day logged`:''].filter(Boolean).join(' · ');
+ const detail=[badge.label,latest?`${hasSteps?w.steps.toLocaleString('en-US')+' steps · ':''}${fmt(w.miles)} mi today`:hasSteps?`≈ ${fmt(w.miles)} mi`:'',nth&&!badge.first?`${ordinal(nth)} day logged`:''].filter(Boolean).join(' · ');
  const postcard=latest&&unlockedMiles>=latest.m?`<button type="button" class="secondary small" data-feed-postcard="${stops.indexOf(latest)}">View postcard</button>`:'';
  const live=Date.now()-(w.created||0)<3600000,dayNo=Number(String(w.date).slice(-2))||'';
  const menu=own?`<details class="journal-menu pbp-menu"><summary aria-label="Entry options">•••</summary><div><button type="button" data-day="${esc(w.date)}">Edit day</button><button type="button" class="danger" data-delete="${esc(w.id)}">Delete entry</button></div></details>`:'';
  const photo=typeof w.photo==='string'&&w.photo.startsWith('data:image/jpeg;base64,')?`<button type="button" class="attachment-thumb" data-photo aria-label="View full activity screenshot"><img src="${esc(w.photo)}" alt="" loading="lazy"><span class="attachment-copy"><strong>Activity screenshot</strong></span></button>`:'';
- return `<article class="pbp${live?' fresh':''}">${feedAvatar(p,w.uid,latest?'✦':ICON.steps)}<div class="pbp-main"><div class="pbp-meta" title="${esc(stampTitle(w.created))}"><b>${fmt(Math.min(GOAL,n))}</b><span>/ 90 mi</span><span class="clock${live?' live':''}">Day ${dayNo}</span><span>· ${esc(timeAgo(w.created))}</span><span class="pbp-delta">${ICON.up}${percent.toFixed(1)}%</span>${menu}</div><h3 class="pbp-title">${esc(title)}</h3><div class="pbp-sub">${esc(p.name||'Walker')} <span>· ${fmt(Math.max(0,GOAL-n))} mi to go</span></div>${detail?`<div class="pbp-line"><span class="pbp-tag${latest?' gold':''}" aria-hidden="true">${latest?'✦':'↻'}</span>${esc(detail)}${postcard}</div>`:''}${w.note?`<p class="pbp-note">${esc(w.note)}</p>`:''}${photo}${socialMarkup(w.id)}</div></article>`;
+ return `<article class="pbp${live?' fresh':''}">${feedAvatar(p,w.uid,badge,w.id)}<div class="pbp-main"><div class="pbp-meta" title="${esc(stampTitle(w.created))}"><b>${fmt(Math.min(GOAL,n))}</b><span>/ 90 mi</span><span class="clock${live?' live':''}">Day ${dayNo}</span><span>· ${esc(timeAgo(w.created))}</span><span class="pbp-delta">${ICON.up}${percent.toFixed(1)}%</span>${menu}</div><h3 class="pbp-title">${esc(title)}</h3><div class="pbp-sub">${esc(p.name||'Walker')} <span>· ${fmt(Math.max(0,GOAL-n))} mi to go</span></div>${badgeTip(w.id,badge)}${detail?`<div class="pbp-line"><span class="pbp-tag${latest||badge.label?' gold':''}" aria-hidden="true">${latest||badge.label?'✦':'↻'}</span>${esc(detail)}${postcard}</div>`:''}${journeyTotals.has(w.id)?routeTrack(n):''}${w.note?`<p class="pbp-note">${esc(w.note)}</p>`:''}${photo}${socialMarkup(w.id)}</div></article>`;
 }
+const CHAT_BADGE={e:'💬',name:'Chat',desc:'A message posted to the fellowship feed. React or reply to join in.'};
 function chatItem(c,list){
  const p=players.find(x=>x.uid===c.uid)||{uid:c.uid,name:'Walker'},t=list.find(x=>x.uid===c.uid),own=c.uid===me?.uid,live=Date.now()-(c.created||0)<3600000;
  const menu=own?`<details class="journal-menu pbp-menu"><summary aria-label="Chat options">•••</summary><div><button type="button" class="danger" data-chat-delete="${esc(c.id)}">Delete chat</button></div></details>`:'';
- return `<article class="pbp chat${live?' fresh':''}">${feedAvatar(p,c.uid,ICON.bubble)}<div class="pbp-main"><div class="pbp-meta" title="${esc(stampTitle(c.created))}"><span class="clock${live?' live':''}">Chat</span><span>· ${esc(timeAgo(c.created))}</span><span class="pbp-delta"></span>${menu}</div><p class="pbp-title">${esc(c.text)}</p><div class="pbp-sub">${esc(p.name||'Walker')}${t?` <span>· ${fmt(t.total)} / 90 mi</span>`:''}</div>${socialMarkup(c.id)}</div></article>`;
+ return `<article class="pbp chat${live?' fresh':''}">${feedAvatar(p,c.uid,CHAT_BADGE,c.id)}<div class="pbp-main"><div class="pbp-meta" title="${esc(stampTitle(c.created))}"><span class="clock${live?' live':''}">Chat</span><span>· ${esc(timeAgo(c.created))}</span><span class="pbp-delta"></span>${menu}</div><p class="pbp-title">${esc(c.text)}</p><div class="pbp-sub">${esc(p.name||'Walker')}${t?` <span>· ${fmt(t.total)} / 90 mi</span>`:''}</div>${badgeTip(c.id,CHAT_BADGE)}${socialMarkup(c.id)}</div></article>`;
 }
 function renderFeed(){renderReactionDetails();updateChatBar();if(loadState!=='ready'){$('feedTop').hidden=true;return}$('feedTop').hidden=false;captureDrafts();
  const list=totals();if(feedWalker&&!list.some(p=>p.uid===feedWalker))feedWalker='';
  renderFeedTop(list);
- const journeyTotals=dailyJourneyTotals(),dayCounts=loggedDayCounts();
+ const journeyTotals=dailyJourneyTotals(),dayCounts=loggedDayCounts(),badgeInfo=walkBadges();
  const unlockedMiles=walks.reduce((max,w)=>w.uid===me?.uid?Math.max(max,journeyTotals.get(w.id)||0):max,0);
  const chats=socialReady?social.filter(x=>x.kind==='chat'&&typeof x.text==='string'):[];
  let items=[...(feedFilter==='chat'?[]:walks.map(w=>({w,uid:w.uid,created:w.created||0,id:w.id}))),...(feedFilter==='activity'?[]:chats.map(c=>({c,uid:c.uid,created:c.created||0,id:c.id})))];
  if(feedWalker)items=items.filter(x=>x.uid===feedWalker);
  items.sort((a,b)=>b.created-a.created||String(b.id).localeCompare(String(a.id)));
  const empty=feedFilter==='chat'?(socialError?'Chat is unavailable right now.':!socialReady?'Loading chat…':'No chats yet. Say hello to the fellowship 👋'):feedFilter==='activity'?'No daily activity logged yet.':'The journey starts with one step. Log your activity or start the chat.';
- const html=items.slice(0,feedLimit).map(x=>x.w?walkItem(x.w,journeyTotals,dayCounts,unlockedMiles):chatItem(x.c,list)).join('')+(items.length>feedLimit?'<button class="secondary wide" id="more">Show more</button>':'')||`<div class="empty">${empty}</div>`;
+ const html=items.slice(0,feedLimit).map(x=>x.w?walkItem(x.w,journeyTotals,dayCounts,unlockedMiles,badgeInfo):chatItem(x.c,list)).join('')+(items.length>feedLimit?'<button class="secondary wide" id="more">Show more</button>':'')||`<div class="empty">${empty}</div>`;
  setHTML('posts',html,html.replace(/ value="[^"]*"/g,''))}
 function updateChatBar(){const show=tab==='feed'&&!!me&&loadState==='ready';$('chatBar').hidden=!show;document.body.classList.toggle('has-chatbar',show);$('chatText').disabled=$('chatSend').disabled=!socialReady||chatSending;$('chatText').placeholder=socialReady?'What’s on your mind...':socialError?'Chat is unavailable':'Connecting chat…'}
 $('feedTop').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('feedWalker' in b.dataset){feedWalker=b.dataset.feedWalker;feedLimit=FEED_PAGE_SIZE;renderFeed()}});
@@ -1044,6 +1094,8 @@ function socialMarkup(postId){
  return actions+pick+preview+thread;
 }
 $('posts').addEventListener('click',async e=>{
+ const badgeBtn=e.target.closest('[data-badge]');
+ if(badgeBtn){const id=badgeBtn.dataset.badge;openBadge=openBadge===id?'':id;renderFeed();if(!openBadge)$('posts').querySelector(`.pbp-badge[data-badge="${CSS.escape(id)}"]`)?.focus();return}
  const reply=e.target.closest('[data-reply]');
  if(reply){const id=reply.dataset.reply;openComments.add(id);renderFeed();$('posts').querySelector(`.commentform input[data-post="${CSS.escape(id)}"]`)?.focus();return}
  const del=e.target.closest('[data-chat-delete]');
